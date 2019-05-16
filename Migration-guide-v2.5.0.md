@@ -62,3 +62,43 @@ Respectively use:
 - `voltageLevel.newShuntCompensator()` instead of `voltageLevel.newShunt()`
 - `voltageLevel.getShuntCompensators()` instead of `voltageLevel.getShunts()`
 - `voltageLevel.getShuntCompensatorStream()` instead of `voltageLevel.getShuntStream()`
+
+## Exception thrown if format is not supported
+
+Before this version, the `Networks.loadNetwork()` returns `null` if no compatible importer is found in the class path. A `NullPointerException` might be thrown if the developer forgot to check if the Network was null. 
+
+From this [version](https://github.com/powsybl/powsybl-core/pull/767), a `PowsyblException` is thrown.
+
+In the following example, the test is not needed anymore.
+```java
+Network network = Importers.loadNetwork(caseFile, context.getShortTimeExecutionComputationManager(), importConfig, inputParams);
+if (network == null) {
+    throw new PowsyblException("Case '" + caseFile + "' not found");
+}
+```
+
+## Countries are optional
+
+For fictitious substations (XNodes, tutorials, fictitious networks...), we had to set the country of substations to an arbitrary value. From this [version](https://github.com/powsybl/powsybl-core/pull/712), the country is an optional. We chose to break the `Substation` API to avoid returning an arbitrary value (valid country or null value) and generate side effects in the existing codes. The existing code is responsible to deal with optional countries.
+
+The following code:
+```java
+Country country = substation.getCountry();
+```
+can be replaced by one of the following lines:
+```java
+// If null values are allowed
+Country country1 = substation.getCountry().orElse(null);
+
+// If null values are not allowed
+Country country = substation.getCountry().orElseThrow(() -> new RuntimeException());
+```
+
+## Matrix API has changed
+
+Several methods of the `Matrix` interface have been [deprecated](https://github.com/powsybl/powsybl-core/pull/788) and will be removed in a next version. You can change your code to use the new API, and avoid compilation issue. Respectively use:
+- `matrix.getRowCount()` instead of `matrix.getM()`
+- `matrix.getColumnCount()` instead of `matrix.getN()`
+- `matrix.get()` instead of `matrix.getValue()`
+- `matrix.set()` instead of `matrix.setValue()`
+- `matrix.add()` instead of `matrix.addValue()`
