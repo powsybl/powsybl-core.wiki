@@ -110,3 +110,22 @@ The `LimitViolationDetector` implementations have been [moved](https://github.co
 The `DistributedSecurityAnalysis` and `ExternalSecurityAnalysis` have been [deprecated](https://github.com/powsybl/powsybl-core/pull/778) and will be removed in a next version. Respectively use `DistributedSecurityAnalysisExecution` and `ForwardedSecurityAnalysisExecution` instead. The `SecurityAnalysisExecutionInput` and `SecurityAnalysisExecution` classes have been created to clearly separate the inputs from the execution mode of the security analysis.
 
 We also add the `SecurityAnalysisExecutionHandlers` utility class to create the `SecurityAnalysisExecution` instance in distributed or forwarded mode.
+
+## `check` methods in module `loadflow-validation` are not static anymore
+
+In this version, `check` methods in `loadflow-validation` are [[not static anymore|https://github.com/powsybl/powsybl-core/pull/658]]. For example, instead of:
+```java
+FlowsValidation.checkFlows(network, config, writer);
+```
+use:
+```java
+FlowsValidation.INSTANCE.checkFlows(network, config, writer);
+```
+The java classes affected by this change are:
+- `BusesValidation`
+- `FlowsValidation`
+- `GeneratorsValidation`
+- `ShuntCompensatorsValidation`
+- `StaticVarCompensatorsValidation`
+- `Transformers3WValidation`
+- `TransformersValidation`
