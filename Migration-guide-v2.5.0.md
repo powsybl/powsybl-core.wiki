@@ -102,3 +102,9 @@ Several methods of the `Matrix` interface have been [deprecated](https://github.
 - `matrix.get()` instead of `matrix.getValue()`
 - `matrix.set()` instead of `matrix.setValue()`
 - `matrix.add()` instead of `matrix.addValue()`
+
+## Security analysis API has changed
+
+The `DistributedSecurityAnalysis` and `ExternalSecurityAnalysis` have been [deprecated](https://github.com/powsybl/powsybl-core/pull/778) and will be removed in a next version. Respectively use `DistributedSecurityAnalysisExecution` and `ForwardedSecurityAnalysisExecution` instead. The `SecurityAnalysisExecutionInput` and `SecurityAnalysisExecution` classes have been created to clearly separate the inputs from the execution mode of the security analysis.
+
+We also add the `SecurityAnalysisExecutionHandlers` utility class to create the `SecurityAnalysisExecution` instance in distributed or forwarded mode.
