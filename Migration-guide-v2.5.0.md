@@ -1,10 +1,8 @@
-# powsybl-core 2.5.0
-
-### Remove deprecated cim1 modules
+## Remove deprecated cim1 modules
 
 The modules `cim1-converter` and `cim1-model` were [[deleted|https://github.com/powsybl/powsybl-core/pull/723]] in this version. In order to import CIM14 files, now use the CGMES converter with the modules `cgmes-conversion` and `cgmes-model`. They handle the modeling and conversion of CIM14 and CIM16 files.
 
-### Remove generics from the `ContingenciesProviderFactory` interface
+## Remove generics from the `ContingenciesProviderFactory` interface
 
 The `create` methods in `ContingenciesProviderFactory` interface [[do not return generic types anymore|https://github.com/powsybl/powsybl-core/pull/782]]. It can be an issue if the generic type is explicit in the method call:
 ```java
@@ -55,7 +53,7 @@ public void myMethod() {
 }
 ```
 
-### Remove deprecated `newShunt`, `getShunts` and `getShuntStream` methods
+## Remove deprecated `newShunt`, `getShunts` and `getShuntStream` methods
 
 The methods `getShunts` and `getShuntStream` of the `Bus` interface and the methods `newShunt`, `getShunts` and `getShuntStream` of the `VoltageLevel` interface are now [[deleted|https://github.com/powsybl/powsybl-core/pull/780]].
 Respectively use:
