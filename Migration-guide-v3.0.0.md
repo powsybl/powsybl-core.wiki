@@ -21,4 +21,4 @@ importer.copy(dataSource, new AppStorageDataSource(context.getStorage(), info.ge
 context.getStorage().setConsistent(info.getId());
 ...
 ```
-NB : some commandlines have  been added for migration purpose, see [here](http://www.powsybl.org/docs/tools/afs.html)
+NB : some new commands have  been added for migration purpose, see [here](http://www.powsybl.org/docs/tools/afs.html)
