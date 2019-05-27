@@ -16,6 +16,7 @@ Exemple taken from `ImportedCaseBuilder`, At the end of the following operations
 NodeInfo info = context.getStorage().createNode(context.getFolderInfo().getId(), name, ImportedCase.PSEUDO_CLASS, "", ImportedCase.VERSION, new NodeGenericMetadata()
 // store case data
 importer.copy(dataSource, new AppStorageDataSource(context.getStorage(), info.getId(), info.getName()));
+// mark the node as consistent
 context.getStorage().setConsistent(info.getId());
 ```
 NB : some commandlines have  been added for migration purpose, see [here](http://www.powsybl.org/docs/tools/afs.html)
