@@ -9,4 +9,5 @@ Please visit [[our documentation website|http://powsybl.org]] to get started.
 - [[Tutorials|https://github.com/powsybl/powsybl-tutorials]]
 - Migration guides
   - [powsybl-core 2.5.0](Migration-guide-v2.5.0)
+  - [powsybl-core 3.0.0](Migration-guide-v3.0.0)
 
