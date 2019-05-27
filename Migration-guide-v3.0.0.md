@@ -3,7 +3,7 @@ The creation of a business object like a case involves several low level operati
 
 We can have a consistency issue if another process query a node when its data update is in progress.
 
-In this revision we've added a new concept called node consistency. From now, nodes are created inconsistent by default. User should call the appStorage method `setConsistent(String nodeId)` to mark a node as consistent. That allows us to  activate  'business objects' when all  update on the node are done.
+In this revision we've added a new concept called node consistency. From now, nodes are created inconsistent by default. User should call the appStorage method `setConsistent(String nodeId)` to mark a node as consistent. That allows us to  activate  'business objects' when all  updates on the node are done.
 
 As a result of this evolution, the sequence of operations for business objects creation is:
 create node, (add/update) data then mark node as consistent.
