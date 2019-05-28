@@ -22,3 +22,16 @@ context.getStorage().setConsistent(info.getId());
 ...
 ```
 NB : some new commands have  been added for migration purpose, see [here](http://www.powsybl.org/docs/tools/afs.html)
+
+## IIDM network creation
+
+Previously an empty IIDM network could be created using `NetworkFactory` static method:
+```java
+Network network = NetworkFactory.create("test", "code");
+```
+
+This method  has been deprecated and has to be replaced by following code:
+```java
+Network network = Network.create("test", "code");
+```
+WARNING: Network.create now always use default in memory implementation of IIDM even if another IIDM  implementation in present in the classpath (through `NetworkFactoryService`).
