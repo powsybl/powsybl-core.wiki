@@ -34,4 +34,4 @@ This method  has been deprecated and has to be replaced by following code:
 ```java
 Network network = Network.create("test", "code");
 ```
-WARNING: Network.create now always use default in memory implementation of IIDM even if another IIDM  implementation in present in the classpath (through `NetworkFactoryService`).
+WARNING: Network.create now always use default in memory implementation of IIDM even if another IIDM  implementation is present in the classpath (through `NetworkFactoryService`).
