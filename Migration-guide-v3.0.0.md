@@ -30,8 +30,19 @@ Previously an empty IIDM network could be created using `NetworkFactory` static 
 Network network = NetworkFactory.create("test", "code");
 ```
 
-This method  has been deprecated and has to be replaced by following code:
+This method has been deprecated and has to be replaced by following code:
 ```java
 Network network = Network.create("test", "code");
 ```
 WARNING: Network.create now always use default in memory implementation of IIDM even if another IIDM  implementation is present in the classpath (through `NetworkFactoryService`).
+
+## ZipHelper
+
+Previously we get zip bytes by using ZipHelper.archiveFilesToZipBytes():
+```java
+byte[] bytes = ZipHelper.archiveFilesToZipBytes(baseDir, f1, f2);
+```
+This class has been deprecated and has to be replaced by ZipPackager:
+```java
+byte[] bytes = ZipPackager.archiveFilesToZipBytes(baseDir, f1, f2);
+```
