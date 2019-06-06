@@ -42,7 +42,7 @@ Previously we get zip bytes by using ZipHelper.archiveFilesToZipBytes():
 ```java
 byte[] bytes = ZipHelper.archiveFilesToZipBytes(baseDir, f1, f2);
 ```
-This class has been deprecated and has to be replaced by ZipPackager:
+This class is now deprecated and has to be replaced by ZipPackager:
 ```java
 byte[] bytes = ZipPackager.archiveFilesToZipBytes(baseDir, f1, f2);
 ```
