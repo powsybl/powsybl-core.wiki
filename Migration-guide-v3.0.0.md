@@ -46,3 +46,10 @@ This class is now deprecated and has to be replaced by ZipPackager:
 ```java
 byte[] bytes = ZipPackager.archiveFilesToZipBytes(baseDir, f1, f2);
 ```
+
+## Add target deadband in IIDM tap changers
+
+`targetDeadband` has been added as an optional new attribute for IIDM `RatioTapChanger` and `PhaseTapChanger`. This is a deadband used with discrete control to avoid excessive update of tap changers while regulating.
+The units of those appropriate for the mode.
+
+Hence, new generated XIIDM files may contain this attribute and will not be readable by `XMLImporter` from an older version. Therefore, be careful to update the version of your importer if you chose to update the version of `XMLExporter`.
