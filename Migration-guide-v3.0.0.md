@@ -53,3 +53,31 @@ byte[] bytes = ZipPackager.archiveFilesToZipBytes(baseDir, f1, f2);
 The units of those appropriate for the mode.
 
 Hence, new generated XIIDM files may contain this attribute and will not be readable by `XMLImporter` from an older version. Therefore, be careful to update the version of your importer if you chose to update the version of `XMLExporter`.
+
+## MPI
+All the modules relatives to MPI computation have been moved to the new [powsybl-hpc](https://github.com/powsybl/powsybl-hpc) repository. This introduces some breaking changes:
+
+### itools-packager
+The `itools-packager` plugin aims to create a distribution based on the itools script. The parameters `mpiTasks` and `mpiHosts` are not supported anymore and should be removed from `pom.xml` files.
+
+### itools
+The `--parallel` option of itools has been removed. To run MPI program, you should use itools-mpi script, available in [powsybl-hpc](https://github.com/powsybl/powsybl-hpc/blob/readme/distribution-hpc/src/main/resources/itools-mpi) repository.
+The MPI configuration should be moved from `itools.conf` to the new `itools-mpi.conf` file.
+
+### iTools distribution
+To create a complete iTools distribution (core + mpi), you have to compile and install both projects to the same installation directory:
+```
+$> cd powsybl-core
+$> ./install --prefix=<INSTALL_DIR>
+$> cd ../powsybl-hpc
+$> ./install --prefix=<INSTALL_DIR>
+```
+If you prefer, you can also do it manually using maven:
+```
+$> cd powsybl-core
+$> mvn install
+$> cp -rp distribution-core/target/powsybl <INSTALL_DIR>
+$> cd ../powsybl-hpc
+$> mvn package
+$> cp -rp distribution-hpc/target/powsybl <INSTALL_DIR>
+```
