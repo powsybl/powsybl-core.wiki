@@ -93,24 +93,24 @@ getConnectable().notifyUpdate(() -> "p" + (num != -1 ? num : ""), oldValue, p);
 The string concatanation take time for nothing if no listener has been add.
 
 ### AbstractConnectable
-Previously we notify changes by using methods:
+Currently we notify changes by using methods:
 ```java
 void notifyUpdate(String attribute, Object oldValue, Object newValue) {
 void notifyUpdate(String attribute, String variantId, Object oldValue, Object newValue)
 ```
-These methods are now deprecated and have to be replaced by:
+New methods are available now:
 ```java
 void notifyUpdate(Supplier<String> attribute, Object oldValue, Object newValue) {
 void notifyUpdate(Supplier<String> attribute, String variantId, Object oldValue, Object newValue)
 ```
 
 ### NetworkListenerList
-Previously we notify changes by using methods:
+Currently we notify changes by using methods:
 ```java
 void notifyUpdate(Identifiable identifiable, String attribute, Object oldValue, Object newValue)
 void notifyUpdate(Identifiable identifiable, String attribute, String variantId, Object oldValue, Object newValue)
 ```
-These methods are now deprecated and have to be replaced by:
+New methods are available now:
 ```java
 void notifyUpdate(Identifiable identifiable, Supplier<String> attribute, Object oldValue, Object newValue)
 void notifyUpdate(Identifiable identifiable, Supplier<String> attribute, String variantId, Object oldValue, Object newValue)
