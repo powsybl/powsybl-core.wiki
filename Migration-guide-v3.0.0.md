@@ -1,4 +1,4 @@
-## Configuration Changes:
+## Configuration Changes
 The PlatformConfig.defaultConfig() method now requires the user to choose an implementation of the new PlatformConfigProvider interface. To fix the exception, you must add one of the following dependency to your `pom.xml`:
 
 For all usages but tests:
