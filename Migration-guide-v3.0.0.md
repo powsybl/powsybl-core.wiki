@@ -19,4 +19,28 @@ For tests:
   <scope>test</scope>
 </dependency>
 ```
+## Loadflow API change
+ - `LoadFlowFactory` has been removed.
+ - Loadflow implementations must inherit from `LoadFlowProvider` and not `LoadFlow` anymore and configured to be accessible though `java.util.ServiceLoader`.
+ - `LoadFlow` is now a utility class which the the unique entry point for running a loaflow.
 
+To run a loadflow using default implementation:
+```java
+LoadFlowResult result = LoadFlow.run(network);
+```
+
+To run a loaflow using a specific implementation:
+```java
+LoadFlowResult result = LoadFlow.find("MyLf").run(network);
+```
+
+Default implementation is chosen using the following rules:
+  - if no implementation is found an exception is raised.
+  - if only one implementation of `LoadFlowProvider` is found in the classpath, it is the default implementation
+  - if more than one implementation is found in the classpath, additional configuration is needed in the platform config to select to default implementation by its name:
+```yml
+load-flow:
+    default: MyLf
+```
+
+```  
