@@ -43,8 +43,6 @@ load-flow:
     default: MyLf
 ```
 
-```  
-
 ## Deprecated getMaximumB() in ShuntCompensator
 
 The method `getMaximumB()` in `ShuntCompensator` interface has been deprecated. From now, replace your code as below:
