@@ -44,3 +44,14 @@ load-flow:
 ```
 
 ```  
+
+## Deprecated getMaximumB() in ShuntCompensator
+
+The method `getMaximumB()` in `ShuntCompensator` interface has been deprecated. From now, replace your code as below:
+```java
+double maxB = shuntCompensator.getMaximumB();
+```
+should become:
+```java
+double maxB = shuntCompensator.getbPerSection() * shuntCompensator.getMaximumSectionCount();
+```
