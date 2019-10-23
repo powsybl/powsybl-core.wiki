@@ -75,7 +75,7 @@ should become:
 ```java
 String value = generator.getProperty("name");
 ```
-## Make CGMES catalogs fina
+## Make CGMES catalogs final
 
 `CgmesConformity1Catalog`, `CgmesConformity1ModifiedCatalog`, `CgmesConformity1NetworkCatalog`, `Cim14SmallCasesNetworkCatalog` and `Cim14SmallCasesCatalog` have been made `final`. From now, creating a new instance of the class is not needed to use one of their network creation method. For example, you have to replace:
 ```java
