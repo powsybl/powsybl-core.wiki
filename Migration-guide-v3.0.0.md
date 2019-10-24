@@ -54,9 +54,6 @@ should become:
 double maxB = shuntCompensator.getbPerSection() * shuntCompensator.getMaximumSectionCount();
 ```
 
-## ValidationWriterFactory::create with a TableFormatterConfig argument
-The recently added (in powsybl 2.5.0) ValidationWriterFactory::create method which takes a TableFormatterConfig argument has been removed. The deprecated overload of ValidationWriterFactory::create which does *not* take a TableFormatterConfig argument has been undeprecated and should be reused instead.
-
 ## Replace getProperties() in Identifiable by setProperty() and getProperty()
 
 The method `getProperties()` in `Identifiable`, used to get and update properties of an `Identifiable` object, has been deprecated. From now, replace your code as below:
