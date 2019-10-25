@@ -1,6 +1,12 @@
-## ValidationWriterFactory::create with a TableFormatterConfig argument
+## Deleting functional methods using a `TableFormatterConfig` argument
+
+### ValidationWriterFactory::create with a TableFormatterConfig argument
 
 The recently added (in powsybl 2.5.0) `ValidationWriterFactory::create` method which takes a `TableFormatterConfig` argument has been removed. The deprecated overload of `ValidationWriterFactory::create` which does *not* take a `TableFormatterConfig` argument has been undeprecated and should be reused instead.
+
+### Deleting constructors using a `TableFormatterConfig` argument
+
+After the changes in **powsybl** configuration, most constructors using a `TableFormatterConfig` argument have been deleted. You should now use the constructors without `TableFormatterConfig` and configure `table-formatter-config` using the implementation of `PlatformConfigProvider`.
 
 ## Move AFS-based classes into new modules
 
