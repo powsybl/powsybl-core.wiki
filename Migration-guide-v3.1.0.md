@@ -22,6 +22,9 @@ Add following module in dependencies if using `ContingencyStore`.
 ```
 And the old module `powsybl-scripting` is replaced by `powsybl-scripting-afs` and `powsybl-scripting-extension`.
 
-## Change path separator in `powsybl_config_dirs`
+## Change path separator and reading order in `powsybl_config_dirs` (`itools.conf`)
 
-The path separator 
+In the `itools.conf` file, several paths can be written in the `powsybl_config_dirs` parameter, indicating the different paths that can contains configuration files or the `logback-itools.xml` file.
+The separator between paths used to be `:` and is now the `File.pathSeparator` which depends on your OS: it is `:` for Unix systems and `;` for Windows systems.
+
+Furthermore, the path used in priority to retrieve the `logback-itools.xml` file is the first written path (furthest into the left) to be consistent with the reading of configuration files.
