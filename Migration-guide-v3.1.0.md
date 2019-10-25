@@ -22,3 +22,6 @@ Add following module in dependencies if using `ContingencyStore`.
 ```
 And the old module `powsybl-scripting` is replaced by `powsybl-scripting-afs` and `powsybl-scripting-extension`.
 
+## Change path separator in `powsybl_config_dirs`
+
+The path separator 
