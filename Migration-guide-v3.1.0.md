@@ -34,3 +34,17 @@ In the `itools.conf` file, several paths can be written in the `powsybl_config_d
 The separator between paths used to be `:` and is now the `File.pathSeparator` which depends on your OS: it is `:` for Unix systems and `;` for Windows systems.
 
 Furthermore, the path used in priority to retrieve the `logback-itools.xml` file is the first written path (furthest into the left) to be consistent with the reading of configuration files.
+
+## Groovy version upgrade
+Groovy is upgraded to the latest stable: groovy 2.5.8. 
+The following groovy modules are no longer included:
+* groovy-ant
+* groovy-bsf
+* groovy-groovydoc
+* groovy-jmx
+* groovy-jsr223
+* groovy-servlet
+* groovy-sql
+* groovy-test
+* groovy-testng
+(note that the groovy modules were included before, but their transitive dependencies were not. As a consequence, most of them would not work at runtime)
