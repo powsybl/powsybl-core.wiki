@@ -48,3 +48,6 @@ The following groovy modules are no longer included:
 * groovy-test
 * groovy-testng
 (note that the groovy modules were included before, but their transitive dependencies were not. As a consequence, most of them would not work at runtime)
+
+## Evolution of AFS nodes storage within MapDB
+The way AFS elements are serialized/deserialized within MapDB has evolved in order to anticipate further modifications of the AFS model. This modification does not maintain compatibility with previous versions of **powsybl**. Therefore, AFS data stored within MapDB using a previous version of **powsybl will no longer be readable with V3.1.0**.
