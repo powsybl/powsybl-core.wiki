@@ -56,3 +56,23 @@ The way AFS elements are serialized/deserialized within MapDB has evolved in ord
 Afs EventBus is a new notifications system that was added to manage Afs Events (Storage Events & Business Events). 
 Each AppStorage Implementation should have an eventBus to which it sends all its events. The event Bus Interface give us the possibility to add any message broker (kafka, rabbitMQ ...) we want, to be used as an eventBus for our application.
 (note that ListenableAppSTorage and ForwardingAppStorage are no longer used, we keep them for now to maintain a backward compatibility, use AppStorage instead and use AppSTorage.getEventBus().addListener(AppStorageListener l) to add listeners )
+
+## Computation exceptions evolutions
+First, the API does not allow multiple causes anymore. They were not correctly handled, in particular in messages and stack trace, not documented, and not used in the framework. It was finally not a good design. Use cases are not obvious : even when there are multiple command executions, usually only one exception is raised.
+
+In the case where the feature was still used, it's possible to : 
+ * have a specific processing to first "merge" the exceptions. The new possibility to add a specific message to the exception may help to give some information in the created computation exception.
+ * use the `addSuppressedException` method of the computation exception, in order to keep information about those exceptions and have them reported in the stack trace.
+
+Second, the constructor for wrapping another computation exception and an additional cause has also been removed, since the use case was not clear and the behaviour was not documented.
+If really needed, an equivalent result can be reached by using the usual builder :
+```java
+ComputationException wrapper = new ComputationException(computationException, other);
+```
+may be replaced by the use of the usual builder:
+```
+ComputationExceptionBuilder builder = new ComputationExceptionBuilder(other);
+computationException.getOutLogs().forEach((name, log) -> builder.addOutLog(name, log));
+...
+ComputationException wrapper = builder.build();
+```
