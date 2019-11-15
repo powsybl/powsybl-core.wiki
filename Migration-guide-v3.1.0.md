@@ -53,9 +53,11 @@ The following groovy modules are no longer included:
 The way AFS elements are serialized/deserialized within MapDB has evolved in order to anticipate further modifications of the AFS model. This modification does not maintain compatibility with previous versions of **powsybl**. Therefore, AFS data stored within MapDB using a previous version of **powsybl will no longer be readable with V3.1.0**.
 
 ### Afs EventBus
-Afs EventBus is a new notifications system that was added to manage Afs Events (Storage Events & Business Events). 
-Each AppStorage Implementation should have an eventBus to which it sends all its events. The event Bus Interface give us the possibility to add any message broker (kafka, rabbitMQ ...) we want, to be used as an eventBus for our application.
-(note that ListenableAppSTorage and ForwardingAppStorage are no longer used, we keep them for now to maintain a backward compatibility, use AppStorage instead and use AppSTorage.getEventBus().addListener(AppStorageListener l) to add listeners )
+Afs EventBus is a new notification system that was added to manage Afs Events (Storage Events & Business Events). 
+Each AppStorage Implementation should have an eventBus to which it sends all its events. 
+The event Bus Interface give us the possibility to add any message broker (kafka, rabbitMQ ...) we want, to be used as an eventBus for our application.
+
+(note : ListenableAppSTorage and ForwardingAppStorage are no longer used, we kept them to maintain a backward compatibility with client applications, use AppStorage instead and use `AppSTorage.getEventBus().addListener(AppStorageListener l)\ to add listeners to an AppStorage )
 
 ## Computation exceptions evolutions
 First, the API does not allow multiple causes anymore. They were not correctly handled, in particular in messages and stack trace, not documented, and not used in the framework. It was finally not a good design. Use cases are not obvious : even when there are multiple command executions, usually only one exception is raised.
