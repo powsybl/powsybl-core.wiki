@@ -52,7 +52,7 @@ The following groovy modules are no longer included:
 ## Evolution of AFS nodes storage within MapDB
 The way AFS elements are serialized/deserialized within MapDB has evolved in order to anticipate further modifications of the AFS model. This modification does not maintain compatibility with previous versions of **powsybl**. Therefore, AFS data stored within MapDB using a previous version of **powsybl will no longer be readable with V3.1.0**.
 
-## Afs EventBus
+## AFS EventBus
 Afs `EventBus` is a new notification system that was added to manage Afs Events (Storage Events & Business Events). 
 Each `AppStorage` Implementation should have an `EventBus` to which it sends all its events. 
 
