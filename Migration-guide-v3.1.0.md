@@ -58,7 +58,7 @@ Each `AppStorage` Implementation should have an `EventBus` to which it sends all
 
 The `EventBus` Interface give us the possibility to add any message broker (kafka, rabbitMQ ...) we want, to be used as an eventBus for our application.
 
-Note : `ListenableAppStorage` and `ForwardingAppStorage` are no longer used, we kept them to maintain a backward compatibility with client applications, use AppStorage instead and use `AppSTorage.getEventBus().addListener(AppStorageListener l)` to add listeners to an `AppStorage` .
+Note: `ListenableAppStorage` and `ForwardingAppStorage` are no longer used, we kept them to maintain a backward compatibility with client applications, use AppStorage instead and use `AppSTorage.getEventBus().addListener(AppStorageListener l)` to add listeners to an `AppStorage` .
 
 ## Computation exceptions evolutions
 First, the API does not allow multiple causes anymore. They were not correctly handled, in particular in messages and stack trace, not documented, and not used in the framework. It was finally not a good design. Use cases are not obvious : even when there are multiple command executions, usually only one exception is raised.
