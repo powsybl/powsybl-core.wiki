@@ -79,3 +79,5 @@ computationException.getOutLogs().forEach((name, log) -> builder.addOutLog(name,
 ...
 ComputationException wrapper = builder.build();
 ```
+## `AbstractAstTransformation` removed from powsybl-commons module.
+To avoid a dependency on Groovy runtime in powsybl-commons, this utility class have been removed and partially replaced by AstUtil in powsybl-dsl module (AST print for AST transformation debugging).
