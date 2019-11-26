@@ -81,3 +81,46 @@ ComputationException wrapper = builder.build();
 ```
 ## `AbstractAstTransformation` removed from powsybl-commons module.
 To avoid a dependency on Groovy runtime in powsybl-commons, this utility class have been removed and partially replaced by AstUtil in powsybl-dsl module (AST print for AST transformation debugging).
+
+## ThreeWindingsTransformer new model
+
+The classes `LegBase`, `Leg1` and `Leg2or3` have been replaced now by the new class `Leg` and the classes `Leg1Adder` and `Leg2or3Adder` are now `LegAdder`.
+In the previous version of IIDM, only `Leg1` had attributes G and B, and only `Leg2or3` could have a Ratio Tap Changer associated.
+
+From this version, all three legs are identical and all of them have G and B and can have a Ratio Tap Changer and/or a Phase Tap Changer associated. Rated voltage of the star bus has been added as an explicit attribute (ratedU0). By default, it is equal to the rated voltage of leg 1.
+
+The CGMES conversion has not been modified in this version. Only data compatible with previous modelling is used. Only G and B of `Leg1` and the `RatioTapChanger` of the Leg2 and Leg3 are used in the CGMES conversion. The values of G and B on Legs 2 and 3 are initialized to zero. 
+
+### To adapt existing code to the new API:
+
+**References to classes** `LegBase`, `Leg1` and `Leg2or3` **should be replaced by** `Leg`. Some examples are provided:
+
+```
+private void compareLeg(ThreeWindingsTransformer.LegBase expected, ThreeWindingsTransformer.LegBase actual)
+...
+Leg1 leg1 = Mockito.mock(Leg1.class);
+Leg2or3 leg2 = Mockito.mock(Leg2or3.class);
+```
+ should be changed by
+```
+private void compareLeg(ThreeWindingsTransformer.Leg expected, ThreeWindingsTransformer.Leg actual)
+...
+Leg leg1 = Mockito.mock(Leg.class);
+Leg leg2 = Mockito.mock(Leg.class);
+```
+**References to** `LegAdder<?> adder` , `Leg1Adder` and `Leg2or3Adder`  **should be replaced by** `LegAdder`, some examples:
+```
+public void connect(LegAdder<?> adder, int terminal)
+...
+LegAdder<Leg1Adder> l1adder = txadder.newLeg1();
+LegAdder<Leg2or3Adder> l2adder = txadder.newLeg2();
+LegAdder<Leg2or3Adder> l3adder = txadder.newLeg3();
+```
+should be changed by
+```
+public void connect(LegAdder adder, int terminal)
+...
+LegAdder l1adder = txadder.newLeg1();
+LegAdder l2adder = txadder.newLeg2();
+LegAdder l3adder = txadder.newLeg3();
+```
