@@ -26,7 +26,6 @@ Add following module in dependencies if using `ContingencyStore`.
   <version>3.1.0</version>
 </dependency>
 ```
-And the old module `powsybl-scripting` is replaced by `powsybl-scripting-afs` and `powsybl-scripting-extension`.
 
 ## Change path separator and reading order in `powsybl_config_dirs` (`itools.conf`)
 
@@ -128,3 +127,6 @@ LegAdder l3adder = txadder.newLeg3();
 ## IIDM XML v1.1
 
 From this version, IIDM XML generated files will be version 1.1 if not explicitly specified. Using previous versions of IIDM-XML converter modules to read such files will not work: you will have to update them to this version to be able to import them.
+
+## Scripting
+TO BE DONE
