@@ -132,12 +132,15 @@ All AFS modules have been moved to a new [powsybl-afs](https://github.com/powsyb
 
 ### Action DSL
 The module's name changed from `powsybl-action-dsl-afs` to `powsybl-afs-action-dsl`.
+
 The package's name changed from `com.powsybl.action.dsl.afs` to `com.powsybl.afs.action.dsl`
 
 ### Contingencies
 The module's name changed from `powsybl-contingency-afs` to `powsybl-afs-contingency`.
+
 The package's name changed from `com.powsybl.contingency.afs` to `com.powsybl.afs.contingency`
 
 ### Security analysis
 The module's names changed from `powsybl-security-analysis-afs` to `powsybl-afs-security-analysis` and from `powsybl-security-analysis-afs-local` to `powsybl-security-afs-analysis-local`.
+
 The package's names changed from `com.powsybl.security.afs` to `com.powsybl.afs.security` and from `com.powsybl.security.afs.local` to `com.powsybl.afs.security.local`
