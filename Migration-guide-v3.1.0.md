@@ -146,21 +146,21 @@ The module's names changed from `powsybl-security-analysis-afs` to `powsybl-afs-
 The package's names changed from `com.powsybl.security.afs` to `com.powsybl.afs.security` and from `com.powsybl.security.afs.local` to `com.powsybl.afs.security.local`
 
 ### Network conversion tool
-Option 'groovy-script' of 'convert-network' itools command has been removed. I was a usefull command for applying a Groovy script to a XIIDM file (or any other format supported by PowSyBl):
+The `groovy-script` option of `convert-network` itools command has been removed. It was a useful command for applying a Groovy script to a network file, in order to modify the grid:
 
 ```bash
-itools convert-network --input-file n.xiidm --output-format XIIDM --output-file n2.xiidm --groovy-script modif.groovy
+$> itools convert-network --input-file n.xiidm --output-format XIIDM --output-file n2.xiidm --groovy-script modif.groovy
 ```
 
-It is now possible to do the same using only a Groovy code. First we have to create 'modif.groovy' like this:
+It is now possible to do exactly the same thing using only a Groovy code. First we have to create 'modif.groovy' like this:
 ```groovy
 n = loadNetwork('/tmp/n.xiidm')
 // modify the network
 saveNetwork('/tmp/n2.xiidm')
 ```
 
-Then Groovy script can be executed with the following itools command:
+Then the groovy script can be executed with the following itools command:
 ```bash
-itools run-script --file modif.groovy
+$> itools run-script --file modif.groovy
 ```
 
