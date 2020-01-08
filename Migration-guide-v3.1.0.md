@@ -145,7 +145,7 @@ The module's names changed from `powsybl-security-analysis-afs` to `powsybl-afs-
 
 The package's names changed from `com.powsybl.security.afs` to `com.powsybl.afs.security` and from `com.powsybl.security.afs.local` to `com.powsybl.afs.security.local`
 
-### Network conversion tool
+## Network conversion tool
 The `groovy-script` option of `convert-network` itools command has been removed. It was a useful command for applying a Groovy script to a network file, in order to modify the grid:
 
 ```bash
