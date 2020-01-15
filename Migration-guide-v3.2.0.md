@@ -6,3 +6,6 @@ The new features of IIDM 1.1 are:
 
 ### Regulating terminal for `StaticVarCompensator`
 `StaticVarCompensator` can now regulate remotely. Hence, a new field `regulatingTerminal` is added if it is the case when serialized in a XIIDM file.
+
+### `ThreeWindingsTransformer`
+`ThreeWindingsTransformer` can now support a ratio tap changer and a phase tap changer at each of its legs. Furthermore, each leg has a magnetizing conductance (`g1`, `g2` or `g3`) and a magnetizing susceptance (`b1`, `b2` or `b3`).
