@@ -27,7 +27,9 @@ The new features of IIDM/XIIDM 1.1 are:
 `StaticVarCompensator` can now regulate remotely. Hence, a new field `regulatingTerminal` is added if it is the case when serialized in a XIIDM file. This feature can not be interpreted by version 1.0: if your network has a static var compensator with a remote regulating terminal, the serialization in version 1.0 will fail. You will have to serialize it in version 1.1.
 
 ### `ThreeWindingsTransformer`
-`ThreeWindingsTransformer` can now support a ratio tap changer and a phase tap changer at each of its legs. Furthermore, each leg has a magnetizing conductance (`g1`, `g2` or `g3`) and a magnetizing susceptance (`b1`, `b2` or `b3`). This feature can not be interpreted by version 1.0: if your network has a three windings transformer with a new attribute (`g2`, `b2`, `g3` or `b3`) which does not equal to zero, a phase tap changer on any leg or a ratio tap changer on leg 1, the serialization in version 1.0 will fail. You will have to serialize it in version 1.1.
+`ThreeWindingsTransformer` can now support a ratio tap changer and a phase tap changer at each of its legs. Furthermore, each leg has a magnetizing conductance (`g1`, `g2` or `g3`) and a magnetizing susceptance (`b1`, `b2` or `b3`). It also now has a `ratedU0` attribute which indicates the theorical nominal voltage of its bus star. By default, `ratedU0` equals to `ratedU1` (nominal voltage at leg 1). 
+
+These features can not always be interpreted by version 1.0: if your network has a three windings transformer with `g2`, `b2`, `g3` or `b3` which does not equal to zero, `ratedU0` which does not equal  `ratedU1`, a phase tap changer on any leg or a ratio tap changer on leg 1, the serialization in version 1.0 will fail. You will have to serialize it in version 1.1.
 
 ## Deprecated `AbstractConnectableXml.writeCurrentLimits` methods
 
