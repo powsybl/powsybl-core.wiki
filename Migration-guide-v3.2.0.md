@@ -9,7 +9,7 @@ In order to **write** XIIDM files in previous versions (e.g. the version 1.0), y
 import-export-parameters-default-value:
   iidm.export.xml.version: 1.0
 ```
-or use an `ExpotOptions` object in your parameters with a suitable set version:
+or use the Java object `ExportOptions` in your parameters with a suitable set version:
 ```java
 ... // do something
 ExportOptions options = new ExportOptions().setVersion("1.0");
