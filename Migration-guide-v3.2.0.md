@@ -13,7 +13,7 @@ import-export-parameters-default-value:
 
 Reading XIIDM files in previous versions does not require any particular configuration.
 
-The new features of IIDM/XIIDM 1.1 are:
+The new features of XIIDM 1.1 are:
 
 ### Regulating terminal for `StaticVarCompensator`
 `StaticVarCompensator` can now regulate remotely. Hence, a new field `regulatingTerminal` is added if it is the case when serialized in a XIIDM file.
