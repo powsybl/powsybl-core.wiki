@@ -9,6 +9,14 @@ In order to **write** XIIDM files in previous versions (e.g. the version 1.0), y
 import-export-parameters-default-value:
   iidm.export.xml.version: 1.0
 ```
+or use an `ExpotOptions` object in your parameters with a suitable set version:
+```java
+... // do something
+ExportOptions options = new ExportOptions().setVersion("1.0");
+NetworkXml.write(network, options, path);
+... // do something
+```
+
 :warning: *Writing XIIDM files in previous versions will only be possible if the network you want to serialize has no new attributes or has only new attributes that can be interpreted in the previous versions.*
 
 Reading XIIDM files in previous versions does not require any particular configuration.
