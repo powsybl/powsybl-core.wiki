@@ -1,6 +1,17 @@
 ## Migrate to IIDM 1.1
 
-At this release, IIDM has been changed to version 1.1. Consequently, if you are using a XIIDM converter from powsybl-core v3.2.0 and above to write IIDM network files, you should use a XIIDM converter from powsybl-core v3.2.0  to read them as well without issues.
+At this release, IIDM has been changed to version 1.1. Consequently, if you are using a XIIDM converter from powsybl-core v3.2.0 and above to write IIDM network files **in version 1.1**, you should use a XIIDM converter from powsybl-core v3.2.0  to read them as well without issues.
+
+**Please note that it is possible to read and write XIIDM files in previous IIDM-XML versions.**
+
+In order to **write** XIIDM files in previous versions (e.g. the version 1.0), you need to use the following configuration property:
+```yaml
+import-export-parameters-default-value:
+  iidm.export.xml.version: 1.0
+```
+:warning: *Writing XIIDM files in previous versions will only be possible if the network you want to serialize has no new attributes or has only new attributes that can be interpreted in the previous versions.*
+
+Reading XIIDM files in previous versions does not require any particular configuration.
 
 The new features of IIDM 1.1 are:
 
@@ -9,3 +20,16 @@ The new features of IIDM 1.1 are:
 
 ### `ThreeWindingsTransformer`
 `ThreeWindingsTransformer` can now support a ratio tap changer and a phase tap changer at each of its legs. Furthermore, each leg has a magnetizing conductance (`g1`, `g2` or `g3`) and a magnetizing susceptance (`b1`, `b2` or `b3`).
+
+## Deprecated `AbstractConnectableXml.writeCurrentLimits` methods
+
+From this release, the methods `AbstractConnectableXml.writeCurrentLimits(Integer, CurrentLimits, XMLStreamWriter)` and `AbstractConnectableXml.writeCurrentLimits(Integer, CurrentLimits, XMLStreamWriter, String) are deprecated. The IIDM-XML version (Java object `IidmXmlVersion`) has to be explicitly put as a parameter as well. To keep **the same behavior** please respectively write:
+```java
+AbstractConnectableXml.writeCurrentLimits(1, limits, writer, IidmXmlConstants.CURRENT_IIDM_XML_VERSION);
+AbstractConnectableXml.writeCurrentLimits(1, limits, writer, nsUri, IidmXmlConstants.CURRENT_IIDM_XML_VERSION);
+```
+instead of:
+```java
+AbstractConnectableXml.writeCurrentLimits(1, limits, writer);
+AbstractConnectableXml.writeCurrentLimits(1, limits, writer, nsUri);
+```
