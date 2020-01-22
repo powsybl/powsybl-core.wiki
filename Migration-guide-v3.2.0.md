@@ -17,17 +17,17 @@ NetworkXml.write(network, options, path);
 ... // do something
 ```
 
-:warning: *Writing XIIDM files in previous versions will only be possible if the network you want to serialize has no new attributes or has only new attributes that can be interpreted in the previous versions.*
+:warning: *Writing XIIDM files in previous versions will only be possible if the network you want to serialize has no new features or has only new features that can be interpreted in the previous versions.*
 
 Reading XIIDM files in previous versions does not require any particular configuration.
 
 The new features of IIDM/XIIDM 1.1 are:
 
 ### Regulating terminal for `StaticVarCompensator`
-`StaticVarCompensator` can now regulate remotely. Hence, a new field `regulatingTerminal` is added if it is the case when serialized in a XIIDM file.
+`StaticVarCompensator` can now regulate remotely. Hence, a new field `regulatingTerminal` is added if it is the case when serialized in a XIIDM file. This feature can not be interpreted by version 1.0: if your network has a static var compensator with a remote regulating terminal, the serialization in version 1.0 will fail. You will have to serialize it in version 1.1.
 
 ### `ThreeWindingsTransformer`
-`ThreeWindingsTransformer` can now support a ratio tap changer and a phase tap changer at each of its legs. Furthermore, each leg has a magnetizing conductance (`g1`, `g2` or `g3`) and a magnetizing susceptance (`b1`, `b2` or `b3`).
+`ThreeWindingsTransformer` can now support a ratio tap changer and a phase tap changer at each of its legs. Furthermore, each leg has a magnetizing conductance (`g1`, `g2` or `g3`) and a magnetizing susceptance (`b1`, `b2` or `b3`). This feature can not be interpreted by version 1.0: if your network has a three windings transformer with a new attribute (`g2`, `b2`, `g3` or `b3`) which does not equal to zero, a phase tap changer on any leg or a ratio tap changer on leg 1, the serialization in version 1.0 will fail. You will have to serialize it in version 1.1.
 
 ## Deprecated `AbstractConnectableXml.writeCurrentLimits` methods
 
