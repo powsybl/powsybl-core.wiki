@@ -1,4 +1,4 @@
-## Migrate to IIDM 1.1
+## Migrate to XIIDM 1.1
 
 At this release, IIDM has been changed to version 1.1. Consequently, if you are using a XIIDM converter from powsybl-core v3.2.0 and above to write IIDM network files **in version 1.1**, you should use a XIIDM converter from powsybl-core v3.2.0  to read them as well without issues.
 
@@ -13,7 +13,7 @@ import-export-parameters-default-value:
 
 Reading XIIDM files in previous versions does not require any particular configuration.
 
-The new features of IIDM 1.1 are:
+The new features of IIDM/XIIDM 1.1 are:
 
 ### Regulating terminal for `StaticVarCompensator`
 `StaticVarCompensator` can now regulate remotely. Hence, a new field `regulatingTerminal` is added if it is the case when serialized in a XIIDM file.
