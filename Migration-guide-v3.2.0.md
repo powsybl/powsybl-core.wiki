@@ -41,6 +41,12 @@ The shunt compensator' model and its serialization has been entirely changed in 
 TODO
 ```
 
+### Linear and Non-linear shunt compensator's models
+
+```
+TODO
+```
+
 ## Deprecated `AbstractConnectableXml.writeCurrentLimits` methods
 
 From this release, the methods `AbstractConnectableXml.writeCurrentLimits(Integer, CurrentLimits, XMLStreamWriter)` and `AbstractConnectableXml.writeCurrentLimits(Integer, CurrentLimits, XMLStreamWriter, String)` are deprecated. The IIDM-XML version (Java object `IidmXmlVersion`) has to be explicitly put as a parameter as well. To keep **the same behavior** please respectively write:
