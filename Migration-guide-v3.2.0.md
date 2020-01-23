@@ -31,6 +31,16 @@ The new features of IIDM/XIIDM 1.1 are:
 
 These features can not always be interpreted by version 1.0: if your network has a three windings transformer with `g2`, `b2`, `g3` or `b3` which does not equal to zero, `ratedU0` which does not equal  `ratedU1`, a phase tap changer on any leg or a ratio tap changer on leg 1, the serialization in version 1.0 will fail. You will have to serialize it in version 1.1.
 
+### Shunt Compensator
+
+The shunt compensator' model and its serialization has been entirely changed in this new IIDM-XML version.
+
+#### Regulation
+
+```
+TODO
+```
+
 ## Deprecated `AbstractConnectableXml.writeCurrentLimits` methods
 
 From this release, the methods `AbstractConnectableXml.writeCurrentLimits(Integer, CurrentLimits, XMLStreamWriter)` and `AbstractConnectableXml.writeCurrentLimits(Integer, CurrentLimits, XMLStreamWriter, String)` are deprecated. The IIDM-XML version (Java object `IidmXmlVersion`) has to be explicitly put as a parameter as well. To keep **the same behavior** please respectively write:
