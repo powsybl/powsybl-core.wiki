@@ -41,7 +41,7 @@ The shunt compensator' model and its serialization has been entirely changed in 
 TODO
 ```
 
-### Linear and Non-linear shunt compensator's models
+#### Linear and Non-linear shunt compensator's models
 
 ```
 TODO
