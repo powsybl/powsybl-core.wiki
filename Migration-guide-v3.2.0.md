@@ -46,16 +46,3 @@ To know more about these attributes and their default values, [go to the documen
 ```
 TODO
 ```
-
-## Deprecated `AbstractConnectableXml.writeCurrentLimits` methods
-
-From this release, the methods `AbstractConnectableXml.writeCurrentLimits(Integer, CurrentLimits, XMLStreamWriter)` and `AbstractConnectableXml.writeCurrentLimits(Integer, CurrentLimits, XMLStreamWriter, String)` are deprecated. The IIDM-XML version (Java object `IidmXmlVersion`) has to be explicitly put as a parameter as well. To keep **the same behavior** please respectively write:
-```java
-AbstractConnectableXml.writeCurrentLimits(1, limits, writer, IidmXmlConstants.CURRENT_IIDM_XML_VERSION);
-AbstractConnectableXml.writeCurrentLimits(1, limits, writer, nsUri, IidmXmlConstants.CURRENT_IIDM_XML_VERSION);
-```
-instead of:
-```java
-AbstractConnectableXml.writeCurrentLimits(1, limits, writer);
-AbstractConnectableXml.writeCurrentLimits(1, limits, writer, nsUri);
-```
