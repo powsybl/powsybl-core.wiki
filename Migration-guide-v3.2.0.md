@@ -46,3 +46,9 @@ To know more about these attributes and their default values, [go to the documen
 ```
 TODO
 ```
+
+## Deprecate `AbstractConnectableXml.writeCurrentLimits` methods without an `IidmXmlVersion` parameter
+
+```
+TODO
+```
