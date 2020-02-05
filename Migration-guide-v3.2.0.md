@@ -79,4 +79,4 @@ and if it is called elsewhere, add:
   <version>3.2.0</version>
 </dependency>
 ```
-To know more about this new configuration module, go to the documentation page of [network module configuration](http://www.powsybl.org/docs/todo.html).
+To know more about this new configuration module, go to the documentation page of [network module configuration](http://www.powsybl.org/docs/configuration/modules/network.html).
