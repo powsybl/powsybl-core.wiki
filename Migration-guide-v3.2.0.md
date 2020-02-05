@@ -59,3 +59,23 @@ respectively use:
 AbstractConnectableXml.writeCurrentLimits(index, limits, writer, IidmXmlConstants.CURRENT_IIDM_XML_VERSION);
 AbstractConnectableXml.writeCurrentLimits(index, limits, writer, nsUri, IidmXmlConstants.CURRENT_IIDM_XML_VERSION);
 ```
+
+## Default IIDM implementation depends on configuration
+
+From this release, the default IIDM implementation is not hard-coded anymore, it can be found in the dependencies graph or in the configuration. Hence, it is now necessary to add an implementation of PowSyBl configuration in your `pom.xml` file whenever an IIDM implementation is called. In order to keep the behavior of previous releases, if the default IIDM implementation is called in your test, add this dependency:
+```xml
+<dependency>
+  <groupId>com.powsybl</groupId>
+  <artifactId>powsybl-config-test</artifactId>
+  <version>3.2.0</version>
+  <scope>test</scope>
+</dependency>
+```
+and if it is called elsewhere, add:
+```xml
+<dependency>
+  <groupId>com.powsybl</groupId>
+  <artifactId>powsybl-config-classic</artifactId>
+  <version>3.2.0</version>
+</dependency>
+```
