@@ -80,3 +80,16 @@ and if it is called elsewhere, add:
 </dependency>
 ```
 To know more about this new configuration module, go to the documentation page of [network module configuration](http://www.powsybl.org/docs/configuration/modules/network.html).
+
+## Change property name in load-flow configuration module
+
+From this release, the name of the property to choose the load-flow default implementation is not `default` anymore but `default-impl-name`. Replace your configuration accordingly as follows:
+```yaml
+load-flow:
+    default-impl-name: your-default-implementation-name
+```
+instead of:
+```yaml
+load-flow:
+    default: your-default-implementation-name
+```
