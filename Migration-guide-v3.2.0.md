@@ -93,3 +93,19 @@ instead of:
 load-flow:
     default: your-default-implementation-name
 ```
+
+## Moved classes from iidm-impl artifact to iidm-api artifact
+The following classes have moved
+Before:
+```
+com.powsybl.iidm.network.impl/Validable
+com.powsybl.iidm.network.impl/ValidationException
+com.powsybl.iidm.network.impl/ValidationUtil
+```
+
+After
+```
+com.powsybl.iidm.network.Validable
+com.powsybl.iidm.network.ValidationException
+com.powsybl.iidm.network.ValidationUtil   
+```
