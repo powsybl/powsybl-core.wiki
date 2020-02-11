@@ -98,9 +98,9 @@ load-flow:
 The following classes have moved
 Before:
 ```
-com.powsybl.iidm.network.impl/Validable
-com.powsybl.iidm.network.impl/ValidationException
-com.powsybl.iidm.network.impl/ValidationUtil
+com.powsybl.iidm.network.impl.Validable
+com.powsybl.iidm.network.impl.ValidationException
+com.powsybl.iidm.network.impl.ValidationUtil
 ```
 
 After
