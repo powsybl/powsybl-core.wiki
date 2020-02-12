@@ -113,3 +113,5 @@ com.powsybl.iidm.network.ValidationUtil
 
 ## IEEE CDF import format has been renamed
 'IEEE CDF' is now IEEE-CDF
+
+## InternalConnectionAdder does not inherit anymore from IdentifiableAdder
