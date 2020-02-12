@@ -110,3 +110,6 @@ com.powsybl.iidm.network.Validable
 com.powsybl.iidm.network.ValidationException
 com.powsybl.iidm.network.ValidationUtil   
 ```
+
+## IEEE CDF import format has been renamed
+'IEEE CDF' is now IEEE-CDF
