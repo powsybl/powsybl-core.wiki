@@ -116,10 +116,11 @@ Importer ieeeCdfImporter = Importers.getImporter("IEEE-CDF");
 ## New Extension API
 A new extension API is available. It allows to choose the extension implementation at runtime. It works like this:
 ```java
-//Old API
+// Old API
 // new Extension hardcodes the implementation
 extendable.addExtension(Extension.class, new Extension(data));
-//new API
+
+// new API
 // the extension implementation is selected at 
 // runtime based on the implementation of the extendable.
 // This is only possible for extensions that
