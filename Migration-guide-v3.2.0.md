@@ -102,6 +102,13 @@ com.powsybl.iidm.network.ValidationUtil
 ```
 
 ## IEEE CDF import format has been renamed
-'IEEE CDF' is now IEEE-CDF
+`IEEE CDF` is now `IEEE-CDF`. Be careful to update your code accordingly e.g. replace:
+```java
+Importer ieeeCdfImporter = Importers.getImporter("IEEE CDF");
+```
+by
+```java
+Importer ieeeCdfImporter = Importers.getImporter("IEEE-CDF");
+```
 
 ## InternalConnectionAdder does not inherit anymore from IdentifiableAdder
