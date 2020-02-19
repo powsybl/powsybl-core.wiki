@@ -37,6 +37,16 @@ Shunt compensators can now be regulated. New attributes (`regulation (boolean)`,
 
 To know more about these attributes and their default values, [go to the documentation page of `ShuntCompensator`](http://www.powsybl.org/docs/iidm/model/shuntCompensator.html).
 
+### `targetDeadband` attribute in `RatioTapChanger` and `PhaseTapChanger`
+
+The attribute `targetDeadband` in `RatioTapChanger` and `PhaseTapChanger` is now required **if** `RatioTapChanger.regulating` is set to `true` or `PhaseTapChanger.regulationMode` is not set to `FIXED_TAP`.
+
+If `targetDeadband` is not defined in these cases, an exception will be thrown. Hence, add the line:
+```java
+tapChanger.setTargetDeadband(0.0);
+```
+to keep the same behavior as before. You can also of course add another value if it is more appropriate to your use case. At any rate, in the cases described above, `targetDeadband` should not be `Double.NaN`.
+
 ## Deprecate `AbstractConnectableXml.writeCurrentLimits` methods without an `IidmXmlVersion` parameter
 
 From this release, the methods `AbstractConnectableXml.writeCurrentLimits(Integer, CurrentLimits, XMLStreamWriter)` and `AbstractConnectableXml.writeCurrentLimits(Integer, CurrentLimits, XMLStreamWriter, String)` are deprecated. In order to keep the same behavior, instead of:
