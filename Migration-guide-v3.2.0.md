@@ -45,7 +45,7 @@ If `targetDeadband` is not defined in these cases, an exception will be thrown. 
 ```java
 tapChanger.setTargetDeadband(0.0);
 ```
-to keep the same behavior as before. You can also of course add another value if it is more appropriate to your use case. At any rate, in the cases described above, `targetDeadband` should not be `Double.NaN`.
+to keep the same behavior as before. Of course, you can also add another value if it is more appropriate to your use case. At any rate, in the cases described above, `targetDeadband` should not be `Double.NaN`.
 
 ## Deprecate `AbstractConnectableXml.writeCurrentLimits` methods without an `IidmXmlVersion` parameter
 
