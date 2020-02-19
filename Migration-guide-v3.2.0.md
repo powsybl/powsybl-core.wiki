@@ -121,7 +121,9 @@ by
 Importer ieeeCdfImporter = Importers.getImporter("IEEE-CDF");
 ```
 
-## InternalConnectionAdder does not inherit anymore from IdentifiableAdder
+## `InternalConnectionAdder` does not inherit from `IdentifiableAdder` anymore
+
+From this release, `InternalConnectionAdder` does not inherit from `IdentifiableAdder` anymore. Therefore, the methods `InternalConnectionAdder.setId(String)`, `InternalConnectionAdder.setName(String)` and `InternalConnectionAdder.setEnsureIdUnicity(boolean)` do not exist anymore. Be careful to delete them from your code.
 
 ## New Extension API
 A new extension API is available. It allows to choose the extension implementation at runtime. It works like this:
