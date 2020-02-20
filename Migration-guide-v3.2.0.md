@@ -7,7 +7,7 @@ At this release, IIDM has been changed to version 1.1. Consequently, if you are 
 In order to **write** XIIDM files in previous versions (e.g. the version 1.0), you need to use the following configuration property:
 ```yaml
 import-export-parameters-default-value:
-  iidm.export.xml.version: 1.0
+  iidm.export.xml.version: "1.0"
 ```
 or use the Java object `ExportOptions` in your parameters with a suitable set version:
 ```java
