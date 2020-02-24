@@ -148,6 +148,6 @@ For clients, migrating to the new API means that their code will be usable by ot
 A new argument `Vcontrolled` has been added to method `checkSVCs`. Now, this method has three voltage arguments: <br>
 `vControlled` specifies the voltage of the controlled bus. <br>
 `vController` specifies the  voltage of the controller bus and <br>
-`nominalVcontroller` specifies the nominal voltage of the controller bus. 
-<p>
+`nominalVcontroller` specifies the nominal voltage of the controller bus.<br>
+
 `vControlled` and `vController` must be equal if the control is local (controlled and controller buses are the same) and will have different values when the control is remote.
