@@ -142,3 +142,12 @@ extendable.newExtension(ExtensionBuilder.class).withData(data).add();
 Using the previous API still works, but extensions will be gradually migrated to the new API. Using extensions that have been migrated to the new API with the old API will not be compatible: you will usually need to replace `new Extension()` by `new ExtensionImpl()`
 For clients, migrating to the new API means that their code will be usable by other implementations than the default in memory implementation.
 
+### Loadflow validation. `StaticVarCompensator` check.
+
+`StaticVarCompensator` check has been extended to support remote control. 
+A new argument `Vcontrolled` has been added to method `checkSVCs`. Now, this method has three voltage arguments: 
+`vControlled` specifies the voltage of the controlled bus. 
+`vController` specifies the  voltage of the controller bus and 
+`nominalVcontroller` specifies the nominal voltage of the controller bus. 
+
+`vControlled` and `vController` must be equal if the control is local (controlled and controller buses are the same) and will have different values when the control is remote.
