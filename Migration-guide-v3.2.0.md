@@ -145,9 +145,9 @@ For clients, migrating to the new API means that their code will be usable by ot
 ### Loadflow validation. `StaticVarCompensator` check.
 
 `StaticVarCompensator` check has been extended to support remote control. 
-A new argument `Vcontrolled` has been added to method `checkSVCs`. Now, this method has three voltage arguments: 
-`vControlled` specifies the voltage of the controlled bus. 
-`vController` specifies the  voltage of the controller bus and 
+A new argument `Vcontrolled` has been added to method `checkSVCs`. Now, this method has three voltage arguments: <br>
+`vControlled` specifies the voltage of the controlled bus. <br>
+`vController` specifies the  voltage of the controller bus and <br>
 `nominalVcontroller` specifies the nominal voltage of the controller bus. 
-
+<p>
 `vControlled` and `vController` must be equal if the control is local (controlled and controller buses are the same) and will have different values when the control is remote.
