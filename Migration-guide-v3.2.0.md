@@ -31,22 +31,6 @@ The new features of IIDM/XIIDM 1.1 are:
 
 These features can not always be interpreted by version 1.0: if your network has a three windings transformer with `g2`, `b2`, `g3` or `b3` which does not equal to zero, `ratedU0` which does not equal  `ratedU1`, a phase tap changer on any leg or a ratio tap changer on leg 1, the serialization in version 1.0 will fail. You will have to serialize it in version 1.1.
 
-### Regulation for `ShuntCompensator`
-
-Shunt compensators can now be regulated. New attributes (`regulation (boolean)`, `targetV (double)`, `targetDeadband (double)` and `regulatingTerminal (Terminal)`) have been added to `ShuntCompensator` and can be set and accessed. However, to serialize or deserialize a shunt compensator with any of these attributes with a non-default value, IIDM-XML version 1.1 must be used. Otherwise, the serialization and deserialization will fail.
-
-To know more about these attributes and their default values, [go to the documentation page of `ShuntCompensator`](http://www.powsybl.org/docs/iidm/model/shuntCompensator.html).
-
-### `targetDeadband` attribute in `RatioTapChanger` and `PhaseTapChanger`
-
-The attribute `targetDeadband` in `RatioTapChanger` and `PhaseTapChanger` is now required **if** `RatioTapChanger.regulating` is set to `true` or `PhaseTapChanger.regulationMode` is not set to `FIXED_TAP`.
-
-If `targetDeadband` is not defined in these cases, an exception will be thrown. Hence, add the line:
-```java
-tapChangerAdder.setTargetDeadband(0.0);
-```
-to keep the same behavior as before. Of course, you can also add another value if it is more appropriate to your use case. At any rate, in the cases described above, `targetDeadband` should not be `Double.NaN`.
-
 ### Network extensions' versions are configurable when exporting
 
 From this release, the network extensions' XML serializers are versionable. By default, network extensions will be exported in the most recent version supported by their XML serializer **and** compatible with the IIDM-XML version in which the network will be exported.
