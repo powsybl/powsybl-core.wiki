@@ -136,6 +136,8 @@ extendable.newExtension(ExtensionBuilder.class).withData(data).add();
 Using the previous API still works, but extensions will be gradually migrated to the new API. Using extensions that have been migrated to the new API with the old API will not be compatible: you will usually need to replace `new Extension()` by `new ExtensionImpl()`
 For clients, migrating to the new API means that their code will be usable by other implementations than the default in memory implementation.
 
+If you have a custom implementation of the `Extendable` API, you will also have to code an implementation of the method `<E extends Extension<Generator>, B extends ExtensionAdder<Generator, E>> B newExtension(Class<B> type)`.
+
 ### Loadflow validation. `StaticVarCompensator` check.
 
 `StaticVarCompensator` check has been extended to support remote control. 
