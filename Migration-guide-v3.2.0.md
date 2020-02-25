@@ -47,6 +47,16 @@ tapChangerAdder.setTargetDeadband(0.0);
 ```
 to keep the same behavior as before. Of course, you can also add another value if it is more appropriate to your use case. At any rate, in the cases described above, `targetDeadband` should not be `Double.NaN`.
 
+### Network extensions' versions are configurable when exporting
+
+From this release, the network extensions' XML serializers are versionable. By default, network extensions will be exported in the most recent version supported by their XML serializer **and** compatible with the IIDM-XML version in which the network will be exported.
+If you want to export the extension in a specific previous version (X.Y.Z) supported by their XML serializer **and** compatible with the IIDM-XML version in which the network will be exported, you will have to update your configuration:
+
+```yaml
+import-export-parameters-default-value:
+  iidm.export.xml.extensionName.version: "X.Y.Z"
+```
+
 ## Deprecate `AbstractConnectableXml.writeCurrentLimits` methods without an `IidmXmlVersion` parameter
 
 From this release, the methods `AbstractConnectableXml.writeCurrentLimits(Integer, CurrentLimits, XMLStreamWriter)` and `AbstractConnectableXml.writeCurrentLimits(Integer, CurrentLimits, XMLStreamWriter, String)` are deprecated. In order to keep the same behavior, instead of:
