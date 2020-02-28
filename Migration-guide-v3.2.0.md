@@ -41,6 +41,16 @@ import-export-parameters-default-value:
   iidm.export.xml.extensionName.version: "X.Y.Z"
 ```
 
+### New way to express voltages and angles in Node/Breaker topology
+
+From this release, voltages and angles will not be expressed as attributes of the XML element `iidm:busbarSection` but in a new `iidm:bus` sub-element of `iidm:nodeBreakerTopology`.
+
+Consequently, from XIIDM 1.1, the attributes `v` and `angle` will not be written nor read anymore and the attribute `iidm:bus` will be written for every electrical bus of the network with a defined voltage or a defined angle. It will be serialized as below:
+```xml
+<iidm:bus v="234.40912" angle="0.0" nodes="0,1,2,3,4"/>
+```
+`v` and `angle` represent the voltage and angle of this bus while the list of `nodes` are all the voltage level's nodes in a same electrical bus.
+
 ## Deprecate `AbstractConnectableXml.writeCurrentLimits` methods without an `IidmXmlVersion` parameter
 
 From this release, the methods `AbstractConnectableXml.writeCurrentLimits(Integer, CurrentLimits, XMLStreamWriter)` and `AbstractConnectableXml.writeCurrentLimits(Integer, CurrentLimits, XMLStreamWriter, String)` are deprecated. In order to keep the same behavior, instead of:
