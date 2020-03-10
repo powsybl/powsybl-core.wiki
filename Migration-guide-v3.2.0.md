@@ -21,35 +21,7 @@ NetworkXml.write(network, options, path);
 
 Reading XIIDM files in previous versions does not require any particular configuration.
 
-The new features of IIDM/XIIDM 1.1 are:
-
-### Regulating terminal for `StaticVarCompensator`
-`StaticVarCompensator` can now regulate remotely. Hence, a new field `regulatingTerminal` is added if it is the case when serialized in a XIIDM file. This feature can not be interpreted by version 1.0: if your network has a static var compensator with a remote regulating terminal, the serialization in version 1.0 will fail. You will have to serialize it in version 1.1.
-
-### `ThreeWindingsTransformer`
-`ThreeWindingsTransformer` can now support a ratio tap changer and a phase tap changer at each of its legs. Furthermore, each leg has a magnetizing conductance (`g1`, `g2` or `g3`) and a magnetizing susceptance (`b1`, `b2` or `b3`). It also now has a `ratedU0` attribute which indicates the theorical nominal voltage of its bus star. By default, `ratedU0` equals to `ratedU1` (nominal voltage at leg 1). 
-
-These features can not always be interpreted by version 1.0: if your network has a three windings transformer with `g2`, `b2`, `g3` or `b3` which does not equal to zero, `ratedU0` which does not equal  `ratedU1`, a phase tap changer on any leg or a ratio tap changer on leg 1, the serialization in version 1.0 will fail. You will have to serialize it in version 1.1.
-
-### Network extensions' versions are configurable when exporting
-
-From this release, the network extensions' XML serializers are versionable. By default, network extensions will be exported in the most recent version supported by their XML serializer **and** compatible with the IIDM-XML version in which the network will be exported.
-If you want to export the extension in a specific previous version (X.Y.Z) supported by their XML serializer **and** compatible with the IIDM-XML version in which the network will be exported, you will have to update your configuration:
-
-```yaml
-import-export-parameters-default-value:
-  iidm.export.xml.extensionName.version: "X.Y.Z"
-```
-
-### New way to express voltages and angles in Node/Breaker topology
-
-From this release, voltages and angles will not be expressed as attributes of the XML element `iidm:busbarSection` but in a new `iidm:bus` sub-element of `iidm:nodeBreakerTopology`.
-
-Consequently, from XIIDM 1.1, the attributes `v` and `angle` will not be written nor read anymore and the attribute `iidm:bus` will be written for every electrical bus of the network with a defined voltage or a defined angle. It will be serialized as below:
-```xml
-<iidm:bus v="234.40912" angle="0.0" nodes="0,1,2,3,4"/>
-```
-`v` and `angle` represent the voltage and angle of this bus while the list of `nodes` are all the voltage level's nodes in a same electrical bus.
+For more information about the new feature, please read the documentation page on [IIDM/IIDM-XML 1.1 evolutions](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.1-evolutions).
 
 ## Deprecate `AbstractConnectableXml.writeCurrentLimits` methods without an `IidmXmlVersion` parameter
 
