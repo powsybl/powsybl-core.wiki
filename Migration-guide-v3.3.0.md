@@ -24,7 +24,7 @@ For more information about the new features, please read the documentation page 
 
 ## LoadFlowParameters version has been change to version 1.1
 
-The attribute `specificCompatibility`  has been renamed.  <br>
+The attribute `specificCompatibility`  has been renamed.  
 `specificCompatibility` is now `t2wtSplitShuntAdmittance` <br>
 
 The `isSpecificCompatibility` and `setSpecificCompatibility`  methods are now `isT2wtSplitShuntAdmittance` and `setT2wtSplitShuntAdmittance` <br>
