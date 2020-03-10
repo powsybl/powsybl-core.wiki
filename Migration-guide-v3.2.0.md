@@ -21,7 +21,7 @@ NetworkXml.write(network, options, path);
 
 Reading XIIDM files in previous versions does not require any particular configuration.
 
-For more information about the new feature, please read the documentation page on [IIDM/IIDM-XML 1.1 evolutions](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.1-evolutions).
+For more information about the new features, please read the documentation page on [IIDM/IIDM-XML 1.1 evolutions](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.1-evolutions).
 
 ## Deprecate `AbstractConnectableXml.writeCurrentLimits` methods without an `IidmXmlVersion` parameter
 
