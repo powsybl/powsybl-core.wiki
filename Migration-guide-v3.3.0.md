@@ -22,7 +22,7 @@ NetworkXml.write(network, options, path);
 Reading XIIDM files in previous versions does not require any particular configuration.
 For more information about the new features, please read the documentation page about [IIDM/IIDM-XML 1.2 evolutions](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.2-evolutions).
 
-## LoadFlowParameters version has been change to version 1.1
+## LoadFlowParameters version has been changed to version 1.1
 
 The attribute `specificCompatibility`  has been renamed.
 `specificCompatibility` is now `t2wtSplitShuntAdmittance`
