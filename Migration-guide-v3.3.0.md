@@ -21,3 +21,16 @@ NetworkXml.write(network, options, path);
 
 Reading XIIDM files in previous versions does not require any particular configuration.
 For more information about the new features, please read the documentation page about [IIDM/IIDM-XML 1.2 evolutions](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.2-evolutions).
+
+## LoadFlowParameters version has been change to version 1.1
+
+The attribute `specificCompatibility`  has been renamed.  <br>
+`specificCompatibility` is now `t2wtSplitShuntAdmittance` <br>
+The `isSpecificCompatibility` and `setSpecificCompatibility`  methods are now `isT2wtSplitShuntAdmittance` and `setT2wtSplitShuntAdmittance` <br>
+
+The previous methods `isSpecificCompatibility` and `setSpecificCompatibility` have been kept as deprecated. <br>
+
+The current behavior is: <br>
+JSON configuration files recorded with previous version (`1.0`) and previous attribute tag (`specificCompatiility`)  are supported and read. <br>
+JSON configuration files will always serialize using the current version (`1.1`) and the current attribute (`t2wtSplitShuntAdmittance`)
+  
