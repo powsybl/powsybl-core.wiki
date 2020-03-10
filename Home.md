@@ -15,4 +15,7 @@ Please visit [[our documentation website|http://powsybl.org]] to get started.
   - [powsybl-core 3.1.0](Migration-guide-v3.1.0)
   - [powsybl-core 3.2.0](Migration-guide-v3.2.0)
   - [powsybl-core 3.3.0](Migration-guide-v3.3.0)
+- IIDM/XIIDM evolutions
+  - [IIDM/XIIDM 1.1]()
+  - [IIDM/XIIDM 1.2]()
 
