@@ -26,6 +26,7 @@ For more information about the new features, please read the documentation page 
 
 The attribute `specificCompatibility`  has been renamed.  <br>
 `specificCompatibility` is now `t2wtSplitShuntAdmittance` <br>
+
 The `isSpecificCompatibility` and `setSpecificCompatibility`  methods are now `isT2wtSplitShuntAdmittance` and `setT2wtSplitShuntAdmittance` <br>
 
 The previous methods `isSpecificCompatibility` and `setSpecificCompatibility` have been kept as deprecated. <br>
