@@ -35,3 +35,9 @@ The current behavior is: <br>
 JSON configuration files recorded with previous version (`1.0`) and previous attribute tag (`specificCompatiility`)  are supported and read. <br>
 JSON configuration files will always serialize using the current version (`1.1`) and the current attribute (`t2wtSplitShuntAdmittance`)
   
+## Deletion of `voltageLevel.setNodeCount(int)` method and deprecated `voltageLevel.getNodeCount()` method
+
+From this release, it is not possible to pre-create vertices in a node/breaker voltage level's graph anymore. Vertices are created on the fly as network components are attached to the network.
+
+Consequently, the method `voltageLevel.setNodeCount(int)` has been deleted. The method `voltageLevel.getNodeCount()`, returning the count of **attached** nodes in a node/breaker voltage level has been deprecated as it is not really useful anymore. Check in your cases if it could not be replaced by the new method `voltageLevel.getMaximumNodeIndex()` which returns the maximum index of attached nodes.
+
