@@ -23,7 +23,7 @@ If `ratedS` is not set to `Double.NaN`, it should not be strictly inferior to 0.
 
 ## Deletion of `nodeCount` attribute in `nodeBreakerTopology`
 
-`TODO`
+The attribute `nodeCount` in the `nodeBreakerTopology` element has been deleted from this IIDM-XML version: it is not possible to pre-create vertices in the voltage level's graph in advance. Graph's vertices are created on the fly while attaching network components (a connectable equipment, a switch or an internal connection). When reading an IIDM-XML file in a prior version, the attribute `nodeCount` will be ignored. When writing an IIDM-XML file in a prior version, the attribute `nodeCount` will be written based on the number of vertices in the voltage level's graph.
 
 ## New Shunt Compensator model
 
