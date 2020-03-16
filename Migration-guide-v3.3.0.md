@@ -41,3 +41,24 @@ From this release, it is not possible to pre-create vertices in a node/breaker v
 
 Consequently, the method `voltageLevel.setNodeCount(int)` has been deleted. The method `voltageLevel.getNodeCount()`, returning the count of **attached** nodes in a node/breaker voltage level has been deprecated as it is not really useful anymore. Check in your cases if it could not be replaced by the new method `voltageLevel.getMaximumNodeIndex()` which returns the maximum index of attached nodes.
 
+## SecurityAnalysisResultBuilder Improvements
+SecurityAnalysisResultBuilder was not thread safe. The API has been changed to make it threadsafe when adding the violations to each contingency from different threads: The addViolation method is moved from SecurityAnalysisResultBuilder to a builder returned for this contingency. If you used a full fluent style, you don't have to do anything. If you stored intermediate results of the chained method calls, you have to update the types:
+```java
+// before
+SecurityAnalysisResultBuilder resultBuilder = ...;
+resultBuilder.contingency(contingency).setComputationOk(lfResult.isOk());
+if (lfResult.isOk()) {
+    violationDetector.checkAll(contingency, network, resultBuilder::addViolation);
+}
+resultBuilder.endContingency();
+```
+```java
+// after
+SecurityAnalysisResultBuilder resultBuilder = ...;
+SecurityAnalysisResultBuilder.PostContingencyResultBuilder builder =  resultBuilder.contingency(contingency).setComputationOk(lfResult.isOk());
+if (lfResult.isOk()) {
+    violationDetector.checkAll(contingency, network, builder::addViolation);
+}
+builder.endContingency();
+```
+Note that adding multiple violations for one given contingency is still not thread safe, but this is rarely done in parallel. the endContingency() method of the newly returned builders is where synchronization happens and will block if the endContingency of another builder is beeing called, although this should be very fast and not be a problem.
