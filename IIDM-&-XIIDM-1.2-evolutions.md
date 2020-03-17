@@ -19,6 +19,10 @@ If `ratedS` is not set to `Double.NaN`, it should not be strictly inferior to 0.
 
 ### Serialization change for shunt compensators
 
+## Any `Identifiable` can be fictitious, not only `Switch`
+
+`fictitious` is now an optional boolean attribute for every classes extending `Identifiable`.
+
 `TODO`
 
 # Fixes
