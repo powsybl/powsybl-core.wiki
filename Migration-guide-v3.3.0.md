@@ -62,3 +62,7 @@ if (lfResult.isOk()) {
 builder.endContingency();
 ```
 Note that adding multiple violations for one given contingency is still not thread safe, but this is rarely done in parallel. the endContingency() method of the newly returned builders is where synchronization happens and will block if the endContingency of another builder is beeing called, although this should be very fast and not be a problem.
+
+## IIDM-XML files can only be imported in a unique file
+
+Before this release, it was possible to export IIDM-XML files in separated files, one file for the core network and the other(s) for its extension(s). From this release, it will not be possible anymore. If you want to limit the exported extensions, configure the `iidm.export.xml.extensions` property as explained in the [XML exporter documentation page](https://www.powsybl.org/docs/iidm/exporter/iidm.html#iidmexportxmlextensions).
