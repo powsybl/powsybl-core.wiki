@@ -15,7 +15,7 @@ If `ratedS` is not set to `Double.NaN`, it should not be strictly inferior to 0.
 
 ### Breaking change in shunt compensator's API
 
-`TODO`
+The `ShuntCompensator` API has been greatly modified to support non linear shunt compensators **and** linear shunt compensators. Custom implementations of this API must be modified as well to compile. Furthermore, methods have been moved or deleted, their uses must be modified as well. To know more, please go to the [Javadoc](https://javadoc.io/doc/com.powsybl/powsybl-core/3.3.0/index.html) or to the [shunt compensator's documentation page](https://www.powsybl.org/docs/iidm/model/shuntCompensator.html).
 
 ### Serialization change for shunt compensators
 
