@@ -19,11 +19,10 @@ The `ShuntCompensator` API has been greatly modified to support non linear shunt
 
 ### Serialization change for shunt compensators
 
+`TODO`
 ## Any `Identifiable` can be fictitious, not only `Switch`
 
 `fictitious` is now an optional boolean attribute for every classes extending `Identifiable`.
-
-`TODO`
 
 # Fixes
 
