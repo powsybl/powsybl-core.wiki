@@ -1,4 +1,4 @@
-# Features
+# New features
 
 ## Regulation for `ShuntCompensator`
 
@@ -24,7 +24,7 @@ The `ShuntCompensator` API has been greatly modified to support non linear shunt
 
 `fictitious` is now an optional boolean attribute for every classes extending `Identifiable`.
 
-# Fixes
+# Changes and fixes
 
 ## `targetDeadband` attribute in `RatioTapChanger` and `PhaseTapChanger`
 
