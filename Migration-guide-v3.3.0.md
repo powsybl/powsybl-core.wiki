@@ -66,3 +66,7 @@ Note that adding multiple violations for one given contingency is still not thre
 ## IIDM-XML files can only be exported in a unique file
 
 Before this release, it was possible to export IIDM-XML files in separated files, one file for the core network and the other(s) for its extension(s). From this release, it will not be possible anymore. If you want to limit the exported extensions, configure the `iidm.export.xml.extensions` property as explained in the [XML exporter documentation page](https://www.powsybl.org/docs/iidm/exporter/iidm.html#iidmexportxmlextensions).
+
+## `Identifiable.getName()` has been deprecated
+
+From this release, the method `getName()` of `Identifiable` and its extending classes has been deprecated. Please replace it by `getNameOrId()` if you wish to keep the same behavior. You can also use `getOptionalName().orElse(...)` if you wish to have a default value different than the `Identifiable`'s id.
