@@ -70,3 +70,7 @@ Before this release, it was possible to export IIDM-XML files in separated files
 ## `Identifiable.getName()` has been deprecated
 
 From this release, the method `getName()` of `Identifiable` and its extending classes has been deprecated. Please replace it by `getNameOrId()` if you wish to keep the same behavior. You can also use `getOptionalName().orElse(...)` if you wish to have a default value different than the `Identifiable`'s id.
+
+## Modification of the sensitivity API
+
+`TODO`
