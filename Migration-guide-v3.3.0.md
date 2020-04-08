@@ -41,7 +41,7 @@ From this release, it is not possible to pre-create vertices in a node/breaker v
 
 Consequently, the method `voltageLevel.setNodeCount(int)` has been deleted. The method `voltageLevel.getNodeCount()`, returning the count of **attached** nodes in a node/breaker voltage level has been deprecated as it is not really useful anymore. Check in your cases if it could not be replaced by the new method `voltageLevel.getMaximumNodeIndex()` which returns the maximum index of attached nodes.
 
-## SecurityAnalysisResultBuilder Improvements
+## SecurityAnalysisResultBuilder Improvements (**TO BE REWORKED**)
 SecurityAnalysisResultBuilder was not thread safe. The API has been changed to make it threadsafe when adding the violations to each contingency from different threads: The addViolation method is moved from SecurityAnalysisResultBuilder to a builder returned for this contingency. If you used a full fluent style, you don't have to do anything. If you stored intermediate results of the chained method calls, you have to update the types:
 ```java
 // before
@@ -70,3 +70,7 @@ Before this release, it was possible to export IIDM-XML files in separated files
 ## `Identifiable.getName()` has been deprecated
 
 From this release, the method `getName()` of `Identifiable` and its extending classes has been deprecated. Please replace it by `getNameOrId()` if you wish to keep the same behavior. You can also use `getOptionalName().orElse(...)` if you wish to have a default value different than the `Identifiable`'s id.
+
+## New extension API
+The following extensions have been refactored to follow the new API, introduce in [powsybl v3.2.0](https://github.com/powsybl/powsybl-core/wiki/Migration-guide-v3.2.0#new-extension-api)
+- CoordinatedReactiveControl
