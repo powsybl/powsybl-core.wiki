@@ -120,10 +120,10 @@ For clients, migrating to the new API means that their code will be usable by ot
 
 If you have a custom implementation of the `Extendable` API, you will also have to code an implementation of the method `<E extends Extension<Generator>, B extends ExtensionAdder<Generator, E>> B newExtension(Class<B> type)`.
 
-## Migrated extensions
+### Migrated extensions
 The Xnode and ActivePowerControl extensions have been migrated to the new API.
 
-### Loadflow validation. `StaticVarCompensator` check.
+## Loadflow validation. `StaticVarCompensator` check.
 
 `StaticVarCompensator` check has been extended to support remote control. 
 A new argument `Vcontrolled` has been added to method `checkSVCs`. Now, this method has three voltage arguments: <br>
