@@ -61,7 +61,47 @@ if (lfResult.isOk()) {
 }
 builder.endContingency();
 ```
-Note that adding multiple violations for one given contingency is still not thread safe, but this is rarely done in parallel. the endContingency() method of the newly returned builders is where synchronization happens and will block if the endContingency of another builder is beeing called, although this should be very fast and not be a problem.
+Note that adding multiple violations for one given contingency is still not thread safe, but this is rarely done in parallel. the endContingency() method of the newly returned builders is where synchronization happens and will block if the endContingency of another builder is being called, although this should be very fast and not be a problem.
+
+### more context with builder
+Prior to 3.3.0, we could only supply one 'RunningContext' for the result builder.
+Now we can have different 'SecurityAnalysisResultContext'(see following section) supplied to builder for different steps. 
+1. A pre-contingency context could be supplied to builder like:
+```java
+builder.preContingency(preResultContext);
+```
+in this case, the 'preResultContext' would be used in creation N-situation result.
+Of course, the old method always exists, then the context passed in the constructor of builder would be used by default.
+
+2. A contingency context could be supplied to builder like:
+```java
+builder.contingency(new Contingency("contingency1"), postResultContext)
+```
+
+3. A limit violation context could be supplied with:
+```java
+builder.addViolation(violation, violationContext);
+```
+This context will be passed directly to new method `onLimitViolation()` in `SecurityAnalysisInterceptor`.
+
+## SecurityAnalysisResultContext - new context class for builder and interceptor
+This new class could be supplied to builder and consumed in new `SecurityAnalysisInterceptor` methods.
+You can create a specific context by inheritance a `DefaultSecurityAnalysisResultContext`.
+Then consume this context in a correspondent interceptor. 
+```java
+@Override
+public void onPreContingencyResult(LimitViolationsResult preContingencyResult, SecurityAnalysisResultContext context) {
+if (context instanceof MyContext) {
+                MyContext myContext = (MyContext) context;
+                // do something
+}
+```
+
+## new methods in interceptor
+All the current interceptor's methods have been deprecated, but 5 more specific new methods are added in this version.
+- 3 methods are invoked while creation results: pre-contingency result, contingency result, and final result
+- 2 methods are invoked while adding violation with/without contingency   
+
 
 ## IIDM-XML files can only be exported in a unique file
 
