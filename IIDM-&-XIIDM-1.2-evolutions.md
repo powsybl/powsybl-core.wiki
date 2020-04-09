@@ -19,6 +19,8 @@ The `ShuntCompensator` API has been greatly modified to support non linear shunt
 
 ### Serialization change for shunt compensators
 
+From this release, the `shunt` element does not exist anymore in IIDM-XML files. There are `linearShunt` representing shunt compensators with a linear model and `nonLinearShunt` representing shunt compensators with a non linear model.
+
 Please refer to the [IIDM-XML XSD schema](https://github.com/powsybl/powsybl-core/blob/master/iidm/iidm-xml-converter/src/main/resources/xsd/iidm_V1_2.xsd) for more details.
 
 ## Any `Identifiable` can be fictitious, not only `Switch`
