@@ -64,13 +64,13 @@ builder.endContingency();
 Note that adding multiple violations for one given contingency is still not thread safe, but this is rarely done in parallel. the endContingency() method of the newly returned builders is where synchronization happens and will block if the endContingency of another builder is being called, although this should be very fast and not be a problem.
 
 ### more context with builder
-Prior to 3.3.0, we could only supply one 'RunningContext' for the result builder.
-Now we can have different 'SecurityAnalysisResultContext'(see following section) supplied to builder for different steps. 
+Prior to 3.3.0, we could only supply one `RunningContext` for the result builder.
+Now we can have different `SecurityAnalysisResultContext`(see following section) supplied to builder for different steps. 
 1. A pre-contingency context could be supplied to builder like:
 ```java
 builder.preContingency(preResultContext);
 ```
-in this case, the 'preResultContext' would be used in creation N-situation result.
+in this case, the `preResultContext` would be used in creation N-situation result.
 Of course, the old method always exists, then the context passed in the constructor of builder would be used by default.
 
 2. A contingency context could be supplied to builder like:
@@ -97,7 +97,7 @@ if (context instanceof MyContext) {
 }
 ```
 
-## new methods in interceptor
+## New methods in interceptor
 All the current interceptor's methods have been deprecated, but 5 more specific new methods are added in this version.
 - 3 methods are invoked while creation results: pre-contingency result, contingency result, and final result
 - 2 methods are invoked while adding violation with/without contingency   
