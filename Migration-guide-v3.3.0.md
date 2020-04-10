@@ -84,7 +84,7 @@ builder.addViolation(violation, violationContext);
 ```
 This context will be passed directly to new method `onLimitViolation()` in `SecurityAnalysisInterceptor`.
 
-## SecurityAnalysisResultContext - new context class for builder and interceptor
+## SecurityAnalysisResultContext - new interface for builder and interceptor
 This new class could be supplied to builder and consumed in new `SecurityAnalysisInterceptor` methods.
 You can create a specific context by inheritance a `DefaultSecurityAnalysisResultContext`.
 Then consume this context in a correspondent interceptor. 
@@ -102,6 +102,11 @@ All the current interceptor's methods have been deprecated, but 5 more specific 
 - 3 methods are invoked while creation results: pre-contingency result, contingency result, and final result
 - 2 methods are invoked while adding violation with/without contingency   
 
+For adapter to new methods, you only need to change the order of arguments like
+```java
+//onPreContingencyResult(runningContext, result); // the old way
+onPreContingencyResult(result, runningContext);
+```
 
 ## IIDM-XML files can only be exported in a unique file
 
