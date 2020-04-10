@@ -102,11 +102,12 @@ All the current interceptor's methods have been deprecated, but 5 more specific 
 - 3 methods are invoked while creation results: pre-contingency result, contingency result, and final result
 - 2 methods are invoked while adding violation with/without contingency   
 
-For adapter to new methods, you only need to change the order of arguments like
+To adapt your security analysis implementation to new methods, you only need to change the order of arguments like
 ```java
 //onPreContingencyResult(runningContext, result); // the old way
 onPreContingencyResult(result, runningContext);
 ```
+You are encouraged to implement your own security analysis context as described above.
 
 ## IIDM-XML files can only be exported in a unique file
 
