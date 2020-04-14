@@ -120,3 +120,25 @@ From this release, the method `getName()` of `Identifiable` and its extending cl
 ## New extension API
 The following extensions have been refactored to follow the new API, introduce in [powsybl v3.2.0](https://github.com/powsybl/powsybl-core/wiki/Migration-guide-v3.2.0#new-extension-api)
 - CoordinatedReactiveControl
+
+## Support to partially update extensions content with JSON
+Configured loadflow and security analysis parameters were already overridable with a JSON file passed to command line tools `itools loadflow` and `itools security-analysis`. However, the override behaviour was not correct for extensions : the whole extension objects were replaced, whereas we wanted to be able to override only some of their properties.
+
+### Adapting your existing JSON serializers
+In order to fix this behaviour, which could be considered a bug of the `JsonLoadFlowParameters.update` and `JsonSecurityAnalysisParameters.update` methods, a new method has been added to extension JSON serializers to correctly support this feature. In order to use it, you will need to adapt your existing implementations:
+```java
+@AutoService(JsonLoadFlowParameters.ExtensionSerializer.class)
+public class ExtensionSerializer implements JsonLoadFlowParameters.ExtensionSerializer<MyExtension> {
+    //...Existing code
+    //new method to update an existing extension value
+    @Override
+    MyExtension deserializeAndUpdate(JsonParser jsonParser, DeserializationContext deserializationContext, MyExtension extension) throws IOException {
+        //Code to update the existing extension and return it 
+    }
+}
+```
+
+If not provided, the behaviour will be the same as in powsybl 3.2.0 (extensions will be replaced instead of only updated with the subset of properties defined in JSON).
+
+### Enabling this feature in your extendables
+If you want an `Extendable` to use this feature, you can use the new provided method `JsonUtil.updateExtensions`, similar to the already existing `JsonUtil.readExtensions`.
