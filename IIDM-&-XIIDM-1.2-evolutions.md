@@ -45,4 +45,4 @@ The attribute `nodeCount` in the `nodeBreakerTopology` element has been deleted 
 
 ## lossFactor convention
 
-The attribute `lossFactor` in the LCC or VSC converter stations is not a ratio anymore but a percentage. In the previous version, there was no integrity test on its value, but since IIDM-XML v1.2, its value should be positive, and less than 100.
+The attribute `lossFactor` in the LCC or VSC converter stations is not a ratio anymore but a percentage. In the previous version, there was no integrity test on its value, but since IIDM-XML v1.2, its value should be positive, and less than 100. We consider this as a breaking change because the results of a simulation could be different.
