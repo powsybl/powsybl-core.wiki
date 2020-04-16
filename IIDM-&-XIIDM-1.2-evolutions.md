@@ -42,3 +42,7 @@ to keep the same behavior as before. Of course, you can also add another value i
 ## Deletion of `nodeCount` attribute in `nodeBreakerTopology`
 
 The attribute `nodeCount` in the `nodeBreakerTopology` element has been deleted from this IIDM-XML version: it is not possible to pre-create vertices in the voltage level's graph in advance as this design was prone to allocation errors. Graph's vertices are created on the fly while attaching network components (a connectable equipment, a switch or an internal connection). When reading an IIDM-XML file in a prior version, the attribute `nodeCount` will be ignored. When writing an IIDM-XML file in a prior version, the attribute `nodeCount` will be written based on the number of vertices in the voltage level's graph.
+
+## lossFactor convention
+
+The attribute `lossFactor` in the LCC or VSC converter stations is not a ratio anymore but a percentage. In the previous version, there was no integrity test on its value, but since IIDM-XML v1.2, its value should be positive, and less than 100.
