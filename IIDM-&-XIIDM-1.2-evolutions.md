@@ -5,23 +5,11 @@
 A new optional attribute `ratedS` in `TwoWindingsTransformer` and `ThreeWindingsTransformer.Leg` has been introduced to model apparent power.
 If `ratedS` is not set to `Double.NaN`, it should not be strictly inferior to 0.0.
 
-## New Shunt Compensator model
-
-### Regulation for `ShuntCompensator`
+## Regulation for `ShuntCompensator`
 
 Shunt compensators can now be regulated. New attributes (`regulation (boolean)`, `targetV (double)`, `targetDeadband (double)` and `regulatingTerminal (Terminal)`) have been added to `ShuntCompensator` and can be set and accessed. However, to serialize or deserialize a shunt compensator with any of these attributes with a non-default value, IIDM-XML version 1.1 must be used. Otherwise, the serialization and deserialization will fail.
 
 To know more about these attributes and their default values, [go to the documentation page of `ShuntCompensator`](http://www.powsybl.org/docs/iidm/model/shuntCompensator.html).
-
-### Breaking change in shunt compensator's API
-
-The `ShuntCompensator` API has been greatly modified to support non linear shunt compensators **and** linear shunt compensators. Custom implementations of this API must be modified as well to compile. Furthermore, methods have been moved or deleted, their uses must be modified as well. To know more, please go to the [Javadoc](https://javadoc.io/doc/com.powsybl/powsybl-core/3.3.0/index.html) or to the [shunt compensator's documentation page](https://www.powsybl.org/docs/iidm/model/shuntCompensator.html).
-
-### Serialization change for shunt compensators
-
-From this release, the `shunt` element does not exist anymore in IIDM-XML files. There are `linearShunt` representing shunt compensators with a linear model and `nonLinearShunt` representing shunt compensators with a non linear model.
-
-Please refer to the [IIDM-XML XSD schema](https://github.com/powsybl/powsybl-core/blob/master/iidm/iidm-xml-converter/src/main/resources/xsd/iidm_V1_2.xsd) for more details.
 
 ## Any `Identifiable` can be fictitious, not only `Switch`
 
