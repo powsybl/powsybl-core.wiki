@@ -142,3 +142,6 @@ If not provided, the behaviour will be the same as in powsybl 3.2.0 (extensions 
 
 ### Enabling this feature in your extendables
 If you want an `Extendable` to use this feature, you can use the new provided method `JsonUtil.updateExtensions`, similar to the already existing `JsonUtil.readExtensions`.
+
+## powsybl-math-native
+The version of powsybl-math-native has been updated to v1.0.2 to fix a bug in the LU factorization. This native library is available for 64 bits OS only. Under Windows, you need to install the [Visual C++ Runtime 2019 (64 bits)](https://aka.ms/vs/16/release/vc_redist.x64.exe).
