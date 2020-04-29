@@ -120,6 +120,7 @@ From this release, the method `getName()` of `Identifiable` and its extending cl
 ## New extension API
 The following extensions have been refactored to follow the new API, introduce in [powsybl v3.2.0](https://github.com/powsybl/powsybl-core/wiki/Migration-guide-v3.2.0#new-extension-api)
 - CoordinatedReactiveControl
+- ActivePowerControl
 
 ## Support to partially update extensions content with JSON
 Configured loadflow and security analysis parameters were already overridable with a JSON file passed to command line tools `itools loadflow` and `itools security-analysis`. However, the override behaviour was not correct for extensions : the whole extension objects were replaced, whereas we wanted to be able to override only some of their properties.
