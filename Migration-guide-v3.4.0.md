@@ -1,1 +1,12 @@
-//TODO
+## LoadFlowParameters version has been changed to version 1.2
+
+The attribute `t2wtSplitShuntAdmittance` has been renamed as only one flag is used for all transformers (twoWindings and threeWindings).
+`t2wtSplitShuntAdmittance` is now `twtSplitShuntAdmittance`
+
+The `isT2wtSplitShuntAdmittance` and `setT2wtSplitShuntAdmittance`  methods are now `isTwtSplitShuntAdmittance` and `setTwtSplitShuntAdmittance` <br>
+
+The previous methods `isT2wtSplitShuntAdmittance` and `setT2wtSplitShuntAdmittance` have been kept as deprecated. <br>
+
+The current behavior is: <br>
+JSON configuration files recorded with previous version (`1.1`) and previous attribute tag (`t2wtSplitShuntAdmittance`)  are supported and read. <br>
+JSON configuration files will always serialize using the current version (`1.2`) and the current attribute (`twtSplitShuntAdmittance`)
