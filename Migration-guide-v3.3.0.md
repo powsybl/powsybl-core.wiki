@@ -1,6 +1,15 @@
 ## Migrate to IIDM/XIIDM 1.2
 
-At this release, IIDM has been changed to version 1.2. Consequently, if you are using a XIIDM converter from powsybl-core v3.2.0 and above to write IIDM network files **in version 1.2**, you should use a XIIDM converter from powsybl-core v3.2.0  to read them as well without issues.
+At this release, IIDM has been changed to version 1.2. 
+For more information about the new features, please read the documentation page about [IIDM/IIDM-XML 1.2 evolutions](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.2-evolutions).
+
+### API
+
+If you are using a custom implementation of IIDM API (different from the one available in `powsybl-iidm-impl`), please be sure to update your implementation in order not to throw `UnsupportedOperationException` when a new method is used.
+
+### Serialization
+
+If you are using a XIIDM converter from powsybl-core v3.2.0 and above to write IIDM network files **in version 1.2**, you should use a XIIDM converter from powsybl-core v3.2.0  to read them as well without issues.
 
 **Please note that it is possible to read and write XIIDM files in previous IIDM-XML versions.**
 
@@ -20,7 +29,6 @@ NetworkXml.write(network, options, path);
 :warning: *Writing XIIDM files in previous versions will only be possible if the network you want to serialize has no new features or has only new features that can be interpreted in the previous versions.*
 
 Reading XIIDM files in previous versions does not require any particular configuration.
-For more information about the new features, please read the documentation page about [IIDM/IIDM-XML 1.2 evolutions](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.2-evolutions).
 
 ## LoadFlowParameters version has been changed to version 1.1
 
