@@ -13,7 +13,19 @@ To know more about these attributes and their default values, [go to the documen
 
 ## Any `Identifiable` can be fictitious, not only `Switch`
 
-`fictitious` is now an optional boolean attribute for every classes extending `Identifiable`.
+`fictitious` is now an optional `boolean` attribute for every classes extending `Identifiable`. For any `Identifiable`, you can now use:
+```java
+identifiable.setFictitious(true);
+boolean fictitious = identifiable.isFictitious();
+```
+
+If you are using a custom implementation, be sure to implement this method in order not to throw an `UnsupportedOperationException`.
+
+## Add `voltageLevel.hasAttachedEquipment(int node)` method
+
+This new method specifies if there is any electrical equipment, a switch or an internal connection attached to a given node in a voltage level.
+
+If you are using a custom implementation, be sure to implement this method in order not to throw an `UnsupportedOperationException`.
 
 # Changes and fixes
 
