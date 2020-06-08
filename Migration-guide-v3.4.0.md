@@ -15,10 +15,25 @@ JSON configuration files will always serialize using the current version (`1.2`)
 
 The `CgmesModelExtension` has been migrated to the new Extension API. Note that:
 ```java
-CgmesModelExtension cgmesModelExtension = new CgmesModelExtension(cgmesModel, cgmesUpdate);
+CgmesModelExtension cgmesModelExtension = new CgmesModelExtension(network, cgmesModel, cgmesUpdate);
 network.addExtension(cgmesModelExtension);
 ```
 will not work anymore. Please replace it by:
 ```java
 network.newExtension(CgmesModelExtensionAdder.class).withModel(cgmesModel).withUpdate(cgmesUpdate).add();
+```
+
+## Migration of `ThreeWindingsTransformerPhaseAngleClock` extension
+
+The `ThreeWindingsTransformerPhaseAngleClock` has been migrated to the new Extension API. Note that:
+```java
+ThreeWindingsTransformerPhaseAngleClock threeWindingsTransformerPhaseAngleClock = new ThreeWindingsTransformerPhaseAngleClock(transformer, pacl2, pacl3);
+network.addExtension(threeWindingsTransformerPhaseAngleClock);
+```
+will not work anymore. Please replace it by:
+```java
+transformer.newExtension(ThreeWindingsTransformerPhaseAngleClockAdder.class)
+  .withPhaseAngleClockLeg2(pacl2)
+  .withPhaseAngleClockLeg3(pacl3)
+  .add();
 ```
