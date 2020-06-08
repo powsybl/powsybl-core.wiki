@@ -40,3 +40,17 @@ transformer.newExtension(ThreeWindingsTransformerPhaseAngleClockAdder.class)
   .withPhaseAngleClockLeg3(pacl3)
   .add();
 ```
+
+## Migration of `TwoWindingsTransformerPhaseAngleClock` extension
+
+The `TwoWindingsTransformerPhaseAngleClock` has been migrated to the new Extension API. Note that:
+```java
+TwoWindingsTransformerPhaseAngleClock threeWindingsTransformerPhaseAngleClock = new TwoWindingsTransformerPhaseAngleClock(transformer, pac);
+network.addExtension(twoWindingsTransformerPhaseAngleClock);
+```
+will not work anymore. Please replace it by:
+```java
+transformer.newExtension(TwoWindingsTransformerPhaseAngleClockAdder.class)
+  .withPhaseAngleClock(pac)
+  .add();
+```
