@@ -20,7 +20,10 @@ network.addExtension(cgmesModelExtension);
 ```
 will not work anymore. Please replace it by:
 ```java
-network.newExtension(CgmesModelExtensionAdder.class).withModel(cgmesModel).withUpdate(cgmesUpdate).add();
+network.newExtension(CgmesModelExtensionAdder.class)
+  .withModel(cgmesModel)
+  .withUpdate(cgmesUpdate)
+  .add();
 ```
 
 ## Migration of `ThreeWindingsTransformerPhaseAngleClock` extension
