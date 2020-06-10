@@ -45,7 +45,7 @@ network.newExtension(CgmesModelExtensionAdder.class)
 The `ThreeWindingsTransformerPhaseAngleClock` has been migrated to the new Extension API. Note that:
 ```java
 ThreeWindingsTransformerPhaseAngleClock threeWindingsTransformerPhaseAngleClock = new ThreeWindingsTransformerPhaseAngleClock(transformer, pacl2, pacl3);
-network.addExtension(threeWindingsTransformerPhaseAngleClock);
+transformer.addExtension(threeWindingsTransformerPhaseAngleClock);
 ```
 will not work anymore. Please replace it by:
 ```java
@@ -59,12 +59,47 @@ transformer.newExtension(ThreeWindingsTransformerPhaseAngleClockAdder.class)
 
 The `TwoWindingsTransformerPhaseAngleClock` has been migrated to the new Extension API. Note that:
 ```java
-TwoWindingsTransformerPhaseAngleClock threeWindingsTransformerPhaseAngleClock = new TwoWindingsTransformerPhaseAngleClock(transformer, pac);
-network.addExtension(twoWindingsTransformerPhaseAngleClock);
+TwoWindingsTransformerPhaseAngleClock twoWindingsTransformerPhaseAngleClock = new TwoWindingsTransformerPhaseAngleClock(transformer, pac);
+transformer.addExtension(twoWindingsTransformerPhaseAngleClock);
 ```
 will not work anymore. Please replace it by:
 ```java
 transformer.newExtension(TwoWindingsTransformerPhaseAngleClockAdder.class)
   .withPhaseAngleClock(pac)
+  .add();
+```
+## Migration of `EntsoeArea` extension
+
+The `EntsoeArea` has been migrated to the new Extension API. Note that:
+```java
+EntsoeArea entsoeArea = new EntsoeArea(substation, code);
+substation.addExtension(entsoeArea);
+```
+will not work anymore. Please replace it by:
+```java
+substation.newExtension(EntsoeAreaAdder.class)
+  .withCode(code)
+  .add();
+```
+
+## Migration of `MergedXnode` extension
+
+The `MergedXnode` has been migrated to the new Extension API. Note that:
+```java
+MergedXnode mergedXnode = new MergedXnode(line, rdp, xdp, xnodeP1, xnodeQ1, xnodeP2, xnodeQ2, line1Name, line2Name, code);
+line.addExtension(mergedXnode);
+```
+will not work anymore. Please replace it by:
+```java
+line.newExtension(MergedXnodeAdder.class)
+  .withRdp(rdp)
+  .withXdp(xdp)
+  .withXnodeP1(xnodeP1)
+  .withXnodeQ1(xnodeQ1)
+  .withXnodeP2(xnodeP2)
+  .withXnodeQ2(xnodeQ2)
+  .withLine1Name(line1Name)
+  .withLine2Name(line2Name)
+  .withCode(code)
   .add();
 ```
