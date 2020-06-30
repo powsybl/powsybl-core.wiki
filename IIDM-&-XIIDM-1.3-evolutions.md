@@ -34,3 +34,10 @@ ShuntCompensator sc = voltageLevel.newShuntCompensato()
                                .add()
                         .add();
 ```
+
+Please also note that some methods has been renamed (e.g. `getCurrentSection()` has been renamed `getSection()`) and that to access attributes such as `bPerSection`, specific to linear model, you will have to retrieve the shunt compensator's model:
+```java
+double bPerSection = shunt.getModel(ShuntCompensatorLinearModel.class).getBPerSection();
+```
+
+For more details, go to the [documentation page on powsybl.org](https://www.powsybl.org/docs/iidm/model/shuntCompensator.html).
