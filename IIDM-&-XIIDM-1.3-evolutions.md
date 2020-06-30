@@ -40,4 +40,4 @@ Please also note that some methods has been renamed (e.g. `getCurrentSection()` 
 double bPerSection = shunt.getModel(ShuntCompensatorLinearModel.class).getBPerSection();
 ```
 
-For more details, go to the [documentation page on powsybl.org](https://www.powsybl.org/docs/iidm/model/shuntCompensator.html).
+For more details, go to the [documentation page on powsybl.org](https://www.powsybl.org/docs/iidm/model/shuntCompensator.html) and the [Javadoc](https://javadoc.io/doc/com.powsybl/powsybl-core/3.5.0/com/powsybl/iidm/network/ShuntCompensator.html) of `ShuntCompensator`.
