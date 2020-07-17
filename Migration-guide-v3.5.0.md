@@ -29,3 +29,7 @@ NetworkXml.write(network, options, path);
 :warning: *Writing XIIDM files in previous versions will only be possible if the network you want to serialize has no new features or has only new features that can be interpreted in the previous versions.*
 
 Reading XIIDM files in previous versions does not require any particular configuration.
+
+### Rename SetPoint to Setpoint
+
+The methods `get/setVoltageSetPoint` and `get/setReactiveSetPoint` of the `StaticVarCompensator` interface are deprecated and replace by `get/setVoltageSetpoint` and `get/setReactiveSetpoint`
