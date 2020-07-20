@@ -64,3 +64,9 @@ DanglingLine dl = voltageLevel.newDanglingLine()
 ```
 
 Note that the generation is optional.
+
+# Changes
+
+## Renaming of `voltageSetPoint`, `æctivePowerSetPoint` and `reactivePowerSetPoint` attributes
+
+From this version, all attributes ending with `setPoint` will be written as `setpoint` without uppercase.
