@@ -33,3 +33,11 @@ Reading XIIDM files in previous versions does not require any particular configu
 ### Rename SetPoint to Setpoint
 
 The methods `get/setVoltageSetPoint` and `get/setReactiveSetPoint` of the `StaticVarCompensator` interface are deprecated and replace by `get/setVoltageSetpoint` and `get/setReactiveSetpoint`
+
+### AbstractMultiVariantConnectableExtension
+
+`AbstractMultiVariantConnectableExtension` is now deprecated, `AbstractMultiVariantIdentifiableExtension` should be used instead.
+
+Besides, this generic class is now parameterized with `T extends Connectable<T>` instead of the `T extends Connectable` used previously. If you defined an inheriting class which extended `AbstractMultiVariantConnectableExtension<T>`, the class `T` now needs to extend `Connectable<T>` - or `Identifiable<T>` if you use `AbstractMultiVariantIdentifiableExtension` as recommended.
+
+Indeed, note that similarly, `AbstractMultiVariantIdentifiableExtension` is parameterized with `T extends Identifiable<T>`, and that `AbstractMultiVariantConnectableExtension<T>` extends `AbstractMultiVariantIdentifiableExtension<T>`.
