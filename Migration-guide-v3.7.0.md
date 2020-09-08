@@ -2,16 +2,16 @@
 
 An extension named `CgmesSvMetadata` is now used (and filled) during CGMES Import. In order not to make your CGMES Import fail, please check that the IIDM implementation you are using has an implementation of this extension. If you are using the default in-memory IIDM implementation, no action is required.
 
-## Migrate to IIDM/XIIDM 1.4
+# Migrate to IIDM/XIIDM 1.4
 
 At this release, IIDM has been changed to version 1.4. 
 For more information about the new features, please read the documentation page about [IIDM/IIDM-XML 1.4 evolutions](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.4-evolutions).
 
-### API
+## API
 
 If you are using a custom implementation of IIDM API (different from the one available in `powsybl-iidm-impl`), please be sure to update your implementation in order not to throw `UnsupportedOperationException` when a new method is used.
 
-### Serialization
+## Serialization
 
 If you are using a XIIDM converter from powsybl-core v3.7.0 and above to write IIDM network files **in version 1.4**, you should use a XIIDM converter from powsybl-core v3.7.0  to read them as well without issues.
 
