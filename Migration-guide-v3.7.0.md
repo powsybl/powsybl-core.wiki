@@ -33,3 +33,7 @@ NetworkXml.write(network, options, path);
 :warning: *Writing XIIDM files in previous versions will only be possible if the network you want to serialize has no new features or has only new features that can be interpreted in the previous versions.*
 
 Reading XIIDM files in previous versions does not require any particular configuration.
+
+# CGMES Import uses `CimCharacteristics` extension
+
+An extension named `CimCharacteristics` is now used (and filled) during CGMES Import. In order not to make your CGMES Import fail, please check that the IIDM implementation you are using has an implementation of this extension. If you are using the default in-memory IIDM implementation, no action is required.
