@@ -41,3 +41,7 @@ An extension named `CimCharacteristics` is now used (and filled) during CGMES Im
 # CGMES Import uses `SlackTerminal` extension
 
 An extension named `SlackTerminal` is now used (and filled) during CGMES Import. In order not to make your CGMES Import fail, please check that the IIDM implementation you are using has an implementation of this extension. If you are using the default in-memory IIDM implementation, no action is required.
+
+# Refactoring of sensitivity analysis API
+
+Entry point of sensitivity analysis has changed. Previously a concrete class `SensitivityComputation` had to be built from a `Network` and a `ComputationManager` for example. By now the `final` class `SensitivityAnalysis` is the single entry point of the module on which you can call `find` method to get an implementation of `SensitivityAnalysisProvider` on which you can call the `run` method. For further details you can follow the [turorial on sensitivity analysis](https://www.powsybl.org/pages/documentation/developer/tutorials/sensitivity-analysis.html) https://www.powsybl.org/pages/documentation/developer/tutorials/sensitivity-analysis.html
