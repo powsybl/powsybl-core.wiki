@@ -45,3 +45,7 @@ An extension named `SlackTerminal` is now used (and filled) during CGMES Import.
 # Refactoring of sensitivity analysis API
 
 Entry point of sensitivity analysis has changed. Previously a concrete class `SensitivityComputation` had to be built from a `Network` and a `ComputationManager` for example. By now the `final` class `SensitivityAnalysis` is the single entry point of the module on which you can call `find` method to get an implementation of `SensitivityAnalysisProvider` on which you can call the `run` method. For further details you can follow the [turorial on sensitivity analysis](https://www.powsybl.org/pages/documentation/developer/tutorials/sensitivity-analysis.html) https://www.powsybl.org/pages/documentation/developer/tutorials/sensitivity-analysis.html
+
+# PSS/E options
+
+The `ignore-base-voltage` option is not supported anymore. As PSS/E converter is an alpha feature, we consider it's not useful to be backward compatible. The new option is `psse.import.ignore-base-voltage`. Note that the default value of this option has changed from `TRUE` to `FALSE`. 
