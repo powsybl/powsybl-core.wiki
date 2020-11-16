@@ -10,7 +10,7 @@ new DefaultExecutionReport(workingDir);
 # TieLineAdder
 
 To reuse a `TieLineAdder` twice, the `TieLineAdder` interface has been updated in the PR #1507.
-A new `HalfLineAdder` interface is now used to build a `HalfLine`, and methods `line1` and `line2` was renamed as `newLine1` and `newLine2`
+A new `HalfLineAdder` interface is now used to build a `HalfLine`, and methods `line1` and `line2` was renamed as `newHalfLine1` and `newHalfLine2`
 
 If you were using it, note that:
 ```
@@ -42,7 +42,7 @@ will not work anymore. Please replace it by:
 
 ```
 TieLineAdder adder = network.newTieLine()
-                            .newLine1()
+                            .newHalfLine1()
                                .setId("")
                                .setName("")
                                .setR(0.0)
@@ -54,7 +54,7 @@ TieLineAdder adder = network.newTieLine()
                                .setXnodeP(0)
                                .setXnodeQ(0)
                             .add()
-                            .newLine2()
+                            .newHalfLine2()
                                .setId("")
                                .setName("")
                                .setR(0.0)
