@@ -1,6 +1,7 @@
 # Contingency API has changed
 
 `Contingency.setId` method was removed
+
 `Contingency.checkValidity` usage was replaced by `ContingencyList.checkValidity`
 
 
