@@ -1,3 +1,9 @@
+# Contingency API has changed
+
+`Contingency.setId` method was removed
+`Contingency.checkValidity` usage was replaced by `ContingencyList.checkValidity`
+
+
 # Sensitivity Analysis API has changed
 
 `ContingenciesProvider` usage was replaced by `List<Contingency>` in the PR #1553.
