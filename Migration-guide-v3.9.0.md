@@ -1,15 +1,15 @@
 # Contingency API has changed
 
-`Contingency.setId` method was removed
+`Contingency.setId` method has been removed
 
-`Contingency.checkValidity` usage was replaced by `ContingencyList.getValidContingencies`
+`Contingency.checkValidity` usage has been replaced by `ContingencyList.getValidContingencies`. This method is deprecated and will be removed in a future release.
 
 
 # Sensitivity Analysis API has changed
 
-`ContingenciesProvider` usage was replaced by `List<Contingency>` in the PR #1553.
+`ContingenciesProvider` usage has been replaced by `List<Contingency>` in the PR #1553.
 
-Several methods of the Sensitivity Analysis interface have been changed. You must change your code to use the new API, and avoid compilation issue. 
+Several methods of the `SensitivityAnalysis` class have changed. You must change your code to use the new API, and avoid compilation issues. 
 Respectively use:
 ```
 CompletableFuture<SensitivityAnalysisResult> run(Network network,
