@@ -2,7 +2,7 @@
 
 `Contingency.setId` method was removed
 
-`Contingency.checkValidity` usage was replaced by `ContingencyList.checkValidity`
+`Contingency.checkValidity` usage was replaced by `ContingencyList.getValidContingencies`
 
 
 # Sensitivity Analysis API has changed
