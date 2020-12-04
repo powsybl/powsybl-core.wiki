@@ -7,7 +7,7 @@
 
 # Sensitivity Analysis API has changed
 
-`ContingenciesProvider` usage has been replaced by `List<Contingency>` in the PR #1553.
+`ContingenciesProvider` usage has been replaced by `List<Contingency>` in the PR [#1553](https://github.com/powsybl/powsybl-core/pull/1553).
 
 Several methods of the `SensitivityAnalysis` class have changed. You must change your code to use the new API, and avoid compilation issues. 
 Respectively use:
