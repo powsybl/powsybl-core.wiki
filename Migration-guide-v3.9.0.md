@@ -62,3 +62,7 @@ NetworkXml.write(network, options, path);
 :warning: *Writing XIIDM files in previous versions will only be possible if the network you want to serialize has no new features or has only new features that can be interpreted in the previous versions.*
 
 Reading XIIDM files in previous versions does not require any particular configuration.
+
+# powsybl-iidm-util artifact has been removed 
+
+All powsybl-iidm-util classes have been moved to powsybl-iidm-api with in same package. As powsybl-iidm-util depends on powsybl-iidm-api, the only thing to do for migration is to replace powsybl-iidm-util dependency by powsybl-iidm-api. 
