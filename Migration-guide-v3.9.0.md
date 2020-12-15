@@ -72,3 +72,13 @@ All `powsybl-iidm-util` classes have been moved to `powsybl-iidm-api` with in sa
  - All powsybl-iidm-api extensions have been moved to powsybl-iidm-extensions in the same package (SlackTerminal and LoadDetail)
  - Extensions implementations of powsybl-iidm-extensions have been moved to powsybl-iidm-impl
  - Extensions XML serializers of powsybl-iidm-extensions have been moved to powsybl-iidm-xml-converter
+
+# Extensions writer
+The `XmlWriterContext::getExtensionsWriter()` has been deprecated and will be removed in a next release. Please replace the usage of this method:
+```
+XmlUtil.writeFloat("rdp", xnode.getRdp(), context.getExtensionsWriter());
+```
+by
+```
+XmlUtil.writeFloat("rdp", xnode.getRdp(), context.getWriter());
+```
