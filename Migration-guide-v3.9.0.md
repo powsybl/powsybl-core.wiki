@@ -65,4 +65,4 @@ Reading XIIDM files in previous versions does not require any particular configu
 
 # powsybl-iidm-util artifact has been removed 
 
-All powsybl-iidm-util classes have been moved to powsybl-iidm-api with in same package. As powsybl-iidm-util depends on powsybl-iidm-api, the only thing to do for migration is to replace powsybl-iidm-util dependency by powsybl-iidm-api. 
+All `powsybl-iidm-util` classes have been moved to `powsybl-iidm-api` with in same package. As `powsybl-iidm-util` depends on `powsybl-iidm-api`, the only thing to do for migration is to replace `powsybl-iidm-util` dependency by `powsybl-iidm-api` if it's not already present in your `pom.xml`. 
