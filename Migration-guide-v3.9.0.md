@@ -63,6 +63,12 @@ NetworkXml.write(network, options, path);
 
 Reading XIIDM files in previous versions does not require any particular configuration.
 
-# powsybl-iidm-util artifact has been removed 
+# powsybl-iidm-util artifact has been removed (to avoid split package)
 
 All `powsybl-iidm-util` classes have been moved to `powsybl-iidm-api` with in same package. As `powsybl-iidm-util` depends on `powsybl-iidm-api`, the only thing to do for migration is to replace `powsybl-iidm-util` dependency by `powsybl-iidm-api` if it's not already present in your `pom.xml`. 
+
+# Extensions refactoring (to avoid split package)
+
+ - All powsybl-iidm-api extensions have been moved to powsybl-iidm-extensions in the same package (SlackTerminal and LoadDetail)
+ - Extensions implementations of powsybl-iidm-extensions have been moved to powsybl-iidm-impl
+ - Extensions XML serializers of powsybl-iidm-extensions have been moved to powsybl-iidm-xml-converter
