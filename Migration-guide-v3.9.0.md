@@ -82,3 +82,6 @@ by
 ```
 XmlUtil.writeFloat("rdp", xnode.getRdp(), context.getWriter());
 ```
+
+# com.powsybl.commons.io.MathUtil has been removed
+ 
