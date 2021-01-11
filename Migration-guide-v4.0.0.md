@@ -38,7 +38,9 @@ For more information about the new features, please read the documentation page 
 
 ## API
 
-If you are using a custom implementation of IIDM API (different from the one available in `powsybl-iidm-impl`), please be sure to update your implementation in order not to throw `UnsupportedOperationException` when a new method is used.
+If you are using a custom implementation of IIDM API (different from the one available in `powsybl-iidm-impl`), please be sure to update your implementation to use the new features.
+
+New methods breaking the API have been added: `Branch.newActivePowerLimits1/2()`, `DanglingLine.newActivePowerLimits()`, `ThreeWindingsTransformer.Leg.newActivePowerLimits()`, `Branch.newApparentPowerLimits1/2()`, `DanglingLine.newApparentPowerLimits()` and `ThreeWindingsTransformer.Leg.newApparentPowerLimits()`.
 
 ## Serialization
 
