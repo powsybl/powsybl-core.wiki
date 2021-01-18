@@ -91,3 +91,6 @@ XmlUtil.writeFloat("rdp", xnode.getRdp(), context.getWriter());
 
 Active and apparent power limits are imported in the CGMES importer from this version. IIDM API and IIDM impl must be updated as well to prevent breaking change.
  
+# Exception thrown if not valid terminal reference in XIIDM export
+
+From this version, if a terminal reference points to a busbar section, an exception is thrown if the user tries to export the network in XIIDM bus-breaker or XIIDM bus-branch. The user should export the network in XIIDM node-breaker or delete or replace the terminal reference.
