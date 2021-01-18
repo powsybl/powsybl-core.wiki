@@ -1,3 +1,9 @@
+# New features
+
+## Introduce `ActivePowerLimits` and `ApparentPowerLimits` in `DanglingLine`, `Line`, `TieLine`, `TwoWindingsTransformer` and `ThreeWindingsTransformer.Leg`
+
+We can now add active power and apparent power limits on the mentioned equipment. The methods `newActivePowerLimits` and `newApparentPowerLimits` demand implementations if you are using a custom implementation.
+
 # Changes and fixes
 
 ## Introduce concept of `Boundary` for `DanglingLine` and `TieLine` and delete `TieLine.HalfLine.xnodeP/Q`
