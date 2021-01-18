@@ -86,4 +86,8 @@ XmlUtil.writeFloat("rdp", xnode.getRdp(), context.getWriter());
 ```
 
 # com.powsybl.commons.io.MathUtil has been removed
+
+# CGMES importer needs the new kinds of limits
+
+Active and apparent power limits are imported in the CGMES importer from this version. IIDM API and IIDM impl must be updated as well to prevent breaking change.
  
