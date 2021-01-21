@@ -1,3 +1,7 @@
+# Migrating to Java 11
+
+From this version, powsybl-core should now be used with Java 11. Please note that the compilation with Java 8 may now crash or not work correctly. If you are using powsybl-core dependencies in your project, stay on the last release (3.8.0) or migrate to Java 11 to use the latest release.
+
 # Contingency API has changed
 
 `Contingency.setId` method has been removed
