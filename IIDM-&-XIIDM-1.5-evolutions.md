@@ -4,6 +4,8 @@
 
 We can now add active power and apparent power limits on the mentioned equipment. The methods `newActivePowerLimits` and `newApparentPowerLimits` demand implementations if you are using a custom implementation.
 
+Please also note that the xml object `iidm:CurrentLimits` does not exist anymore and has been replaced by `iidm:LoadingLimits`.
+
 # Changes and fixes
 
 ## Introduce concept of `Boundary` for `DanglingLine` and `TieLine` and delete `TieLine.HalfLine.xnodeP/Q`
