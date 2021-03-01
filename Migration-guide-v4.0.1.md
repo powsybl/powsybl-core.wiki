@@ -1,0 +1,3 @@
+# Deletion of `simulation-api` module
+
+From this version, `simulation-api` module will be removed. Please use `dynamic-simulation` module instead.
