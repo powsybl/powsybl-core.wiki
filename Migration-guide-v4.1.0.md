@@ -11,3 +11,6 @@ Boundaries have also been extended for this feature. It will still work to an ex
 # Export of CGMES node-breaker networks and creating of CGMES-IIDM bus mapping
 
 In order to make CGMES node-breaker networks export possible, a CGMES-IIDM bus mapping must be created. If you are using a custom IIDM implementation, you will then need to implement the new extension `CgmesIidmMapping` and its adder to use this feature. Don't forget to implement a provider for your custom extension adder implementation.
+
+# Import, load flow and sensitivity analysis additional APIs
+If you use import, load flow or sensitivity analysis APIs, you should now add a new dependency on powsybl-commons artifact. Indeed, new APIs have been introduced for the functional logs beta feature, which requires this new dependency. Note that the existing APIs are still there and are not marked as deprecated yet, as this is still a beta-feature. 
