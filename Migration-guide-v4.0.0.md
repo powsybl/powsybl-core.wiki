@@ -69,6 +69,9 @@ NetworkXml.write(network, options, path);
 
 Reading XIIDM files in previous versions does not require any particular configuration.
 
+# checkRatioTapChangerRegulation new boolean parameter for strict or lenient check
+After the bugfix of `#1606`, some malformed networks will start to fail the checkRatioTapChangerRegulation(...) check. A new parameter `boolean loadTapChangingCapabilities` has been added in v4.0.1 to allow to log a warning instead of hard failing the check. Strict users should pass true, lenient users should pass the value of the loadTapChangingCapabilities attribute of the equipment. powsybl-iidm-impl is strict in 4.0.0 and lenient in 4.0.1 and later.
+
 # powsybl-iidm-util artifact has been removed (to avoid split package)
 
 All `powsybl-iidm-util` classes have been moved to `powsybl-iidm-api` with in same package. As `powsybl-iidm-util` depends on `powsybl-iidm-api`, the only thing to do for migration is to replace `powsybl-iidm-util` dependency by `powsybl-iidm-api` if it's not already present in your `pom.xml`. 
