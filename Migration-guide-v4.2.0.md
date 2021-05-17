@@ -15,4 +15,14 @@ TODO
 Blazegraph implementation is not available anymore to read CGMES files as triplestores. Please preferably use RDF4J implementation.
 
 # Remove useless utilities in commons
-TODO
+Following utilities classes have been removed:
+- `BufferedLineParser`
+- `ConnectionParameters`
+- `IntervalAdapter`
+- `JaxbContextCache`
+- `JaxbUtil`
+- `MemoryMappedFile`
+- `MemoryMappedFileFactory`
+- `MemoryMappedFileImpl`
+- `MemoryMappedFileMock`
+- `UncheckedJaxbException`
