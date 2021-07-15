@@ -23,7 +23,7 @@ Please visit [[our documentation website|http://powsybl.org]] to get started.
   - [powsybl-core 4.0.0](Migration-guide-v4.0.0)
   - [powsybl-core 4.1.0](Migration-guide-v4.1.0)
   - [powsybl-core 4.2.0](Migration-guide-v4.2.0)
-  - *[powsybl-core 4.3.0](Migration-guide-v4.3.0) (Next release)*
+  - [powsybl-core 4.3.0](Migration-guide-v4.3.0)
 - IIDM/IIDM-XML evolutions
   - [IIDM/IIDM-XML 1.1](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.1-evolutions)
   - [IIDM/IIDM-XML 1.2](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.2-evolutions)
