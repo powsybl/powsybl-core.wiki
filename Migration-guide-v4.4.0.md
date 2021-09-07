@@ -22,3 +22,6 @@ NetworkXml.write(network, options, path);
 Reading XIIDM files in previous versions does not require any particular configuration.
 
 For more information about the new features, please read the documentation page on [IIDM/IIDM-XML 1.6 evolutions](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.6-evolutions).
+
+These new features and changes include:
+- [Making Substation containers optional](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.6-evolutions#optional-substation-containers)
