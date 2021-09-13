@@ -1,3 +1,9 @@
+# Feature
+
+## Allow to use a regulating terminal for VSC converter station
+
+From this version, VSC converter station can have a remote regulating terminal indicated by the sub-object `regulatingTerminal`.
+
 # Changes
 
 ## Optional `Substation` containers
