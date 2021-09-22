@@ -26,7 +26,7 @@ For more information about the new features, please read the documentation page 
 These new features and changes include:
 - [Making Substation containers optional](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.6-evolutions#optional-substation-containers)
 
-## Traverser changes
+## Traversers changes
 
 ### Graph traverser
 The API `Traverser::traverse` in package `com.powsybl.math.graph` has changed, as the `TraverseResult` enum which should be returned has changed. The value `TraverseResult.TERMINATE_TRAVERSER` has been added, to allow the feature of stopping the traverser on all paths if needed. As a consequence, for the sake of clarity, the enum `TraverseResult.TERMINATE` has been renamed to `TraverserResult.TERMINATE_PATH`.
