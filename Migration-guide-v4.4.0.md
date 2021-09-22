@@ -25,3 +25,14 @@ For more information about the new features, please read the documentation page 
 
 These new features and changes include:
 - [Making Substation containers optional](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.6-evolutions#optional-substation-containers)
+
+## Traverser changes
+
+### Graph traverser
+The API `Traverser::traverse` in package `com.powsybl.math.graph` has changed, as the `TraverseResult` enum which should be returned has changed. The value `TraverseResult.TERMINATE_TRAVERSER` has been added, to allow the feature of stopping the traverser on all paths if needed. As a consequence, for the sake of clarity, the enum `TraverseResult.TERMINATE` has been renamed to `TraverserResult.TERMINATE_PATH`.
+
+### NodeBreakerView traverser change
+The API `VoltageLevel.NodeBreakerView.Traverser::traverse(int, Switch, int)` has changed: it now expects a `TraverseResult` to be returned, instead of a boolean previously. The value `true` should be replaced by `TraverseResult.CONTINUE`, the value `false` by `TraverserResult.TERMINATE_PATH`. This new API allows to stop the traverser on all paths if needed, by returning the value `TraverseResult.TERMINATE_TRAVERSER`.
+
+### New NodeBreakerView traverser to traverse the topology from several vertices
+When starting a traverser for several nodes, one had to deal with an encountered array whereas there is already one in each graph traversal. To avoid that, the new API `VoltageLevel.NodeBreakerView::traverse(int[] startingNodes, VoltageLevel.NodeBreakerView.Traverser traverser)` can now be used.
