@@ -9,3 +9,7 @@ From this version, a new method `boolean removeProperty(String key)` has been ad
 ## Value of `readSlackBus` in `LoadFlowParameters`
 
 From this version, the parameter `readSlackBus` in `LoadFlowParameters` is set to `true` by default: a load-flow relying on this parameter would now read the slack bus of the network if present by default.
+
+## CGMES Tap Changers extensions
+
+From this version, CGMES specifications for tap changers are now stored in extensions and not in properties anymore. You will need to implement these extensions if you use a custom IIDM implementation and CGMES import.
