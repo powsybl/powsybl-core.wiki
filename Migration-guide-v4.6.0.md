@@ -13,3 +13,7 @@ From this version, the parameter `readSlackBus` in `LoadFlowParameters` is set t
 ## CGMES Tap Changers extensions
 
 From this version, CGMES specifications for tap changers are now stored in extensions and not in properties anymore. You will need to implement these extensions if you use a custom IIDM implementation and CGMES import.
+
+## New mechanisms for using network extensions via Groovy
+
+**TODO**
