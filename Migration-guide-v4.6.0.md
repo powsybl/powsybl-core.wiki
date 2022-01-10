@@ -16,4 +16,8 @@ From this version, CGMES specifications for tap changers are now stored in exten
 
 ## New mechanisms for using network extensions via Groovy
 
-**TODO**
+From this version, in order to create extensions, you can use:
+```equipment.new[ExtensionName]....add()```
+or
+```equipment.[extensionName]Builder()....add()```
+which will allow you not to use the explicit package name. If you are using a custom network extension, think about implementing the `getExtensionName()` method in the `ExtensionProviderAdder`.
