@@ -14,7 +14,11 @@ To be completed
 
 # Redundant attribute in `ObservabilityQuality` is a boolean and not a Boolean anymore
 
+To be completed
+
 # Fix IIDM transformers substation check
+
+To be completed
 
 # Migrate to IIDM/XIIDM 1.7
 
@@ -46,8 +50,22 @@ These new features and changes include:
 
 # Create `powsybl-iidm-modification`
 
+To be completed
+
 # Replace `simulShunt` in `LoadFlowParameters` by `shuntCompensatorVoltageControlOn`
+
+## Breaking change
+
+To be completed
+
+## Deprecated
+
+To be completed
 
 # Improvements on Security Analysis API
 
+To be completed
+
 # Sensitivity Analysis API
+
+To be completed
