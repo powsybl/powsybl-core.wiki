@@ -95,7 +95,12 @@ All previous methods have been deprecated and call new methods.
 
 # Improvements on Security Analysis API
 
-To be completed
+All `SecurityAnalysis::runAsync` and `SecurityAnalysis::run` methods with no `ContingenciesProvider` have been removed (a security analysis with no contingencies is of limited interest).
+
+For a similar reason, the arguments order has been changed for methods `SecurityAnalysis::runAsync` and `SecurityAnalysis::run`:
+- from `(Network, String, LimitViolationDetector, LimitViolationFilter, ComputationManager, SecurityAnalysisParameters, ContingenciesProvider, List<SecurityAnalysisInterceptor>, List<StateMonitor>)` to `(Network, String, ContingenciesProvider, SecurityAnalysisParameters, ComputationManager, LimitViolationFilter, LimitViolationDetector, List<SecurityAnalysisInterceptor>, List<StateMonitor>)`
+- from `(Network, String, LimitViolationDetector, LimitViolationFilter, ComputationManager, SecurityAnalysisParameters, ContingenciesProvider, List<SecurityAnalysisInterceptor>)` to `(Network, String, ContingenciesProvider, SecurityAnalysisParameters, ComputationManager, LimitViolationFilter, LimitViolationDetector, List<SecurityAnalysisInterceptor>)`
+
 
 # Sensitivity Analysis API
 
