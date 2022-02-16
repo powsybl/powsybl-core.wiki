@@ -2,11 +2,11 @@
 
 ## Breaking change
 
-To be completed
+During CGMES import, all target flows are now set by SSH profile and all calculated flows are set by SV profile.
 
 ## Deprecated
 
-To be completed
+In CGMES import, the parameter `iidm.import.cgmes.profile-used-for-initial-state-values` has been deprecated and now has the same behaviour as the new parameter `iidm.import.cgmes.profile-for-initial-values-shunt-sections-tap-positions` and only defines if shunt sections and tap positions are defined by SSH or SV profiles.
 
 # Delete CGMES update to only use CGMES full export
 
