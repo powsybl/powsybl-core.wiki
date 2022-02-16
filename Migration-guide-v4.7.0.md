@@ -42,7 +42,7 @@ Reading XIIDM files in previous versions does not require any particular configu
 For more information about the new features, please read the documentation page on [IIDM/IIDM-XML 1.7 evolutions](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.7-evolutions).
 
 These new features and changes include:
-- [Introducing the concept of network validation level](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.7-introducing-the-concept-of-network-validation-level)
+- [Introducing the concept of network validation level](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.7#introducing-the-concept-of-network-validation-level)
 
 # Create `powsybl-iidm-modification`
 
