@@ -1,5 +1,9 @@
 # Additional clarifications on power flow inputs (SSH) and state values (SV)
 
+## Breaking change
+
+## Deprecated
+
 # Delete CGMES update to only use CGMES full export
 
 # Redundant attribute in `ObservabilityQuality` is a boolean and not a Boolean anymore
