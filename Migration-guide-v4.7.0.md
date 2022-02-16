@@ -10,19 +10,35 @@ To be completed
 
 # Delete CGMES update to only use CGMES full export
 
-To be completed
+From this release, the CGMES update mechanism is not supported anymore. You are now able to generate CGMES files from any network by using the CGMES exporter. By default, all profiles are exported (EQ, TP, SSH and SV) but you can modify the configuration if you want to export specific profiles.
 
-# Redundant attribute in `ObservabilityQuality` is a boolean and not a Boolean anymore
+For example, if you wish to export only the SSH and SV profiles, add this to your configuration:
+```yaml
+import-export-parameters-default-value:
+   iidm.export.cgmes.profiles:
+         - SSH
+         - SV
+```
 
-To be completed
+You can also pass a `Properties` object containing this configuration:
+
+```java
+Properties properties = new Properties();
+properties.put("iidm.export.cgmes.profiles", List.of("SSH", "SV"));
+new CgmesExport().export(network, properties, dataSource);
+```
+
+# Redundant attribute in `ObservabilityQuality` is a `boolean` and not a `Boolean` anymore
+
+Methods in `BranchObservability` and `InjectionObservability` setting the `redundant` attribute of `ObservabilityQuality` sub-objects, such as `setQualityP1(double standardDeviation, boolean redundant)`, do not pass a `Boolean` anymore but a `boolean`, preventing null object to be passed.
 
 # Fix IIDM transformers substation check
 
-To be completed
+Transformers created directly in the network (not in a substation) must now have all of their legs directly in the network as well (not in a substation). In parallel, transformers created in a substation must now have all of their legs in this substation. Transformers with part of their legs directly in the network and part of their legs in a substation are now forbidden.
 
 # Migrate to IIDM/XIIDM 1.7
 
-t this release, IIDM has been changed to version 1.7. Consequently, if you are using a XIIDM converter from powsybl-core v4.7.0 and above to write IIDM network files **in version 1.7**, you should use a XIIDM converter from powsybl-core v4.7.0  to read them as well without issues.
+At this release, IIDM has been changed to version 1.7. Consequently, if you are using a XIIDM converter from powsybl-core v4.7.0 and above to write IIDM network files **in version 1.7**, you should use a XIIDM converter from powsybl-core v4.7.0  to read them as well without issues.
 
 **Please note that it is possible to read and write XIIDM files in previous IIDM-XML versions.**
 
@@ -56,11 +72,11 @@ To be completed
 
 ## Breaking change
 
-To be completed
+`simulShunt` and all associated methods in `LoadFlowParameters` have been replaced by `shuntCompensatorVoltageControlOn`.
 
 ## Deprecated
 
-To be completed
+All previous methods have been deprecated and call new methods.
 
 # Improvements on Security Analysis API
 
