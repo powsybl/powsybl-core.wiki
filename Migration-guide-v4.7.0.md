@@ -2,9 +2,15 @@
 
 ## Breaking change
 
+To be completed
+
 ## Deprecated
 
+To be completed
+
 # Delete CGMES update to only use CGMES full export
+
+To be completed
 
 # Redundant attribute in `ObservabilityQuality` is a boolean and not a Boolean anymore
 
