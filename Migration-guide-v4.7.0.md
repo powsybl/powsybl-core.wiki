@@ -66,7 +66,22 @@ These new features and changes include:
 
 # Create `powsybl-iidm-modification`
 
-To be completed
+A new artifact has been introduced in this release: `powsybl-iidm-modification`. The API `ModificationTask` in `powsybl-contingency-api` artifact has been renamed to NetworkModification and moved to this package. Besides, the `ModificationTask::modify` method has been renamed to `NetworkModification::apply`. Note that new `apply` methods have also been introduced, but with default implementations to ensure backward compatibility.
+
+All inheriting classes of `ModificationTask` have been moved, from `powsybl-action-util` and from `powsybl-contingency-api` to that artifact. Some renaming occured at the same time, as the "task" keyword was removed but also for some classes to clarify the corresponding modification:
+- `Contingency::toTask` renamed into `Contingency::toModification`
+- `ContingencyElement::toTask` renamed into `ContingencyElement::toModification` (which returns a `Tripping` instead of an `AbstractTrippingTask`)
+- `CompoundModificationTask` renamed into `NetworkModificationList`
+- `CloseSwitchTask` renamed into `CloseSwitch`
+- `OpenSwitchTask` renamed into `OpenSwitch`
+- `GeneratorModificationTask` renamed into `GeneratorModification`
+- `PhaseShifterOptimizerTask` renamed into `PhaseShifterOptimizeTap`
+- `PhaseShifterFixedTapTask` renamed into `PhaseShifterSetAsFixedTap`
+- `PhaseShifterTapTask` renamed into `PhaseShifterShiftTap`
+- `AbstractTrippingTask` renamed into `AbstractTripping`
+- `ContingencyTopologyTraverser` renamed into `TrippingTopologyTraverser`
+
+In groovy scripts used with `powsybl-action`, you can use the new keyword `modifications` instead of the previous `tasks` keyword, but `tasks` is still supported.
 
 # Replace `simulShunt` in `LoadFlowParameters` by `shuntCompensatorVoltageControlOn`
 
