@@ -105,3 +105,14 @@ For a similar reason, the arguments order has been changed for methods `Security
 # Sensitivity Analysis API
 
 To be completed
+
+# Newly multi-variant extensions
+
+The following extensions' attributes have been made multi-variant in `iidm-impl`:
+- `targetQ` and `enabled` in `RemoteReactivePowerControl`
+- `droop` and `participate` in `ActivePowerControl`
+- `qPercent` in `CoordinatedReactiveControl`
+- `p0`, `droop` and `enabled` in `HvdcAngleDroopActivePowerControl`
+- `oprFromCS1toCS2` and `oprFromCS2toCS1` in `HvdcOperatorActivePowerRange`
+
+Please note that these attributes can now vary from one variant to another.
