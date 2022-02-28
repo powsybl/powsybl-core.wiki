@@ -35,3 +35,4 @@ Please visit [[our documentation website|http://powsybl.org]] to get started.
   - [IIDM/IIDM-XML 1.4](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.4-evolutions)
   - [IIDM/IIDM-XML 1.5](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.5-evolutions)
   - [IIDM/IIDM-XML 1.6](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.6-evolutions)
+  - [IIDM/IIDM-XML 1.7](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.7-evolutions)
