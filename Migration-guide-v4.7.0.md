@@ -104,7 +104,17 @@ For a similar reason, the arguments order has been changed for methods `Security
 
 # Sensitivity Analysis API
 
-To be completed
+A sensitivity analysis is based on a `Network` called `network` here.
+
+Use `SensitivityFactor` class to describe a sensitivity factor you want to compute. For example, if you want to evaluate the impact of a generator `targetP` increase on the active power of a branch, without any contingency, you can simply write:
+`SensitivityFactor factor = new SensitivityFactor(SensitivityFunctionType.BRANCH_ACTIVE_POWER, "NHV1_NHV2_1", SensitivityVariableType.INJECTION_ACTIVE_POWER, "GEN", false, ContingencyContext.none());`
+where NHV1_NHV2_1 is the id of the monitored branch and GEN the id of the generator. Note that boolean `false` just says if this factor is a variable set or not. A `SensitivityVariableSet` is used to describe what is usually called GLSK (Generation and Load Shift Keys). A `SensitivityVariableSet` is a simple class with an id (that cannot be already in the network) and a list of `WeightedSensitivityVariable`. The key refers to the variable id (a load or a generator id for example) and a weight. As we can compute several variable sets, you should provide a list of `SensitivityVariableSet`, called `variableSets` here, that could be empty. 
+
+If you want to simulate contingencies, just provide a list of `contingencies` as `List<Contingency>`.
+
+Then, to run a sensitivity analysis, just do:
+
+`SensitivityAnalysisResult result = SensitivityAnalysis.run(network, VariantManagerConstants.INITIAL_VARIANT_ID, List.of(factor), contingencies, variableSets, parameters, computationManager, Reporter.NO_OP);`
 
 # Newly multi-variant extensions
 
