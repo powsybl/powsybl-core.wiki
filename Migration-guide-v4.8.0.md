@@ -25,3 +25,6 @@ public class MyLoadFlow implements LoadFlowProvider {
     }
 }
 ```
+
+# `TieLine` characteristics computation
+The implementations of `TieLine` should rely on utility methods to compute the right values of its characteristics. The methods are avalable in class `TieLineUtil` in `iidm-api`. Just call `getB1(half1, half2)` in our implementation to get the right way to compute `B1` through the equivalent branch admittance matrix. 
