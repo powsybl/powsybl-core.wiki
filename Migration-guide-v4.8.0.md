@@ -31,7 +31,7 @@ An implementation of `TieLine` should rely on utility methods to compute the rig
 
 # Refactoring of `CgmesIidmMapping` to make it optional
 
-**TODO**
+From this version, the `CgmesIidmMapping` extension only contains the topological mapping and is optional for the CGMES export: it is not required in the input network nor is it created. The base voltage mapping is now in the `BaseVoltageMapping` extension, that can be in the input network or is created in the method `addIidmMapping(Network)` of `CgmesExportContext`.
 
 # Add HVDC AC emulation parameter
 
