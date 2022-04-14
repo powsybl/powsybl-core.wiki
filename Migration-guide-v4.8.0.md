@@ -1,3 +1,5 @@
+# Migration guide
+
 # Loadflow parameters
 
 Implementation-specific parameters must now define their support for reading/writing in
@@ -35,8 +37,8 @@ From this version, the `CgmesIidmMapping` extension only contains the topologica
 
 # Add HVDC AC emulation parameter
 
-**TODO**
+From this version, a `hvdcAcEmulation` field has been added in `LoadFlowParameters`. It allows an AC emulation for HVDC lines.
 
 # New sensitivity function types
 
-**TODO**
+From this version, there are new [`SensitivityFunctionType`](https://github.com/powsybl/powsybl-core/blob/main/sensitivity-analysis-api/src/main/java/com/powsybl/sensitivity/SensitivityFunctionType.java) indicating the branches' sides and allowing the modelling of `BUS_VOLTAGE`. Previous values are deprecated.
