@@ -27,4 +27,16 @@ public class MyLoadFlow implements LoadFlowProvider {
 ```
 
 # `TieLine` characteristics computation
-An implementation of `TieLine` should rely on utility methods to compute the right values of its characteristics. The methods are avalable in class `TieLineUtil` in `iidm-api`. Just call `getB1(half1, half2)` in our implementation to get the right way to compute `B1` through the equivalent branch admittance matrix. 
+An implementation of `TieLine` should rely on utility methods to compute the right values of its characteristics. The methods are avalable in class `TieLineUtil` in `iidm-api`. Just call `getB1(half1, half2)` in our implementation to get the right way to compute `B1` through the equivalent branch admittance matrix.
+
+# Refactoring of `CgmesIidmMapping` to make it optional
+
+**TODO**
+
+# Add HVDC AC emulation parameter
+
+**TODO**
+
+# New sensitivity function types
+
+**TODO**
