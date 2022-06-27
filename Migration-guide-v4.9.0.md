@@ -41,4 +41,8 @@ These restrictions have been listed below:
 
 The final class `ConversionParameters` has been deleted. Use `Parameter` and its new static methods instead.
 
+# Throw exception when trying to access component of removed equipment 
+
+Trying to access a component (parent, terminal, etc) of a removed equipment used to return `null`. It now throws an exception.
+
 
