@@ -16,3 +16,14 @@ Properties importParams = new Properties();
 importParams.put(CgmesImport.SOURCE_FOR_IIDM_ID, CgmesImport.SOURCE_FOR_IIDM_ID_RDFID);
 Network network = Importers.loadNetwork(Path.of("pathToFile"), LocalComputationManager.getDefault(), ImportConfig.load(), importParams);
 ```
+
+# CGMES Utils methods
+
+Some methods have been deprecated in `CgmesExportUtil`:
+- `getTerminalSide(Terminal, Connectable)` has been deprecated. Use `getTerminalSequenceNumber(Terminal)` instead.
+
+# Move GL CGMES conversion into core
+
+The CGMES import post-processor allowing GL conversion has been moved into core repository. Your dependency might require to be changed in order to work.
+
+
