@@ -36,3 +36,9 @@ These restrictions have been listed below:
 | CGMES exporter | `iidm.export.cgmes.profiles` | `EQ TP SSH SV` |
 | XML exporter | `iidm.export.xml.extensions` | All extensions available in path |
 | XML importer | `iidm.import.xml.extensions` | All extensions available in path |
+
+# Deleted `ConversionParameters`
+
+The final class `ConversionParameters` has been deleted. Use `Parameter` and its new static methods instead.
+
+
