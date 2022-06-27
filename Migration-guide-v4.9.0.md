@@ -17,10 +17,9 @@ importParams.put(CgmesImport.SOURCE_FOR_IIDM_ID, CgmesImport.SOURCE_FOR_IIDM_ID_
 Network network = Importers.loadNetwork(Path.of("pathToFile"), LocalComputationManager.getDefault(), ImportConfig.load(), importParams);
 ```
 
-# CGMES Utils methods
+# CGMES Utils
 
-Some methods have been deprecated in `CgmesExportUtil`:
-- `getTerminalSide(Terminal, Connectable)` has been deprecated. Use `getTerminalSequenceNumber(Terminal)` instead.
+`CgmesExportUtil.getTerminalSide(Terminal, Connectable)` has been deprecated. Use `getTerminalSequenceNumber(Terminal)` instead.
 
 # Move GL CGMES conversion into core
 
