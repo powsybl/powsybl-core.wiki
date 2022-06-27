@@ -25,4 +25,14 @@ Network network = Importers.loadNetwork(Path.of("pathToFile"), LocalComputationM
 
 The CGMES import post-processor allowing GL conversion has been moved into core repository. Your dependency might require to be changed in order to work.
 
+# Possible values for import/export parameters
 
+For some importers' and exporters' parameters, the scope of possible values has been defined. For example, in CGMES exporter, the parameter `iidm.export.cgmes.profiles` can only contain `EQ`, `TP`, `SSH` and `SV` values. Any other value will throw an exception.
+
+These restrictions have been listed below:
+
+| importer/exporter | name | possible values |
+| ------- | ------ | ------- |
+| CGMES exporter | `iidm.export.cgmes.profiles` | `EQ TP SSH SV` |
+| XML exporter | `iidm.export.xml.extensions` | All extensions available in path |
+| XML importer | `iidm.import.xml.extensions` | All extensions available in path |
