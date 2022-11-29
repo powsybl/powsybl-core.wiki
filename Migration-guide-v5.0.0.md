@@ -1,7 +1,7 @@
 # Breaking changes
 
 ## Contingency status for security analysis
-**TODO**
+Status have been added to `PreContingencyResult` and  `PostContingencyResult` indicating the status (`CONVERGED`, `FAILED`, `NO_IMAPCT`, etc) for each contingency.
 
 ## Merge `iidm-converter-api` and `iidm-api`
 From this version, artifact `powsybl-iidm-converter-api` does not exist anymore, please use `powsybl-iidm-api` instead. Furthermore, several features have been reworked regarding import and export of networks. For instance, instance of using:
