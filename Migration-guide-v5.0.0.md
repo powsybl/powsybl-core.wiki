@@ -44,6 +44,9 @@ new RemoveFeederBay(connectable.getId()).apply(network);
 ## CGMES functional logs
 In this release, a few functional logs have been added to CGMES import. To that end, the `CgmesModel::read` methods all have a `Reporter` as an additional argument. Either call `read` with an implementation of `Reporter` API or use dummy implementation `Reporter.NO_OP` if you do not want any reports.
 
+## Replace tee point by voltage level on line
+Some renamings have been done in `ReplaceTeePointByVoltageLevelOnLine` and its builder. Please refer to the javadoc for more details.
+
 ## Connect voltage level on line
 Starting from this release
 - the deprecated `ConnectVoltageLevelOnLine` constructors have been removed, and the remaining constructor is now package private; please use `ConnectVoltageLevelOnLineBuilder` instead
