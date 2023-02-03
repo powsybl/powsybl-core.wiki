@@ -38,6 +38,18 @@ Reading XIIDM files in previous versions does not require any particular configu
 
 For more information about the new features, please read the documentation page on [IIDM/IIDM-XML 1.9 evolutions](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.8-evolutions).
 
+## `SecurityAnalysisResult`
+
+## `OperatorStrategies`
+
+## Index sensitivity values by variable type
+
+## Remove test jars usage
+
+## Update GraphViz library
+
 # Deprecated
 
 ## Replace noGeneratorReactiveLimits by reactiveLimits in LoadFlowParameters
+
+## Replace `LoadFlowProvider.getSpecificParametersNames()` by `LoadFlowProvider.getSpecificParameters()`
