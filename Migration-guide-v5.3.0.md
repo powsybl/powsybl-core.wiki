@@ -1,0 +1,19 @@
+# Breaking changes
+
+## `Branch`
+
+`Branch` extends only `Identifiable` and no more `Connectable`. The methods `getTerminals()` and `remove()` are no more accessible for a branch. The branches of a network are still `Line`, `TwoWindingsTransformer` and `TieLine`.
+
+## New `TieLine` design
+
+A `TieLine` is no more an implementation of `Line`. A `network.getLines()` will no more return tie lines. Now, `TieLine` extends only `Branch` (that extends `Identifiable`). A `network.getBranches()` still returns the tie lines.
+
+A tie line can be seen now as a container that pairs two `DanglingLine`. The connectables are the underlying dangling lines. The dangling lines of the network always exist, and they can be paired or unpaired. If two dangling lines are paired, they are contained in a tie line. Else they are free.
+
+## `Xnode` and `MergedXnode`
+
+The two extensions have been deleted as all the information is available in the dangling lines that are never deleted, even inside a tie line.
+
+## Contingency list
+
+## Short circuit specifc parameters
