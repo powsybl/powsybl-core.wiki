@@ -14,8 +14,19 @@ A tie line can be seen now as a container that pairs two `DanglingLine`. The con
 
 The two extensions have been deleted as all the information is available in the dangling lines that are never deleted, even inside a tie line.
 
-## `ShunCompensatorModification`
+## `ShuntCompensatorModification`
+
+It is now possible to:
+- Connect and disconnect a ShuntCompensator;
+- Modify its section.
 
 ## Contingency list
 
+- A name is now associated to each NetworkElementIdentifierList.
+
+- N-K defaults are now supported whereas only N-1 defaults were previously supported.
+
+- When countries of SingleCountryCriterion is empty, all equipments are returned, the filter is transparent. Previously, no equipment was returned.
+
 ## Short circuit specific parameters
+The short-circuit API does not use the old mechanism with ConfigLoader anymore. It now uses `getSpecificParameters...` methods to be consistent with PowSyBl other calculation APIs.
