@@ -14,6 +14,8 @@ A tie line can be seen now as a container that pairs two `DanglingLine`. The con
 
 The two extensions have been deleted as all the information is available in the dangling lines that are never deleted, even inside a tie line.
 
+## ShunCompensatorModification
+
 ## Contingency list
 
 ## Short circuit specifc parameters
