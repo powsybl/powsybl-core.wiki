@@ -8,7 +8,7 @@ From this version, VSC converter station can have a remote regulating terminal i
 
 ## Optional `Substation` containers
 
-`Substation` containers are not optional for `VoltageLevel`, `TwoWindingsTransformer` and `ThreeWindingsTransformer`: those components can be directly created from the network e.g.
+`Substation` containers are now optional for `VoltageLevel`, `TwoWindingsTransformer` and `ThreeWindingsTransformer`: those components can be directly created from the network e.g.
 ```java
 Network network = Network.create("test", "test");
 VoltageLevel vl = network.newVoltageLevel()
