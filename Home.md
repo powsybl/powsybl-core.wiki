@@ -8,6 +8,7 @@ Please visit [[our documentation website|http://powsybl.org]] to get started.
 
 - [[Tutorials|https://github.com/powsybl/powsybl-tutorials]]
 - Migration guides
+  - [powsybl-core 5.3.0](Migration-guide-v5.3.0)
   - *[powsybl-core 5.2.1](Migration-guide-v5.2.1) (in progress)*
   - *[powsybl-core 5.1.1](Migration-guide-v5.1.1) (in progress)*
   - [powsybl-core 5.0.0](Migration-guide-v5.0.0)
