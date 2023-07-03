@@ -33,4 +33,5 @@ The short-circuit API does not use the old mechanism with ConfigLoader anymore. 
 
 ## Multiple data sources
 **TODO: describe the modifications**
+
 Replace the calls to the method `Importers.createDataSource()` with calls to the method `DataSource.fromPath()`
