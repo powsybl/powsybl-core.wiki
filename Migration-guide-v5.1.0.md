@@ -62,7 +62,9 @@ with:
    <version>${powsyblcore.version}</version>
 </dependency>
 ```
-Replace `AbstractXmlConverterTest` with  `AbstractConverterTest`
+Replace: 
+* `import com.powsybl.tools.AbstractToolTest;` with  `import com.powsybl.tools.test.AbstractToolTest;`
+* `AbstractXmlConverterTest` with  `AbstractConverterTest`
 
 ## Update GraphViz library
 
