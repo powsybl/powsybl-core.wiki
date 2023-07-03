@@ -45,6 +45,24 @@ For more information about the new features, please read the documentation page 
 ## Index sensitivity values by variable type
 
 ## Remove test jars usage
+In your _pom.xml_, replace for example:
+```xml
+<dependency>
+   <groupId>com.powsybl</groupId>
+   <artifactId>powsybl-commons</artifactId>
+   <type>test-jar</type>
+   <version>${powsyblcore.version}</version>
+</dependency>
+```
+with:
+```xml
+<dependency>
+   <groupId>com.powsybl</groupId>
+   <artifactId>powsybl-commons-test</artifactId>
+   <version>${powsyblcore.version}</version>
+</dependency>
+```
+Replace `AbstractXmlConverterTest` with  `AbstractConverterTest`
 
 ## Update GraphViz library
 
