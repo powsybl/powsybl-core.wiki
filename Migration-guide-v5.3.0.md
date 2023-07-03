@@ -20,6 +20,11 @@ It is now possible to:
 - Connect and disconnect a ShuntCompensator;
 - Modify its section.
 
+## Multiple data sources
+**TODO: describe the modifications**
+
+Replace the calls to the method `Importers.createDataSource()` with calls to the method `DataSource.fromPath()`
+
 ## Contingency list
 
 - A name is now associated to each NetworkElementIdentifierList.
@@ -30,8 +35,3 @@ It is now possible to:
 
 ## Short circuit specific parameters
 The short-circuit API does not use the old mechanism with ConfigLoader anymore. It now uses `getSpecificParameters...` methods to be consistent with PowSyBl other calculation APIs.
-
-## Multiple data sources
-**TODO: describe the modifications**
-
-Replace the calls to the method `Importers.createDataSource()` with calls to the method `DataSource.fromPath()`
