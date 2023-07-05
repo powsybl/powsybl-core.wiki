@@ -18,7 +18,7 @@ The useless `identifiableType` from `IdentifierContingencyList` has been removed
 
 ## Short-circuit API
 
-New classes should be used to return results after a short circuit analysis depending on the level of detail of the result and the parameters. 
+New classes are introduced to return results after a short circuit analysis depending on the level of detail of the result and the parameters. 
 These classes are `MagnitudeFaultResult`, which includes `MagnitudeFeederResult` and `MagnitudeShortCircuitBusResult`, and `FortescueFaultResult`, which includes `FortescueFeederResult` and `FortescueShortCircuitBusResult`. The `MagnitudeFaultResult` should be used if the currents and voltages are given as magnitudes on the three phases and the `FortescueFaultResult` should be used if they are given in detail on each phase.
 
 The parameters have also evolved. The `withVoltageMap` parameter has been removed from `ShortCircuitParameters` and `FaultParameters`. Two new parameters have been added to both the classes: 
