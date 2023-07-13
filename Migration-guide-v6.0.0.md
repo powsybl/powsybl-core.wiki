@@ -10,8 +10,6 @@
 
 The following methods have been deleted:
 
-**TODO: list the deleted methods**
-
 * `CgmesBoundary.addEquipmentAtNode()`
 * `CgmesBoundary.equipmentAtNode()`
 * `CgmesModel.terminalForEquipment()`
