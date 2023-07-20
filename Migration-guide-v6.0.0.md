@@ -14,7 +14,7 @@ PowSyBl-Core now only supports Java 17 and higher. Please check that your instal
 
 ## Deprecated methods clean-up
 
-The following methods have been deleted:
+The following depreciated methods have been deleted:
 
 * `AbstractScalable.listGenerators()`
 * `BranchTripping.getBranchId()`
