@@ -4,6 +4,19 @@
 
 **TODO: explain the changes and add an example**
 
+## Traversal from terminal by depth or by breadth first
+- When using `UndirectedGraph.traverse(...)` methods, you now have to specify the `TraversalType` describing the way the graph will be traversed (by depth or by breadth). The previous default was `TraversalType.DEPTH_FIRST`;
+- `Terminal` implementations should have a `void traverse(TopologyTraverser traverser, TraversalType traversalType)` method. If you don't need breadth first travel, you could use the following implementation:
+```java
+    @Override
+    public void traverse(TopologyTraverser traverser, TraversalType traversalType) {
+        if (traversalType == TraversalType.DEPTH_FIRST) {
+            traverse(traverser);
+        }
+        throw new UnsupportedOperationException("Unsupported traversal type");
+    }
+``` 
+
 # Compatibility
 
 ## Java version support
