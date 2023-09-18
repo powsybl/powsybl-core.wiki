@@ -27,7 +27,7 @@ PowSyBl-Core now only supports Java 17 and higher. Please check that your instal
 
 ## Deprecated methods clean-up
 
-The following depreciated methods have been deleted:
+The following deprecated methods have been deleted:
 
 * `AbstractScalable.listGenerators()`
 * `BranchTripping.getBranchId()`
@@ -62,3 +62,8 @@ The following depreciated methods have been deleted:
 * `StaticVarCompensatorAdder.setReactivePowerSetPoint()`
 * `ValidationUtil.checkActivePowerLimits()`
 * `VoltageLevel.getNodeCount()`
+
+The following deprecated enum types have been deleted:
+
+* `SensitivityFunctionType.BRANCH_ACTIVE_POWER`
+* `SensitivityFunctionType.BRANCH_CURRENT`
