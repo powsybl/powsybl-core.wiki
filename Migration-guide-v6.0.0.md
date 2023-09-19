@@ -28,7 +28,7 @@ For example `variation = proportional([50.0f,20.0f,30.0f], gens)` doesn't work a
 
 ### Scaling parameter `iterative` depreciated
 
-The Scaling parameter `iterative` has been depreciated and is replaced by the enum `priority` (ScalingParameter.Priority).
+The Scaling parameter `iterative` has been depreciated and is being replaced by the enum `priority` (ScalingParameter.Priority).
 ```java    
 public enum Priority {
         RESPECT_OF_VOLUME_ASKED,
@@ -38,7 +38,7 @@ public enum Priority {
 ```
 The values can be either `RESPECT_OF_VOLUME_ASKED` (the scaling will distribute the power asked as much as possible by iterating if elements get saturated, even if it means not respecting potential percentages), `RESPECT_OF_DISTRIBUTION` (the scaling will respect the percentages even if it means not scaling all what is asked), or `ONESHOT` (the scaling will distribute the power asked as is, in one iteration even if elements get saturated and even if it means not respecting potential percentages).
 
-All the methods using the former `iterative` parameter have been depreciated, replace them with their equivalent using the `priority` parameter.
+All the methods using the former `iterative` parameter have been depreciated and will be deleted in a future release, replace them with their equivalent using the `priority` parameter.
 
 For instance: 
 ```java
