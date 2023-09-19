@@ -5,6 +5,7 @@
 **TODO: explain the changes and add an example**
 
 ## Traversal from terminal by depth or by breadth first
+
 - When using `UndirectedGraph.traverse(...)` methods, you now have to specify the `TraversalType` describing the way the graph will be traversed (by depth or by breadth). The previous default was `TraversalType.DEPTH_FIRST`;
 - `Terminal` implementations should have a `void traverse(TopologyTraverser traverser, TraversalType traversalType)` method. If you don't need breadth first travel, you could use the following implementation:
 ```java
@@ -16,6 +17,11 @@
         throw new UnsupportedOperationException("Unsupported traversal type");
     }
 ``` 
+
+## Scaling modifications
+
+* Floats were changed to doubles in the different scaling methods and constructors, check the values you are using.
+`variation = proportional([50.0f,20.0f,30.0f], gens)` doesn't work anymore, use `variation = proportional([50.0d,20.0d,30.0d], gens)` instead.
 
 # Compatibility
 
