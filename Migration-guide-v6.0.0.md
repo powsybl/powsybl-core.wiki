@@ -20,8 +20,42 @@
 
 ## Scaling modifications
 
-* Floats were changed to doubles in the different scaling methods and constructors, check the values you are using.
-`variation = proportional([50.0f,20.0f,30.0f], gens)` doesn't work anymore, use `variation = proportional([50.0d,20.0d,30.0d], gens)` instead.
+### Float to double
+
+Floats were changed to doubles in the different scaling methods and constructors, check the values you are using.
+For example `variation = proportional([50.0f,20.0f,30.0f], gens)` doesn't work anymore, use `variation = proportional([50.0d,20.0d,30.0d], gens)` instead.
+
+### Scaling parameter `iterative` depreciated
+
+The Scaling parameter `iterative` has been depreciated and is replaced by the enum `priority` (ScalingParameter.Priority).
+```java    
+public enum Priority {
+        RESPECT_OF_VOLUME_ASKED,
+        RESPECT_OF_DISTRIBUTION,
+        ONESHOT
+    }
+```
+The values can be either `RESPECT_OF_VOLUME_ASKED` (the scaling will distribute the power asked as much as possible by iterating if elements get saturated, even if it means not respecting potential percentages), `RESPECT_OF_DISTRIBUTION` (the scaling will respect the percentages even if it means not scaling all what is asked), or `ONESHOT` (the scaling will distribute the power asked as is, in one iteration even if elements get saturated and even if it means not respecting potential percentages).
+
+All the methods using the former `iterative` parameter have been depreciated, replace them with their equivalent using the priority parameter.
+For instance: 
+```java
+        ScalingParameters parameters = new ScalingParameters()
+                .setScalingConvention(Scalable.ScalingConvention.LOAD)
+                .setConstantPowerFactor(true)
+                .setIterative(true)
+                .setReconnect(true)
+                .setAllowsGeneratorOutOfActivePowerLimits(true);
+```
+should be replaced by:
+```java
+        ScalingParameters parameters = new ScalingParameters()
+                .setScalingConvention(Scalable.ScalingConvention.LOAD)
+                .setConstantPowerFactor(true)
+                .setPriority(RESPECT_OF_VOLUME_ASKED)
+                .setReconnect(true)
+                .setAllowsGeneratorOutOfActivePowerLimits(true);
+```
 
 # Compatibility
 
