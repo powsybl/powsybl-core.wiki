@@ -1,6 +1,16 @@
 # Breaking changes
 
-## `IIDM`: Delete Merging View implementation
+## IIDM
+
+### Subnetworks 
+
+**TODO: explain the changes and add an example**
+````
+network.merge(other);
+````
+has been deleted.
+
+### Delete Merging View implementation
 
 **TODO: explain the changes and add an example**
 
