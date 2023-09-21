@@ -27,3 +27,5 @@ A voltage angle limit is the admissible value for the voltage angle difference i
 </iidm:voltageAngleLimit>
 ````
 A network has a set of voltage angle limits with each a unique identifier among them. But the unicity is not guarantee with the network identifiers.
+
+## 
