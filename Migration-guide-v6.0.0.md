@@ -19,7 +19,23 @@ Or more simply:
 Network.create(network1, network2);
 ````
 
+Networks can be merged one with another and on the opposite, subnetworks can be detached from a parent network: 
 
+Creating a merged network `merge` from two networks `n1` and `n2`:
+````
+Network merge = Network.create("merge", n1, n2);
+````
+Detaching `n2` from the parent network:
+````
+Network subnetwork1 = merge.getSubnetwork(n1.getId());
+Network detachedN1 = subnetwork1.detach();
+````
+
+Detaching a subnetwork is a destructive procedure: the detached network is not accessible from the parent network anymore.
+Before launching this operation, checks are performed:
+- Detaching from multi-variants network is not supported;
+- Un-splittable boundary elements (like lines or HVDC lines) prevent the subnetwork to be detached;
+- VoltageAngleLimits defined at the boundaries of a subnetwork prevent that subnetwork to be detached.
 
 ### Delete Merging View implementation
 
