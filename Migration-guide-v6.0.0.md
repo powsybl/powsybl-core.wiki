@@ -4,7 +4,6 @@
 
 ### Subnetworks 
 
-**TODO: explain the changes and add an example**
 ````
 network.merge(other);
 ````
@@ -19,6 +18,7 @@ Or more simply:
 ````
 Network.create(network1, network2);
 ````
+
 
 
 ### Delete Merging View implementation
