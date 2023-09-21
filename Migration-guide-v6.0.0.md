@@ -10,6 +10,17 @@ network.merge(other);
 ````
 has been deleted.
 
+Instead, new static Network functions have been implemented:
+
+````
+Network.create("id", network1, network2);
+````
+Or more simply:
+````
+Network.create(network1, network2);
+````
+
+
 ### Delete Merging View implementation
 
 **TODO: explain the changes and add an example**
