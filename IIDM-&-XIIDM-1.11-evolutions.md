@@ -28,4 +28,6 @@ A voltage angle limit is the admissible value for the voltage angle difference i
 ````
 A network has a set of voltage angle limits with each a unique identifier among them. But the unicity is not guarantee with the network identifiers.
 
-## 
+## Dangling line attribute name change
+
+`ucteXnodeCode` has been renamed into `pairingKey`.
