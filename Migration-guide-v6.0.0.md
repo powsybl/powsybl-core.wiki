@@ -104,6 +104,31 @@ PowSyBl-Core now only supports Java 17 and higher. Please check that your instal
 
 # Quality
 
+## Runtime dependencies
+
+Groovy dependencies have been upgraded from version `3.0.15` to `4.0.14`. Since the version `4`, the `groupId` of their maven artifacts was changed from `org.codehaus.groovy` to `org.apache.groovy`. If you use Groovy dependencies in your project, you should update your `pom.xml`.
+
+For instance:
+
+```xml
+        <dependency>
+            <groupId>org.codehaus.groovy</groupId>
+            <artifactId>groovy</artifactId>
+        </dependency>
+```
+
+should be replaced by:
+
+```xml
+        <dependency>
+            <groupId>org.apache.groovy</groupId>
+            <artifactId>groovy</artifactId>
+        </dependency>
+```
+
+Note that the packages were not changed. Thus, you don't have to update your Java imports.
+
+
 ## Deprecated methods clean-up
 
 The following deprecated methods have been deleted:
