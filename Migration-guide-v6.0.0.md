@@ -12,18 +12,18 @@ has been deleted.
 Instead, new static Network functions have been implemented:
 
 ````
-Network.create("id", network1, network2);
+Network.merge("id", network1, network2);
 ````
 Or more simply:
 ````
-Network.create(network1, network2);
+Network.merge(network1, network2);
 ````
 
 Networks can be merged one with another and on the opposite, subnetworks can be detached from a parent network: 
 
 Creating a merged network `merge` from two networks `n1` and `n2`:
 ````
-Network merge = Network.create("merge", n1, n2);
+Network merge = Network.merge("merge", n1, n2);
 ````
 Detaching `n2` from the parent network:
 ````
