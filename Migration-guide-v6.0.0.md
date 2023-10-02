@@ -39,7 +39,22 @@ Before launching this operation, checks are performed:
 
 ### Delete Merging View implementation
 
-**TODO: explain the changes and add an example**
+````
+MergingView mergingView = MergingView.create("merged", "validation");
+mergingView.merge(network1, network2);
+````
+does not exist anymore. You should rely on subnetworks now if you were using the merging view for CGMES profiles export.
+````
+Network merged = Network.merge("Merged", network1, network2);
+
+Properties exportParams = new Properties();
+exportParams.put(CgmesExport.PROFILES, "SSH");
+network1.write("CGMES", exportParams, path_to_file);
+
+Properties exportParams = new Properties();
+exportParams.put(CgmesExport.PROFILES, "SV");
+merged.write("CGMES", exportParams, path_to_file);
+````
 
 ## Traversal from terminal by depth or by breadth first
 
