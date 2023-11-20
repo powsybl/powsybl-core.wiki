@@ -18,6 +18,23 @@ When creating a coupling device, each side of the coupling device is now connect
 Make sure that you anticipate the new connections and don't recreate them manually.
 Nota: only the disconnectors corresponding to the connections asked are closed, the others are open.
 
+#### Naming of disconnectors
+
+The were some inconsistencies in the naming of some disconnectors created during network modifications.
+Now, every disconnector created this way has a name based on the following format: `<prefix>_DISCONNECTOR_<node1_number>_<node2_number>`
+For example, when creating a coupling device, the names can change from:
+```<iidm:switch id="vl1_BREAKER" kind="BREAKER" retained="true" open="false" node1="36" node2="37"/>
+<iidm:switch id="vl1_DISCONNECTOR_0" kind="DISCONNECTOR" retained="false" open="false" node1="0" node2="36"/>
+<iidm:switch id="vl1_DISCONNECTOR_1" kind="DISCONNECTOR" retained="false" open="false" node1="1" node2="37"/>
+<iidm:switch id="vl1_DISCONNECTOR_36_2" kind="DISCONNECTOR" retained="false" open="true" node1="36" node2="2"/>
+<iidm:switch id="vl1_DISCONNECTOR_37_3" kind="DISCONNECTOR" retained="false" open="true" node1="37" node2="3"/>```
+to:
+```<iidm:switch id="vl1_DISCONNECTOR_36_0" kind="DISCONNECTOR" retained="false" open="false" node1="36" node2="0"/>
+<iidm:switch id="vl1_DISCONNECTOR_36_2" kind="DISCONNECTOR" retained="false" open="true" node1="36" node2="2"/>
+<iidm:switch id="vl1_DISCONNECTOR_37_1" kind="DISCONNECTOR" retained="false" open="false" node1="37" node2="1"/>
+<iidm:switch id="vl1_DISCONNECTOR_37_3" kind="DISCONNECTOR" retained="false" open="true" node1="37" node2="3"/>```
+Note that the order of the disconnectors creation also changed.
+
 ### Custom connection/disconnection of terminals
 
 TODO 
