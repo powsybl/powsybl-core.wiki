@@ -72,11 +72,12 @@ TODO
 TODO
 
 ### TwoSides and ThreeSides
+
 Starting from this release, 
-- Branch.Side replaced by com.powsybl.iidm.network.TwoSides
-- Hvdc.Side replaced by com.powsybl.iidm.network.TwoSides
-- ThreeWindingsTransformer.Side replaced by com.powsybl.iidm.network.ThreeSides
-- Measurement.Side replaced by com.powsybl.iidm.network.ThreeSides
+- `Branch.Side` replaced by `com.powsybl.iidm.network.TwoSides`
+- `Hvdc.Side` replaced by `com.powsybl.iidm.network.TwoSides`
+- `ThreeWindingsTransformer.Side` replaced by `com.powsybl.iidm.network.ThreeSides`
+- `Measurement.Side` replaced by `com.powsybl.iidm.network.ThreeSides`
 
 ### JSON support added and XML serialization refactoring
 TODO
