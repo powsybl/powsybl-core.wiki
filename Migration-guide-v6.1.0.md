@@ -53,6 +53,16 @@ TODO
 
 TODO
 
+### TwoSides and ThreeSides
+Starting from this release, 
+- Branch.Side replaced by com.powsybl.iidm.network.TwoSides
+- Hvdc.Side replaced by com.powsybl.iidm.network.TwoSides
+- ThreeWindingsTransformer.Side replaced by com.powsybl.iidm.network.ThreeSides
+- Measurement.Side replaced by com.powsybl.iidm.network.ThreeSides
+
+### JSON support added and XML serialization refactoring
+TODO
+
 ## LoadFlowResult
 
 A `LoadFlowResult` introduced a dedicated object to store a slack bus result. In a `SlackBusResult`, you have access to the `id` of the slack bus used during the calculation and the associated active power mismatch in `MW` (`getActivePowerMismatch()`). As several slack buses car be used in a single component calculation, a `LoadFlowResult` outputs a list of `SlackBusResult`.
