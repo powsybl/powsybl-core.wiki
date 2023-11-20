@@ -24,6 +24,7 @@ Please visit [[our documentation website|http://powsybl.org]] to get started.
   - [IIDM/IIDM-XML 1.8](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.8-evolutions)
 <details>
   <summary>Click to unfold archived guide pages</summary>
+
 - Older IIDM/IIDM-XML evolutions
   - [IIDM/IIDM-XML 1.7](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.7-evolutions)
   - [IIDM/IIDM-XML 1.6](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.6-evolutions)
