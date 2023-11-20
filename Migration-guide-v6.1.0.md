@@ -84,13 +84,17 @@ TODO
 
 ## LoadFlowResult
 
-A `LoadFlowResult` introduced a dedicated object to store a slack bus result. In a `SlackBusResult`, you have access to the `id` of the slack bus used during the calculation and the associated active power mismatch in `MW` (`getActivePowerMismatch()`). As several slack buses car be used in a single component calculation, a `LoadFlowResult` outputs a list of `SlackBusResult`.
+A `LoadFlowResult` introduced a dedicated object to store a slack bus result. A single `SlackBusResult` object gives access to the `id` of the slack bus used during the calculation and the associated active power mismatch in `MW` (`getActivePowerMismatch()`). As several slack buses can be used in a single synchronous component calculation, a `LoadFlowResult.ComponentResult` now contains a list of `SlackBusResult`-s.
 
-New status `NO_CALCULATION` has been added, meaning that the component was not calculated, e.g. de-energized component without any voltage support. `SOLVER_FAILED` status has been removed, please use `FAILED` status for non convergence. For more details about status, a dedicated `String` field has been added: use `getStatusText` for a more detailed description.
+New `ComponentResult` status `NO_CALCULATION` has been added, meaning that the component was not calculated, e.g. de-energized component without any voltage support. `ComponentResult` status `SOLVER_FAILED` status has been removed, please use `FAILED` status as a replacement if you were using `SOLVER_FAILED`. For more details about status, a dedicated `String` field has been added: use `getStatusText` for a more detailed description.
+
+`ComponentResult` can now have `metrics` (list of key/value pairs) just like the global `LoadFlowResult`.
 
 And finally, load flow results give access now to the angle reference bus id through the method `getReferenceBusId()`.
 
 Methods `getSlackBusId()`, `getSlackBusActivePowerMismatch()` and `isOk()` are deprecated.
+
+As par of these changes, LoadFlowResult JSON serialization format is bumped from version 1.3 to version 1.4.
 
 # Compatibility
 
