@@ -11,6 +11,8 @@ When creating a coupling device, each side of the coupling device is now connect
 * If a section has a position defined but the opposite side has no position defined, the corresponding side of the coupling device will be connected to all the bars parallel to the section.
 * If both sections have positions defined but have different section index, each one will be connected to every bar parallel to the respective section.
 * If both sections have positions defined and the same section index, each side will be connected to every bar except one. If the first side corresponds to the first busbar index or the second side corresponds to the last busbar index, the first side will be connected to every bar except the last one while the second side will be connected to every bar except the first one. If not, it will be the opposite.
+![image](https://github.com/powsybl/powsybl-core/assets/135979730/684383c7-2b55-48f3-bf8d-03172fe3d820)
+
 
 ### Custom connection/disconnection of terminals
 
