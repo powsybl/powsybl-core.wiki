@@ -47,11 +47,20 @@ Two methods `Terminal.connect(Predicate<Switch> isTypeSwitchToOperate)` and `dis
 They allow the user to specify predicates indicating what kind of switch can be operated during the opening or which switch can be opened during a disconnection. Defaults predicates are made available in the `SwitchPredicates` class.
 
 #### Connect
-The connect method will now find all paths going from the terminal to a busbar section that do not contain an open switch that is not of the type of switch the user wants to operate (ie. not corresponding to the `isTypeSwitchToOperate` parameter). The paths will be sorted by the number of open switches and by the size of the paths. Previously, only the size of the path was considered. If there is at least one path, the shortest path will be selected and all open switches on the path will be closed.
+
+Previously, the `connect()` method used to find the paths going from the terminal to a busbar section that did not contain an open disconnector and sort them by size.
+
+The `connect(Predicate<Switch> isTypeSwitchToOperate)` method will now find all paths going from the terminal to a busbar section that do not contain an open switch that is not of the type of switch the user wants to operate (ie. not corresponding to the `isTypeSwitchToOperate` parameter). The paths will be sorted by the number of open switches and by the size of the paths. If there is at least one path, the shortest path will be selected and all open switches on the path will be closed.
 
 If no predicate is used in the `connect()` method, only the closed non-fictional breakers will be considered.
 
-TODO 
+#### Disconnect
+
+Previously, the `disconnect()` method used to look for paths going from the terminal to a busbar section that did not contain an open disconnector (ie. a path with an open breaker would have been considered). Each path was then travelled until a breaker was encountered. Those breakers were then opened and the paths considered open. If a path could not be opened, the method would stop and return `false` but paths that were just opened would stay open, which means the terminal would become half-way disconnected.
+
+The method `disconnect(Predicate<Switch> isSwitchOpenable)` now look for for paths going from the terminal to a busbar section that do not contain an open switch (its type does not matter). If at least one such path exists, the method will then compute the list of switches it has to open on each path in order to open them, taking into account the predicate specified by the user and telling what kind of switch can be opened. If a switch has been found on each path, those switches are opened. If not, the paths stay as they are and the method returns `false`.
+
+If no predicate is used in the `disconnect()` method, only the closed breakers will be considered as being openable.
 
 ### Get side on three windings transformer leg
 
