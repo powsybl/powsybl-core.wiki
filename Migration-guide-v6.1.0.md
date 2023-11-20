@@ -22,6 +22,7 @@ Nota: only the disconnectors corresponding to the connections asked are closed, 
 
 The were some inconsistencies in the naming of some disconnectors created during network modifications.
 Now, every disconnector created this way has a name based on the following format: `<prefix>_DISCONNECTOR_<node1_number>_<node2_number>`.
+
 For example, when creating a coupling device, the names can change from:
 ```
 <iidm:switch id="vl1_BREAKER" kind="BREAKER" retained="true" open="false" node1="36" node2="37"/>
