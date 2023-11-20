@@ -31,7 +31,7 @@ Please visit [[our documentation website|http://powsybl.org]] to get started.
   - [IIDM/IIDM-XML 1.1](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.1-evolutions)
 
 <details>
-  <summary>Archived pages</summary>
+  <summary>Click to unfold archived migration pages</summary>
 
 - Old migration guides
   - [powsybl-core 4.8.0](Migration-guide-v4.8.0)
