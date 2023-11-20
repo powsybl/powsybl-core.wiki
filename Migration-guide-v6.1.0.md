@@ -15,6 +15,9 @@ When creating a coupling device, each side of the coupling device is now connect
 * If both sections have positions defined and the same section index, each side will be connected to every bar except one. If the first side corresponds to the first busbar index or the second side corresponds to the last busbar index, the first side will be connected to every bar except the last one while the second side will be connected to every bar except the first one. If not, it will be the opposite.
 ![image](https://github.com/powsybl/powsybl-core/assets/135979730/684383c7-2b55-48f3-bf8d-03172fe3d820)
 
+Make sure that you anticipate the new connections and don't recreate them manually.
+Nota: only the disconnectors corresponding to the connections asked are closed, the others are open.
+
 ### Custom connection/disconnection of terminals
 
 TODO 
