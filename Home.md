@@ -6,11 +6,11 @@ Welcome to the powsybl-core wiki!
 
 # Getting started - Documentation
 
-Please visit [[our documentation website|http://powsybl.org]] to get started.
+- Please visit [[our documentation website|https://www.powsybl.org/pages/documentation/]] to get started.
+- You should also take a look to our [[Tutorials|https://github.com/powsybl/powsybl-tutorials]] repository.
 
 # Developer's Guide
 
-- [[Tutorials|https://github.com/powsybl/powsybl-tutorials]]
 - Latest migration guides
   - *[powsybl-core 6.1.0](Migration-guide-v6.1.0) (in progress)*
   - [powsybl-core 6.0.0](Migration-guide-v6.0.0)
@@ -21,7 +21,7 @@ Please visit [[our documentation website|http://powsybl.org]] to get started.
   - *[powsybl-core 4.10.0](Migration-guide-v4.10.0) (in progress)*
   - [powsybl-core 4.9.0](Migration-guide-v4.9.0)
   
-- Latest IIDM/IIDM-XML evolutions
+- Read the latest IIDM/IIDM-XML evolutions
   - [IIDM/IIDM-XML 1.11](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.11-evolutions)
   - [IIDM/IIDM-XML 1.10](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.10-evolutions)
   - [IIDM/IIDM-XML 1.9](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.9-evolutions)
