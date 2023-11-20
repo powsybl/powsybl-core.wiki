@@ -43,6 +43,14 @@ Note that the order of the disconnectors creation also changed.
 
 ### Custom connection/disconnection of terminals
 
+Two methods `Terminal.connect(Predicate<Switch> isTypeSwitchToOperate)` and `disconnect(Predicate<Switch> isSwitchOpenable)` were added.
+They allow the user to specify predicates indicating what kind of switch can be operated during the opening or which switch can be opened during a disconnection. Defaults predicates are made available in the `SwitchPredicates` class.
+
+#### Connect
+The connect method will now find all paths going from the terminal to a busbar section that do not contain an open switch that is not of the type of switch the user wants to operate (ie. not corresponding to the `isTypeSwitchToOperate` parameter). The paths will be sorted by the number of open switches and by the size of the paths. Previously, only the size of the path was considered. If there is at least one path, the shortest path will be selected and all open switches on the path will be closed.
+
+If no predicate is used in the `connect()` method, only the closed non-fictional breakers will be considered.
+
 TODO 
 
 ### Get side on three windings transformer leg
