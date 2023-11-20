@@ -17,8 +17,21 @@ Please visit [[our documentation website|http://powsybl.org]] to get started.
   - *[powsybl-core 4.10.0](Migration-guide-v4.10.0) (in progress)*
   - [powsybl-core 4.9.0](Migration-guide-v4.9.0)
   
+- IIDM/IIDM-XML evolutions
+  - [IIDM/IIDM-XML 1.11](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.11-evolutions)
+  - [IIDM/IIDM-XML 1.10](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.10-evolutions)
+  - [IIDM/IIDM-XML 1.9](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.9-evolutions)
+  - [IIDM/IIDM-XML 1.8](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.8-evolutions)
+  - [IIDM/IIDM-XML 1.7](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.7-evolutions)
+  - [IIDM/IIDM-XML 1.6](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.6-evolutions)
+  - [IIDM/IIDM-XML 1.5](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.5-evolutions)
+  - [IIDM/IIDM-XML 1.4](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.4-evolutions)
+  - [IIDM/IIDM-XML 1.3](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.3-evolutions)
+  - [IIDM/IIDM-XML 1.2](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.2-evolutions)
+  - [IIDM/IIDM-XML 1.1](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.1-evolutions)
+
 <details>
-  <summary>Archived migration guides</summary>
+  <summary>Archived pages</summary>
 
 - Old migration guides
   - [powsybl-core 4.8.0](Migration-guide-v4.8.0)
@@ -44,16 +57,3 @@ Please visit [[our documentation website|http://powsybl.org]] to get started.
   - [powsybl-core 2.5.0](Migration-guide-v2.5.0)
 
 </details>
-
-- IIDM/IIDM-XML evolutions
-  - [IIDM/IIDM-XML 1.11](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.11-evolutions)
-  - [IIDM/IIDM-XML 1.10](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.10-evolutions)
-  - [IIDM/IIDM-XML 1.9](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.9-evolutions)
-  - [IIDM/IIDM-XML 1.8](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.8-evolutions)
-  - [IIDM/IIDM-XML 1.7](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.7-evolutions)
-  - [IIDM/IIDM-XML 1.6](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.6-evolutions)
-  - [IIDM/IIDM-XML 1.5](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.5-evolutions)
-  - [IIDM/IIDM-XML 1.4](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.4-evolutions)
-  - [IIDM/IIDM-XML 1.3](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.3-evolutions)
-  - [IIDM/IIDM-XML 1.2](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.2-evolutions)
-  - [IIDM/IIDM-XML 1.1](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.1-evolutions)
