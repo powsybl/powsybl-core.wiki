@@ -8,6 +8,7 @@
 
 When creating a coupling device, each side of the coupling device is now connected to more bars than previously. The logic depends on whether the sections on which the user asks the coupling device to be connected has a position defined or not:
 * If a section has no position defined, the corresponding side of the coupling device will only be connected to this section.
+![image](https://github.com/powsybl/powsybl-core/assets/135979730/db3af76a-e4e2-4e9b-be67-8f04ce669ca7)
 * If a section has a position defined but the opposite side has no position defined, the corresponding side of the coupling device will be connected to all the bars parallel to the section.
 * If both sections have positions defined but have different section index, each one will be connected to every bar parallel to the respective section.
 ![image](https://github.com/powsybl/powsybl-core/assets/135979730/ac37dab5-9a6b-40cb-8a13-3aec87d7ac52)
