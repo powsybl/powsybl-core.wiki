@@ -82,6 +82,30 @@ Starting from this release,
 ### JSON support added and XML serialization refactoring
 TODO
 
+### Network's reporter context
+The `Network` now contains a reporter context, which is a queue in which `Reporter`s can be popped to be used during operations dealing with a `Network` (such as the import/export).
+
+If you had define your own `Network` implementation, you should implement the following methods:
+
+- `public void allowReporterContextMultiThreadAccess(boolean allow)`
+- `public ReporterContext getReporterContext()`
+
+The simplest way is to copy the ones used by `NetworkImpl`:
+
+```java
+    private AbstractReporterContext reporterContext;
+
+    @Override
+    public void allowReporterContextMultiThreadAccess(boolean allow) {
+        this.reporterContext = Networks.allowReporterContextMultiThreadAccess(this.reporterContext, allow);
+    }
+
+    @Override
+    public ReporterContext getReporterContext() {
+        return this.reporterContext;
+    }
+```
+
 ## LoadFlowResult
 
 A `LoadFlowResult` introduced a dedicated object to store a slack bus result. A single `SlackBusResult` object gives access to the `id` of the slack bus used during the calculation and the associated active power mismatch in `MW` (`getActivePowerMismatch()`). As several slack buses can be used in a single synchronous component calculation, a `LoadFlowResult.ComponentResult` now contains a list of `SlackBusResult`-s.
