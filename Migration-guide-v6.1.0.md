@@ -124,7 +124,13 @@ As par of these changes, LoadFlowResult JSON serialization format is bumped from
 
 ## Time library
 
-todo
+Powsybl-core is now using [java.time](https://docs.oracle.com/javase/8/docs/api/java/time/package-summary.html) instead of [Joda-Time](https://www.joda.org/joda-time/) library, a library which is asking its users to move to java.time since it was implemented in Java 1.8.  [This website](https://blog.joda.org/2014/11/converting-from-joda-time-to-javatime.html) presents a comparison between the classes from the two libraries, which can help users migrate.
+
+The main changes in powsybl-core are:
+* `org.joda.time.DateTime` changed to `java.time.ZonedDateTime`
+* `org.joda.time.Duration` changed to `java.time.Duration`
+* The methods `Optional<Interval> getOptionalIntervalProperty(String name)` and `Interval getIntervalProperty(String name)` have been deleted from `com.powsybl.commons.config.ModuleConfig` and all associated classes.
+
 
 # Quality
 
