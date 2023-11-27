@@ -11,7 +11,7 @@ Welcome to the powsybl-core wiki!
 
 # Developer's Guide
 
-- `XIIDM` networks have a dedicated version. The different versions are supported since a version of `powsybl-core` that is listed bellow:
+- `XIIDM` networks have a dedicated version. The different versions are supported since a version of `powsybl-core`. Please find bellow the table of associations:
 
 | **XIIDM version**    | **supported since core version** |
 |:----------------:|:------------------------:|
