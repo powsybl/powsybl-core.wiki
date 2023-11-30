@@ -106,6 +106,48 @@ The simplest way is to copy the ones used by `NetworkImpl`:
     }
 ```
 
+## Loadflow specific parameters
+
+If you are using a custom implementation of `LoadFlowProvider`, you need to implement the following methods:
+1. `getSpecificParametersClass()`;
+2. `createMapFromSpecificParameters(Extension<LoadFlowParameters> extension)`.
+
+The first method should return an `Optional` containing the `Class` of the extension containing the specific parameters. For instance, if your specific parameters are stored in a `DummyExtension` object, your implementation should be:
+```java
+   @Override
+   public Optional<Class<? extends Extension<LoadFlowParameters>>> getSpecificParametersClass() {
+       return Optional.of(DummyExtension.class);
+   }
+```
+
+The second method should return a `Map<String, String>` associating each specific parameter key with its value in a `String` format. For instance, if your specific parameters are the following:
+- `double parameterDouble`;
+- `boolean parameterBoolean`;
+- `String parameterString`. 
+
+your implementation should be:
+```java
+   @Override
+   public Map<String, String> createMapFromSpecificParameters(Extension<LoadFlowParameters> extension) {
+        return Map.of(DOUBLE_PARAMETER_NAME, Double.toString(((DummyExtension) extension).getParameterDouble()),
+                      BOOLEAN_PARAMETER_NAME, Boolean.toString(((DummyExtension) extension).isParameterBoolean()),
+                      STRING_PARAMETER_NAME, ((DummyExtension) extension).getParameterString());
+   }
+```
+
+Also, if you have test implementations of `LoadFlowProvider` which relied on the methods' default implementation, you can modify them to extend `AbstractNoSpecificParametersLoadFlowProvider`.
+
+Finally, the `LoadFlowProvider.run(…)` method's implementation without `Reporter` parameter was removed. If you called it, you can add `Reporter.NO_OP` as last parameter. For instance:
+
+```java
+provider.run(network, computationManager, variantId, parameters);
+```
+
+will become
+```java
+provider.run(network, computationManager, variantId, parameters, Reporter.NO_OP);
+```
+
 ## LoadFlowResult
 
 A `LoadFlowResult` introduced a dedicated object to store a slack bus result. A single `SlackBusResult` object gives access to the `id` of the slack bus used during the calculation and the associated active power mismatch in `MW` (`getActivePowerMismatch()`). As several slack buses can be used in a single synchronous component calculation, a `LoadFlowResult.ComponentResult` now contains a list of `SlackBusResult`-s.
