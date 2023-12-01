@@ -106,6 +106,10 @@ The simplest way is to copy the ones used by `NetworkImpl`:
     }
 ```
 
+## Operational status
+
+`BranchStatus` extension can only be applied to a connectable, which is too large. The extension has been renamed to `OperatingStatus` and is applied to `Identifiable` but with additional checks to reduce supported elements (HVDC line, tie line, branches, two and three windings transformer, dangling lines, etc.). Backward compatibility of serializer has been done.
+
 ## Loadflow specific parameters
 
 If you are using a custom implementation of `LoadFlowProvider`, you need to implement the following methods:
