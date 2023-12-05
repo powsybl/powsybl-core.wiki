@@ -82,6 +82,10 @@ Starting from this release,
 ### JSON support added and XML serialization refactoring
 TODO
 
+### Serialization / Deserialization unit tests
+- `AbstractSerDeTest::roundTripXmlTest` takes one more argument to allow doing JSON roundtrip inside. This is done without backward compatibility to force unit test to test JSON serializing/deserializing (and later binary ser/deser) without adding hundreds of new unit tests. Look at `AbstractCgmesExtensionTest` and `AbstractIidmSerDeTest` for examples of use.
+- `NetworkSerDe::writeAndValidate` was removed. Use `NetworkSerDe::write` then `NetworkSerDe::validate`.
+
 ### Network's reporter context
 The `Network` now contains a reporter context, which is a queue in which `Reporter`s can be popped to be used during operations dealing with a `Network` (such as the import/export).
 
@@ -191,6 +195,8 @@ TODO or delete
 
 The following deprecated methods have been deleted:
 
+* `AbstractIidmSerDeTest::roundTripVersionnedXmlTest`;
+* `AbstractIidmSerDeTest::roundTripAllVersionnedXmlTest`;
 * `TODO()`
 
 The following deprecated enum types have been deleted:
