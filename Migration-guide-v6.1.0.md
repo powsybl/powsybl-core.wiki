@@ -83,7 +83,8 @@ Starting from this release,
 TODO
 
 ### Serialization / Deserialization unit tests
-- `AbstractSerDeTest::roundTripXmlTest` takes one more argument to allow doing JSON roundtrip inside. This is done without backward compatibility to force unit test to test JSON serializing/deserializing (and later binary ser/deser) without adding hundreds of new unit tests. Look at `AbstractCgmesExtensionTest` and `AbstractIidmSerDeTest` for examples of use.
+- `AbstractConverterTest` was renamed in `AbstractSerDeTest`;
+- `AbstractSerDeTest::roundTripXmlTest` takes one more argument to allow doing JSON roundtrip inside. This is done without backward compatibility to force unit test to test JSON serializing/deserializing (and later binary ser/deser) without adding hundreds of new unit tests. Look at `AbstractCgmesExtensionTest` and `AbstractIidmSerDeTest` for examples of use;
 - `NetworkSerDe::writeAndValidate` was removed. Use `NetworkSerDe::write` then `NetworkSerDe::validate`.
 
 ### Network's reporter context
