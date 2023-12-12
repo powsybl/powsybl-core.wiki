@@ -63,14 +63,6 @@ The method `disconnect(Predicate<Switch> isSwitchOpenable)` now look for for pat
 
 If no predicate is used in the `disconnect()` method, only the closed breakers will be considered as being openable.
 
-### Get side on three windings transformer leg
-
-TODO 
-
-### Limit violations for three windings transformers
-
-TODO
-
 ### TwoSides and ThreeSides
 
 Starting from this release, 
@@ -78,6 +70,24 @@ Starting from this release,
 - `Hvdc.Side` replaced by `com.powsybl.iidm.network.TwoSides`
 - `ThreeWindingsTransformer.Side` replaced by `com.powsybl.iidm.network.ThreeSides`
 - `Measurement.Side` replaced by `com.powsybl.iidm.network.ThreeSides`
+
+### Get side on three windings transformer leg
+
+If you had define your own `ThreeWindingsTransformer.Leg` implementation, you should implement the following method:
+
+- `public ThreeSides getSide()`: get side of the leg on the three windings transformer.
+
+
+### Limit violations for three windings transformers
+
+#### IIDM
+If your project defines new IIDM implementations, several methods should be implemented:
+- in `ThreeWindingsTransformer.Leg`: method `getLimits(LimitType)`
+- in `ThreeWindingsTransformer`: methods to check the permanent/temporary limits
+
+#### Security analysis
+- `LimitViolation.getSide()` now returns a `ThreeSide` instead of a `Branch.side`. To retrieve a `Branch.Side`, use the new `LimitViolation.getBranchSide()` method.
+- `LimitViolationDetector` interface now contains three windings transformers limits detection methods. If your project defines custom limit violation detectors, these methods should be implemented.
 
 ### JSON support added and XML serialization refactoring
 TODO
