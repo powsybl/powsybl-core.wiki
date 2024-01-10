@@ -1,0 +1,34 @@
+# Features
+
+## Ratio tap changers in reactive power control mode
+Reactive power control mode was added to ratio tap changers:
+- RTC `regulationMode` was introduced (with methods `getRegulationMode` / `setRegulationMode`). The possible values are `VOLTAGE` or `REACTIVE_POWER`;
+- `targetV` becomes `regulationValue`(with methods `getRegulationValue` / `setRegulationValue`);
+- `getTargetV` and `setTargetV` were kept as shortcuts as follows. They also ensure backward compatibility:
+  - `setTargetV` automatically switches mode to VOLTAGE (if new targetV is not NaN);
+  - `getTargetV` returns NaN if mode is not VOLTAGE.
+
+### Examples
+#### In XIIDM
+- In voltage control mode:
+```xml
+<iidm:ratioTapChanger lowTapPosition="0" tapPosition="1" targetDeadband="0.0" loadTapChangingCapabilities="true" regulating="true" regulationMode="VOLTAGE" regulationValue="158.0">
+    <iidm:terminalRef id="NHV2_NLOAD" side="TWO"/>
+    <iidm:step r="0.0" x="0.0" g="0.0" b="0.0" rho="0.85"/>
+    <iidm:step r="0.0" x="0.0" g="0.0" b="0.0" rho="1.00"/>
+    <iidm:step r="0.0" x="0.0" g="0.0" b="0.0" rho="1.15"/>
+</iidm:ratioTapChanger>
+```
+- In reactive power control mode:
+```xml
+<iidm:ratioTapChanger regulating="true" lowTapPosition="0" tapPosition="0" targetDeadband="0.0" loadTapChangingCapabilities="true" regulationMode="REACTIVE_POWER" regulationValue="-10.0">
+    <iidm:terminalRef id="T2wT" side="TWO"/>
+    <iidm:step r="0.1089" x="0.01089" g="0.8264462809917356" b="0.08264462809917356" rho="0.9"/>
+</iidm:ratioTapChanger>
+```
+#### In JIIDM
+TODO
+
+
+# Changes
+TODO or delete
