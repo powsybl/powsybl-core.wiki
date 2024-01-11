@@ -90,10 +90,47 @@ If your project defines new IIDM implementations, several methods should be impl
 - `LimitViolationDetector` interface now contains three windings transformers limits detection methods. If your project defines custom limit violation detectors, these methods should be implemented.
 
 ### JSON support added and XML serialization refactoring
-TODO
+
+PowSyBl 6.1.0 introduces IIDM network serialization / deserialization in a JSON format called JIIDM.
+
+As the serialization / deserialization logic is the same between the XML and the JSON format, the code was shared and classes/packages which names contained "xml" were renamed. 
+
+Hence the following renamings (note that **"SerDe"** is the abbreviated version for "Serialization/Deserialization" used by PowSyBl projects):
+- Dependency:
+  | Before | After |
+  | ------ | ----- |
+  | `com.powsybl:powsybl-iidm-xml-converter` | `com.powsybl:powsybl-iidm-serde` |
+
+- Package:
+  | Before | After |
+  | ------ | ----- |
+  | `com.powsybl.iidm.xml` | `com.powsybl.iidm.serde` |
+
+- Classes:
+  | Before | After |
+  | ------ | ----- |
+  | `com.powsybl.iidm.xml.NetworkXml` | `com.powsybl.iidm.serde.NetworkSerDe` |
+  | `com.powsybl.commons.test.AbstractConverterTest` | `com.powsybl.commons.test.AbstractSerDeTest` |
+  | `com.powsybl.commons.extensions.AbstractExtensionXmlSerializer` | `com.powsybl.commons.extensions.AbstractExtensionSerDe` |
+  | `com.powsybl.commons.extensions.ExtensionXmlSerializer` | `com.powsybl.commons.extensions.ExtensionSerDe` |
+  | `com.powsybl.commons.extensions.XmlReaderContext` | `com.powsybl.commons.io.DeserializerContext` |
+  | `com.powsybl.commons.extensions.XmlWriterContext` | `com.powsybl.commons.io.SerializerContext` |
+  | `com.powsybl.iidm.xml.NetworkXmlReaderContext` | `com.powsybl.iidm.serde.NetworkDeserializerContext` |
+  | `com.powsybl.iidm.xml.NetworkXmlWriterContext` | `com.powsybl.iidm.serde.NetworkSerializerContext` |
+  | `com.powsybl.iidm.xml.TerminalRefXml` | `com.powsybl.iidm.serde.TerminalRefSerDe` |
+  | `...XmlSerializer` classes | `...SerDe` classes |
+  | `...XmlSerializerTest` classes | `...SerDeTest` classes |
+  | `com.powsybl.iidm.xml.util.IidmXmlUtil` | `com.powsybl.iidm.serde.util.IidmSerDeUtil` |
+  | `com.powsybl.iidm.xml.IidmXmlVersion` | `com.powsybl.iidm.serde.IidmVersion` |
+  | `com.powsybl.iidm.xml.IidmXmlConstants` | `com.powsybl.iidm.serde.IidmSerDeConstants` |
+  | `com.powsybl.iidm.xml.AliasesXml` | `com.powsybl.iidm.serde.AliasesSerDe` |
+  | `com.powsybl.iidm.xml.PropertiesXml` | `com.powsybl.iidm.serde.PropertiesSerDe` |
+  | `com.powsybl.iidm.xml. ...Xml` classes | `com.powsybl.iidm.serde. ...SerDe` classes |
+  | `com.powsybl.iidm.xml. ...XmlUtil` classes | `com.powsybl.iidm.serde. ...SerDeUtil` classes |
+  | `com.powsybl.iidm.xml.XmlReports` | `com.powsybl.iidm.serde.DeserializerReports` |
+
 
 ### Serialization / Deserialization unit tests
-- `AbstractConverterTest` was renamed in `AbstractSerDeTest`;
 - `AbstractSerDeTest::roundTripXmlTest` takes one more argument to allow doing JSON roundtrip inside. This is done without backward compatibility to force unit test to test JSON serializing/deserializing (and later binary ser/deser) without adding hundreds of new unit tests. Look at `AbstractCgmesExtensionTest` and `AbstractIidmSerDeTest` for examples of use;
 - `NetworkSerDe::writeAndValidate` was removed. Use `NetworkSerDe::write` then `NetworkSerDe::validate`.
 
