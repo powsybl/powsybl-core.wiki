@@ -16,6 +16,16 @@ If you had define your own IIDM implementation, you should implement the followi
   - `Stream<OverloadManagementSystem> getOverloadManagementSystemStream()`;
   - `int getOverloadManagementSystemCount()`.
 
+### Tap changer adder interfaces
+To introduce the steps replacement on tap changers, the adder interfaces were refactored.
+
+Hence, the following interfaces were renamed:
+
+| Before | After |
+| ------ | ----- |
+| `PhaseTapChangerAdder.StepAdder` | `PhaseTapChangerStepAdder` |
+| `RatioTapChangerAdder.StepAdder` | `RatioTapChangerStepAdder` |
+
 
 # Quality
 
