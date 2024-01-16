@@ -42,6 +42,10 @@ If you have defined your own IIDM implementation, you should implement the follo
   - `double getRegulationValue()`
   - `RatioTapChanger setRegulationValue(double regulationValue)`
 
+- in your `RatioTapChangerAdder` implementations:
+  - `RatioTapChangerAdder setRegulationMode(RatioTapChanger.RegulationMode regulationMode)`
+  - `RatioTapChangerAdder setRegulationValue(double regulationValue)`
+
 Besides, `ValidationUtil.checkRatioTapChangerRegulation` methods take an additional parameter: `regulationMode`, the regulation mode (note that `targetV` parameter was also renamed in `regulationValue`).
 
 
