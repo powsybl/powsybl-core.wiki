@@ -51,7 +51,12 @@ Reactive power control mode was added to ratio tap changers:
     <iidm:step r="0.1089" x="0.01089" g="0.8264462809917356" b="0.08264462809917356" rho="0.9"/>
 </iidm:ratioTapChanger>
 ```
+## Permanent limit mandatory in presence of temporary limits
+It is now forbidden to create operational limits with temporary limits only, a permanent limit is required: an exception is thrown.
 
+To provide backward compatibility with previous IIDM versions, when the permanent limit is missing and temporary limits are present, the following policy is applied:
+- if there is a temporary limit with an infinite acceptable duration, its value is used as permanent limit and the said temporary limit is removed;
+- else, the permanent limit is computed as a certain percentage of the minimum temporary limits' value: the default percentage is 100%; for IIDM/JIIDM imports, it could be changed using the `iidm.import.xml.missing-permanent-limit-percentage` parameter.
 
 # Changes
 TODO or delete
