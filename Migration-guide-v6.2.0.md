@@ -27,6 +27,59 @@ Hence, the following interfaces were renamed:
 | `RatioTapChangerAdder.StepAdder` | `RatioTapChangerStepAdder` |
 
 
+### Notification system for extensions
+If you have defined your own implementation of `NetworkListener` without inheriting `DefaultNetworkListener`, you should implement the following methods:
+- `void onUpdate(Identifiable<?> identifiable, String attribute, String variantId, Object oldValue, Object newValue)`
+  - This method previsouly existed with a default implementation which was removed
+- `void onExtensionCreation(Extension<?> extension)`
+- `void onExtensionAfterRemoval(Identifiable<?> identifiable, String extensionName)`
+- `void onExtensionBeforeRemoval(Extension<?> extension)`
+- `void onExtensionUpdate(Extension<?> extendable, String attribute, Object oldValue, Object newValue)`
+
+
+### Secondary voltage control notifications
+The `SecondaryVoltageControl` extension was refactored to use the newly introduced notification system for extensions.
+
+#### Creation
+To create a new `SecondaryVoltageControl` extension, you should now use a builder:
+- Before:
+```java
+SecondaryVoltageControl control = network.newExtension(SecondaryVoltageControlAdder.class)
+         .addControlZone(new ControlZone("z1",
+                                         new PilotPoint(List.of("NLOAD"), 15d),
+                                         List.of(new ControlUnit("GEN", false), new ControlUnit("GEN2"))))
+         .add();
+```
+- After:
+```java
+SecondaryVoltageControl control = network.newExtension(SecondaryVoltageControlAdder.class)
+             .newControlZone()
+                 .withName("z1")
+                 .newPilotPoint()
+                     .withBusbarSectionsOrBusesIds(List.of("NLOAD"))
+                     .withTargetV(15d)
+                 .add()
+                 .newControlUnit()
+                     .withId("GEN")
+                     .withParticipate(false)
+                 .add()
+                 .newControlUnit()
+                     .withId("GEN2")
+                 .add()
+             .add()
+         .add();
+```
+#### Custom implementations
+If you have defined your own implementation of `SecondaryVoltageControl`, you should:
+- define custom implementations for `PilotPoint`, `ControlUnit`and `ControlZone`, and their respective adders. The default implementations which were provided were transferred in `iidm-impl` to benefit from the notification system;
+- remove your implementation of `SecondaryVoltageControlAdder.addControlZone(ControlZone controlZone)`;
+- implement `SecondaryVoltageControlAdder.newControlZone()`.
+
+The easiest way to do it is to can take your inspiration from the implementation classes located in `iidm-impl`.
+
+
+
+
 # Quality
 
 ## Runtime dependencies
