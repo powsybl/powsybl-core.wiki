@@ -1,5 +1,31 @@
 # Features
 
+## Automation systems: Overload management system
+TODO
+
+## New "Ground" injection
+TODO
+
+### Examples, in XIIDM
+- In node/breaker topology:
+```xml
+<iidm:voltageLevel id="VL1" nominalV="400.0" topologyKind="NODE_BREAKER">
+    <iidm:nodeBreakerTopology>
+        <!-- ... -->
+    </iidm:nodeBreakerTopology>
+    <iidm:ground id="GroundNB" name="GroundNB" node="6"/>
+</iidm:voltageLevel>
+```
+- In bus/breaker topology:
+```xml
+<iidm:voltageLevel id="VL2" nominalV="220.0" topologyKind="BUS_BREAKER">
+    <iidm:busBreakerTopology>
+        <!-- ... -->
+    </iidm:busBreakerTopology>
+    <iidm:ground id="GroundBB" name="GroundBB" bus="BUS2" connectableBus="BUS2"/>
+</iidm:voltageLevel>
+```
+
 ## Ratio tap changers in reactive power control mode
 Reactive power control mode was added to ratio tap changers:
 - RTC `regulationMode` was introduced (with methods `getRegulationMode` / `setRegulationMode`). The possible values are `VOLTAGE` or `REACTIVE_POWER`;
@@ -8,8 +34,7 @@ Reactive power control mode was added to ratio tap changers:
   - `setTargetV` automatically switches mode to VOLTAGE (if new targetV is not NaN);
   - `getTargetV` returns NaN if mode is not VOLTAGE.
 
-### Examples
-#### In XIIDM
+### Examples, in XIIDM
 - In voltage control mode:
 ```xml
 <iidm:ratioTapChanger lowTapPosition="0" tapPosition="1" targetDeadband="0.0" loadTapChangingCapabilities="true" regulating="true" regulationMode="VOLTAGE" regulationValue="158.0">
@@ -26,8 +51,6 @@ Reactive power control mode was added to ratio tap changers:
     <iidm:step r="0.1089" x="0.01089" g="0.8264462809917356" b="0.08264462809917356" rho="0.9"/>
 </iidm:ratioTapChanger>
 ```
-#### In JIIDM
-TODO
 
 
 # Changes
