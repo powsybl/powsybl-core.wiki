@@ -99,7 +99,7 @@ The easiest way to do it is to can take your inspiration from the implementation
 ## Security analysis
 
 ### Terminals connection action
-The `LineConnectionAction` has been removed and replaced by `TerminalsConnectionAction`. With this new remedial action, we can open or close one `Terminal`, given by an element id and a side (instance of `ThreeSide`). The side is optional: in that case, the remedial action means that the terminals of the element can be all opened or all closed. The element can be any connectable (line, transformers, injection, etc.). If the element is a `TieLine`, terminals refer to the underlying dangling lines' terminals. If the element is a `HvdcLine`, the terminals refer to the converter stations' terminals. 
+The `LineConnectionAction` has been removed and replaced by `TerminalsConnectionAction`. With this new remedial action, we can open or close one `Terminal`, given by an element id and a side (instance of `ThreeSide`). The side is optional: in that case, the remedial action means that the terminals of the element will be all opened or all closed. The element can be any connectable (line, transformers, injection, etc.). If the element is a `TieLine`, terminals refer to the underlying dangling lines' terminals. If the element is a `HvdcLine`, the terminals refer to the converter stations' terminals. In case of a two-terminal element, remember to use utility method convert a `ThreeSide` in a `TwoSide` if you apply the remedial action on the network.
 
 # Quality
 
