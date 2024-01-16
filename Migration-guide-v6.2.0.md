@@ -10,11 +10,30 @@ If you had define your own IIDM implementation, you should implement the followi
   - `Stream<OverloadManagementSystem> getOverloadManagementSystemStream()`;
   - `int getOverloadManagementSystemCount()`;
   - `OverloadManagementSystem getOverloadManagementSystem(String id)`;
+
 - in your `Substation` implementation:
   - `OverloadManagementSystemAdder newOverloadManagementSystem()`;
   - `Iterable<OverloadManagementSystem> getOverloadManagementSystems()`;
   - `Stream<OverloadManagementSystem> getOverloadManagementSystemStream()`;
   - `int getOverloadManagementSystemCount()`.
+
+### New "Ground" injection
+If you defined your own IIDM implementation, you should implement the following methods:
+- in your `Network` implementations:
+  - `Iterable<Ground> getGrounds()`
+  - `Stream<Ground> getGroundStream()`
+  - `int getGroundCount()`
+  - `Ground getGround(String id)`
+
+- in your `VoltageLevel` implementation:
+  - `GroundAdder newGround()`
+  - `Iterable<Ground> getGrounds()`
+  - `Stream<Ground> getGroundStream()`
+  - `int getGroundCount()`
+
+- in your `TopologyVisitor` implementation:
+  - `void visitGround(Ground connectable)`
+
 
 ### Tap changer adder interfaces
 To introduce the steps replacement on tap changers, the adder interfaces were refactored.
