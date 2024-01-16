@@ -4,21 +4,21 @@
 
 ### Automation systems: Overload management systems
 
-If you had define your own IIDM implementation, you should implement the following methods:
+If you have defined your own IIDM implementation, you should implement the following methods:
 - in your `Network` implementations:
-  - `Iterable<OverloadManagementSystem> getOverloadManagementSystems()`;
-  - `Stream<OverloadManagementSystem> getOverloadManagementSystemStream()`;
-  - `int getOverloadManagementSystemCount()`;
-  - `OverloadManagementSystem getOverloadManagementSystem(String id)`;
+  - `Iterable<OverloadManagementSystem> getOverloadManagementSystems()`
+  - `Stream<OverloadManagementSystem> getOverloadManagementSystemStream()`
+  - `int getOverloadManagementSystemCount()`
+  - `OverloadManagementSystem getOverloadManagementSystem(String id)`
 
 - in your `Substation` implementation:
-  - `OverloadManagementSystemAdder newOverloadManagementSystem()`;
-  - `Iterable<OverloadManagementSystem> getOverloadManagementSystems()`;
-  - `Stream<OverloadManagementSystem> getOverloadManagementSystemStream()`;
-  - `int getOverloadManagementSystemCount()`.
+  - `OverloadManagementSystemAdder newOverloadManagementSystem()`
+  - `Iterable<OverloadManagementSystem> getOverloadManagementSystems()`
+  - `Stream<OverloadManagementSystem> getOverloadManagementSystemStream()`
+  - `int getOverloadManagementSystemCount()`
 
 ### New "Ground" injection
-If you defined your own IIDM implementation, you should implement the following methods:
+If you have defined your own IIDM implementation, you should implement the following methods:
 - in your `Network` implementations:
   - `Iterable<Ground> getGrounds()`
   - `Stream<Ground> getGroundStream()`
@@ -34,6 +34,15 @@ If you defined your own IIDM implementation, you should implement the following 
 - in your `TopologyVisitor` implementation:
   - `void visitGround(Ground connectable)`
 
+### Reactive power control mode for ration tap changers
+If you have defined your own IIDM implementation, you should implement the following methods:
+- in your `RatioTapChanger` implementations:
+  - `RegulationMode getRegulationMode()`
+  - `RatioTapChanger setRegulationMode(RatioTapChanger.RegulationMode regulationMode)`
+  - `double getRegulationValue()`
+  - `RatioTapChanger setRegulationValue(double regulationValue)`
+
+Besides, `ValidationUtil.checkRatioTapChangerRegulation` methods take an additional parameter: `regulationMode`, the regulation mode (note that `targetV` parameter was also renamed in `regulationValue`).
 
 ### Tap changer adder interfaces
 To introduce the steps replacement on tap changers, the adder interfaces were refactored.
