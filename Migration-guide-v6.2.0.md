@@ -44,15 +44,12 @@ If you have defined your own IIDM implementation, you should implement the follo
 
 Besides, `ValidationUtil.checkRatioTapChangerRegulation` methods take an additional parameter: `regulationMode`, the regulation mode (note that `targetV` parameter was also renamed in `regulationValue`).
 
-### Tap changer adder interfaces
-To introduce the steps replacement on tap changers, the adder interfaces were refactored.
 
-Hence, the following interfaces were renamed:
+### Steps replacement on a tap changer
 
-| Before | After |
-| ------ | ----- |
-| `PhaseTapChangerAdder.StepAdder` | `PhaseTapChangerStepAdder` |
-| `RatioTapChangerAdder.StepAdder` | `RatioTapChangerStepAdder` |
+If you have defined your own IIDM implementation, you should implement the following methods:
+- In your `PhaseTapChanger` and `RatioTapChanger` implementations:
+  - `... stepsReplacer()`.
 
 
 ### Notification system for extensions
