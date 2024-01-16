@@ -105,6 +105,10 @@ If you have defined your own implementation of `SecondaryVoltageControl`, you sh
 
 The easiest way to do it is to can take your inspiration from the implementation classes located in `iidm-impl`.
 
+### Permanent limit mandatory
+
+We did it! From this version, we add a check to ensure that when a connectable has temporary loading limits, it has a defined permanent limit. Note that it does not mean that a permanent limit is required for all equipments that could have one. In order to ensure compatibility with previous `IIDM` version, if the permanent limit is missing, we fix it with a percentage of the lowest (in value) temporary limit, by default 100%. This percentage is configurable at import: for a different value, please use `iidm.import.xml.missing-permanent-limit-percentage` parameter.
+
 ## Security analysis
 
 ### Terminals connection action
