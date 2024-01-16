@@ -109,6 +109,16 @@ The easiest way to do it is to can take your inspiration from the implementation
 
 We did it! From this version, we add a check to ensure that when a connectable has temporary loading limits, it has a defined permanent limit. Note that it does not mean that a permanent limit is required for all equipments that could have one. In order to ensure compatibility with previous `IIDM` version, if the permanent limit is missing, we fix it with a percentage of the lowest (in value) temporary limit, by default 100%. This percentage is configurable at import: for a different value, please use `iidm.import.xml.missing-permanent-limit-percentage` parameter.
 
+### Connectable connect/disconnect
+Starting from this release the four following methods have been added to `Connectable` interface
+```java
+boolean connect();
+boolean connect(Predicate<Switch> isTypeSwitchToOperate);
+boolean disconnect();
+boolean disconnect(Predicate<Switch> isSwitchOpenable);
+```
+Hence, if you have defined your own implementation of `Connectable`, you need to implement these methods.
+
 ## Security analysis
 
 ### Terminals connection action
