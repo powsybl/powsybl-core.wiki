@@ -110,6 +110,25 @@ The easiest way to do it is to can take your inspiration from the implementation
 
 We did it! From this version, we add a check to ensure that when a connectable has temporary loading limits, it has a defined permanent limit. Note that it does not mean that a permanent limit is required for all equipments that could have one. In order to ensure compatibility with previous `IIDM` version, if the permanent limit is missing, we fix it with a percentage of the lowest (in value) temporary limit, by default 100%. This percentage is configurable at import: for a different value, please use `iidm.import.xml.missing-permanent-limit-percentage` parameter.
 
+Breaking changes are the following:
+
+`ValidationUtil.checkPermanentLimit` now takes an additional parameter:
+- `Collection<LoadingLimits.TemporaryLimit> temporaryLimits`: the temporary limits defined for the same `LoadingLimits` object.
+
+The `readActivePowerLimits`, `readApparentPowerLimits` and `readCurrentLimits` methods of `ConnectableSerDeUtil` now take 2 additional parameters:
+- `IidmVersion iidmVersion`: the IIDM version of the network being deserialized;
+- `ImportOptions options`: the import options to apply when deserializing the network.
+
+Besides, if your project defines custom IIDM implementations, you should implement the following methods:
+- In `LoadingLimitsAdder` implementations:
+  - `double getTemporaryLimitValue(String name)`
+  - `int getTemporaryLimitAcceptableDuration(String name)`
+  - `double getLowestTemporaryLimitValue()`
+  - `Collection<String> getTemporaryLimitNames()`
+  - `void removeTemporaryLimit(String name)`
+  - `String getOwnerId()`
+
+
 ### Connectable connect/disconnect
 Starting from this release the four following methods have been added to `Connectable` interface
 ```java
