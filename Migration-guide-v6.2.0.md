@@ -136,6 +136,27 @@ If you have defined your own IIDM implementation, you should implement the follo
  - in your `Terminal` implementations:
    - `ThreeSides getSide()`
 
+### Serialization/deserialization changes due to binary export/import
+Starting from this release, if you wrote your own extensions, you should pay attention in its serialization/deserialization to follow this rule: if a parameter is optional in the XML you should not include  the previous if clause:
+- `TreeDataWriter::writeOptionalIntAttribute`, and then read it with `TreeDataReader::readOptionalIntAttribute`,
+- `TreeDataWriter::writeOptionalDoubleAttribute`, and then read it with `TreeDataReader::readOptionalDoubleAttribute`,
+- `TreeDataWriter::writeOptionalBooleanAttribute`, and then read it with `TreeDataReader::readOptionalBooleanAttribute`.
+More generally, the write methods of `TreeDataWriter` should not be enclosed in a `if` clause. This is needed to have a compact binary format, where the value is stored without the attribute name. One exception to this rule: a `TreeDataWriter::writeStartNode` - `TreeDataWriter::writeEndNode` block can be enclosed in a `if` clause (the start node names are stored in the binary file).
+
+Before:
+```java
+if (shouldBeWritten()) {
+   writer.writeIntAttribute("attributeX", x);
+}
+Optional.ofNullable(y).ifPresent(y1 -> writer.writeDoubleAttribute("attributeY", y1));
+```
+
+After:
+```java
+writer.writeOptionalIntAttribute("attributeX", shouldBeWritten() ? x : null);
+writer.writeOptionalDoubleAttribute("attributeY", y); // with y nullable
+```
+
 ## Security analysis
 
 ### Terminals connection action
