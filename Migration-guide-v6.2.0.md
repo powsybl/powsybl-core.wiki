@@ -141,7 +141,10 @@ Starting from this release, if you wrote your own extensions, you should pay att
 - `TreeDataWriter::writeOptionalIntAttribute`, and then read it with `TreeDataReader::readOptionalIntAttribute`,
 - `TreeDataWriter::writeOptionalDoubleAttribute`, and then read it with `TreeDataReader::readOptionalDoubleAttribute`,
 - `TreeDataWriter::writeOptionalBooleanAttribute`, and then read it with `TreeDataReader::readOptionalBooleanAttribute`.
-More generally, the write methods of `TreeDataWriter` should not be enclosed in a `if` clause. This is needed to have a compact binary format, where the value is stored without the attribute name. One exception to this rule: a `TreeDataWriter::writeStartNode` - `TreeDataWriter::writeEndNode` block can be enclosed in a `if` clause (the start node names are stored in the binary file).
+
+More generally, the write methods of `TreeDataWriter` should not be enclosed in a `if` clause. This is needed to have a compact binary format, where the value is stored without the attribute name. As there are always exceptions, two exceptions to this rule:
+1. a `TreeDataWriter.writeStartNode()` - `TreeDataWriter.writeEndNode()` code block can be enclosed in a `if` clause (the start node names are stored in the binary file)
+2. attributes which are written or not based on a previous parameter read can be enclosed in a `if` clause. For instance, the topology kind implies to write either a node or a bus/connectableBus.
 
 Before:
 ```java
