@@ -115,6 +115,9 @@ The `LineConnectionAction` has been removed and replaced by `TerminalsConnection
 
 
 
+<br/>
+
+
 # ![Custom IIDM Impl](https://img.shields.io/badge/Custom%20IIDM%20Impl-8A2BE2.svg) Breaking changes for custom IIDM implementations maintainers
 
 ## IIDM
@@ -212,6 +215,9 @@ If you have defined your own IIDM implementation, you should implement the follo
 
 
 
+
+<br/>
+<br/>
 
 
 # Quality
