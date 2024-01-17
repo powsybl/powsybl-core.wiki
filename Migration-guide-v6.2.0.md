@@ -120,6 +120,22 @@ boolean disconnect(Predicate<Switch> isSwitchOpenable);
 ```
 Hence, if you have defined your own implementation of `Connectable`, you need to implement these methods.
 
+### Connection/disconnection notifications
+
+When using the default IIDM implementation, at terminal connection/disconnection:
+- the `"connection"` notifications that were emitted are replaced:
+  - at connection by:
+    - a `"beginConnect"` notification before the connection. Its `oldValue` contains the previous connection state of the terminal;
+    - a `"endConnect"` notification after the connection. Its `newValue` contains the final connection state of the terminal;
+  - at disconnection by:
+    - a `"beginDisconnect"` notification before the disconnection. Its `oldValue` contains `true` if the terminal was previously **disconnected**, `false` otherwise;
+    - a `"endDisconnect"` notification after the disconnection. Its `newValue` contains `true` if the terminal is now **disconnected**, false otherwise;
+- the `"connected"` notifications are replaced by `"connected" + side number` notifications. The content of their `oldValue` and `newValue` attributes is unchanged.
+
+If you have defined your own IIDM implementation, you should implement the following methods:
+ - in your `Terminal` implementations:
+   - `ThreeSides getSide()`
+
 ## Security analysis
 
 ### Terminals connection action
