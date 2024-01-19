@@ -214,6 +214,82 @@ If you have defined your own IIDM implementation, you should implement the follo
    - `ThreeSides getSide()`
 
 
+### Operational limits groups
+
+If you have defined your own IIDM implementation, you should:
+- implement the `OperationalLimitGroup` interface;
+
+- in your `Branch` implementations:
+  - implement the following methods:
+  ```java
+    Collection<OperationalLimitsGroup> getOperationalLimitsGroups1();
+    Optional<String> getSelectedOperationalLimitsGroupId1();
+    Optional<OperationalLimitsGroup> getOperationalLimitsGroup1(String id);
+    Optional<OperationalLimitsGroup> getSelectedOperationalLimitsGroup1();
+    OperationalLimitsGroup newOperationalLimitsGroup1(String id);
+    void setSelectedOperationalLimitsGroup1(String id);
+    void removeOperationalLimitsGroup1(String id);
+    void cancelSelectedOperationalLimitsGroup1();
+
+    Collection<OperationalLimitsGroup> getOperationalLimitsGroups2();
+    Optional<String> getSelectedOperationalLimitsGroupId2();
+    Optional<OperationalLimitsGroup> getOperationalLimitsGroup2(String id);
+    Optional<OperationalLimitsGroup> getSelectedOperationalLimitsGroup2();
+    OperationalLimitsGroup newOperationalLimitsGroup2(String id);
+    void setSelectedOperationalLimitsGroup2(String id);
+    void removeOperationalLimitsGroup2(String id);
+    void cancelSelectedOperationalLimitsGroup2();
+  ```
+  - redefine your implementation of the following methods (note that for some of these, default methods are defined in the interface ancestors, you may just have to remove your own implementation):
+
+  ```java
+    Optional<CurrentLimits> getCurrentLimits1();
+    CurrentLimits getNullableCurrentLimits1();
+    Optional<ActivePowerLimits> getActivePowerLimits1();
+    ActivePowerLimits getNullableActivePowerLimits1();
+    Optional<ApparentPowerLimits> getApparentPowerLimits1();
+    ApparentPowerLimits getNullableApparentPowerLimits1();
+    CurrentLimitsAdder newCurrentLimits1();
+    ActivePowerLimitsAdder newActivePowerLimits1();
+    ApparentPowerLimitsAdder newApparentPowerLimits1();
+
+    Optional<CurrentLimits> getCurrentLimits2();
+    CurrentLimits getNullableCurrentLimits2();
+    Optional<ActivePowerLimits> getActivePowerLimits2();
+    ActivePowerLimits getNullableActivePowerLimits2();
+    Optional<ApparentPowerLimits> getApparentPowerLimits2();
+    ApparentPowerLimits getNullableApparentPowerLimits2();
+    CurrentLimitsAdder newCurrentLimits2();
+    ActivePowerLimitsAdder newActivePowerLimits2();
+    ApparentPowerLimitsAdder newApparentPowerLimits2();
+  ```
+
+- in your `TieLine` and `ThreeWindingsTransformer.Leg` implementations:
+  - implement the following methods:
+  ```java
+    Collection<OperationalLimitsGroup> getOperationalLimitsGroups();
+    Optional<String> getSelectedOperationalLimitsGroupId();
+    Optional<OperationalLimitsGroup> getOperationalLimitsGroup(String id);
+    Optional<OperationalLimitsGroup> getSelectedOperationalLimitsGroup();
+    OperationalLimitsGroup newOperationalLimitsGroup1String id);
+    void setSelectedOperationalLimitsGroup(String id);
+    void removeOperationalLimitsGroup(String id);
+    void cancelSelectedOperationalLimitsGroup();
+  ```
+  - redefine your implementation of the following methods (note that for some of these, default methods are defined in the interface ancestors, you may just have to remove your own implementation):
+
+  ```java
+    Optional<CurrentLimits> getCurrentLimits();
+    CurrentLimits getNullableCurrentLimits();
+    Optional<ActivePowerLimits> getActivePowerLimits();
+    ActivePowerLimits getNullableActivePowerLimits();
+    Optional<ApparentPowerLimits> getApparentPowerLimits();
+    ApparentPowerLimits getNullableApparentPowerLimits();
+    CurrentLimitsAdder newCurrentLimits();
+    ActivePowerLimitsAdder newActivePowerLimits();
+    ApparentPowerLimitsAdder newApparentPowerLimits();
+  ```
+
 
 
 <br/>
