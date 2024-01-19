@@ -108,6 +108,8 @@ writer.writeOptionalIntAttribute("attributeX", shouldBeWritten() ? x : null);
 writer.writeOptionalDoubleAttribute("attributeY", y); // with y nullable
 ```
 
+Tip: You can search the usages of `TreeDataWriter` and `NetworkSerializerContext` to find where the serialization/deserialization is implied.
+
 ## Security analysis
 
 ### Terminals connection action
