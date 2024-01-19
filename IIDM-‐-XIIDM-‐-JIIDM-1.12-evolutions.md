@@ -65,7 +65,7 @@ For each network element side:
 Instead of having objects for `currentLimits`, `activePowerLimits` and `apparentPowerLimits` directly on the network element, they are grouped together in an `operationalLimitsGroup` object which have an ID.
 There can be several `operationalLimitsGroup` objects but only one is used for limit violations detection. The ID of this "selected" OperationLimitsGroup is indicated by an attribute of the network element.
 
-#### Example in IIDM
+#### Example in XIIDM
 ##### Before (IIDM 1.11):
 ```xml
 <iidm:line id="NHV1_NHV2_2" r="3.0" x="33.0" g1="0.0" b1="1.93E-4" g2="0.0" b2="1.93E-4" bus1="NHV1" connectableBus1="NHV1" voltageLevelId1="VLHV1" bus2="NHV2" connectableBus2="NHV2" voltageLevelId2="VLHV2">
