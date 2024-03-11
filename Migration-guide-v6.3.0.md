@@ -1,4 +1,4 @@
-# ![Breaking Change](https://img.shields.io/badge/-Breaking%20Change-red.svg) Breaking changes for all users
+# ![Breaking Change](https://img.shields.io/badge/-Breaking%20Change-red.svg) Breaking changes for all users  
 
 ## Reporter new API: ReportNode 
 
@@ -87,4 +87,8 @@ The implementations have also been renamed:
 - `SimpleReporterContext` into `SimpleReportNodeContext`
 - `MultiThreadReporterContext` into `MultiThreadReportNodeContext`
 
-Lastly, `Networks::allowReporterContextMultiThreadAccess` has therefore been renamed into `Networks::allowReportNodeContextMultiThreadAccess`
+Lastly, `Networks::allowReporterContextMultiThreadAccess` has therefore been renamed into `Networks::allowReportNodeContextMultiThreadAccess`.
+
+## LoadFlow
+
+In the `LoadFlowParameters`, the default value of `writeSlackBus` parameter is now `true`. This is a functional change, that could lead to differences during unit and integration tests. 
