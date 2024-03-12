@@ -93,7 +93,7 @@ Lastly, `Networks::allowReporterContextMultiThreadAccess` has therefore been ren
 
 In the `LoadFlowParameters`, the default value of `writeSlackBus` parameter is now `true`. This is a functional change, that could lead to differences during unit and integration tests. 
 
-## Limit reductions
+## Contingencies
 ### New module `powsybl-iidm-criteria`
 
 Some criteria used for contingency definition were moved in a dedicated new module: `powsybl-iidm-criteria`.
