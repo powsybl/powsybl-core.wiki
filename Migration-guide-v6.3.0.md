@@ -123,6 +123,21 @@ If you used the following classes, you should add the new module in your project
 - If you have a custom `LimitViolationDetector`'s implementation, you should change the type of the `limitReductionValue` parameter from `float` to `double` in the `checkPermanentLimit` and `checkTemporaryLimit` methods;
 - `AbstractBranchActionExpressionNode.getLimitReduction()` now returns a `double` instead of a `float`.
 
+### New modules for actions
+
+The actions previously spread out in powsybl-core have been regrouped into the module **`powsybl-action`**. If you were using either one of them, you will have to change your imports and dependencies accordingly:
+
+- Package `com.powsybl.security.action` moved to `com.powsybl.action` in the new module **`powsybl-action-api`**;
+- Package `com.powsybl.security.json.action` moved to `com.powsybl.action.json`;
+- The action part of `SecurityAnalysisJsonModule` has been relocated to the class `ActionJsonModule` and moved from `com.powsybl.security.json` to `com.powsybl.action.json`. The rest of `SecurityAnalysisJsonModule` stays the same;
+- Module with artifactId `powsybl-action` renamed **`powsybl-action-ial`**;
+- Module with artifactId `powsybl-action-dsl` renamed **`powsybl-action-ial-dsl`** and packages moved accordingly;
+- Module with artifactId `powsybl-action-dsl-spi` renamed **`powsybl-action-ial-dsl-spi`** and packages moved accordingly;
+- Module with artifactId `powsybl-action-simulator` renamed **`powsybl-action-ial-simulator`** and packages moved accordingly;
+- Module with artifactId `powsybl-action-util` renamed **`powsybl-action-ial-util`** and packages moved accordingly.
+
+
+
 ## Sensitivity analysis
 ### Bus reactive power
 
