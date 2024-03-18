@@ -117,6 +117,12 @@ If you used the following classes, you should add the new module in your project
 
 `SecurityAnalysisProvider.run(…)` now takes an additional parameter: `List<LimitReduction> limitReductions`. You need to add this parameter to your own SecurityAnalysisProvider implementations.
 
+### Limit reduction value
+- `LimitViolation.getLimitReduction` now returns a `double` instead of a `float`;
+- If you have defined your own IIDM implementation, you should change the type of the `limitReductionValue` parameter from `float` to `double` in the `checkPermanentLimit…` and `checkTemporaryLimit…` methods of your `Branch`'s and `ThreeWindingTransformer`'s implementations;
+- If you have a custom `LimitViolationDetector`'s implementation, you should change the type of the `limitReductionValue` parameter from `float` to `double` in the `checkPermanentLimit` and `checkTemporaryLimit` methods;
+- `AbstractBranchActionExpressionNode.getLimitReduction()` now returns a `double` instead of a `float`.
+
 ## Sensitivity analysis
 ### Bus reactive power
 
