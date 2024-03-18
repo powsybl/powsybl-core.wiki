@@ -111,3 +111,8 @@ If you used the following classes, you should add the new module in your project
 - previously in the `com.powsybl.contingency.json` package, now in `com.powsybl.iidm.criteria.json`:
   - `CriterionDeserializer`
   - `CriterionSerializer`
+
+## Security analysis
+### Limit reduction
+
+`SecurityAnalysisProvider.run(…)` now takes an additional parameter: `List<LimitReduction> limitReductions`. You need to add this parameter to your own SecurityAnalysisProvider implementations.
