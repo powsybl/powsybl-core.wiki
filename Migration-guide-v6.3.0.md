@@ -116,3 +116,9 @@ If you used the following classes, you should add the new module in your project
 ### Limit reduction
 
 `SecurityAnalysisProvider.run(…)` now takes an additional parameter: `List<LimitReduction> limitReductions`. You need to add this parameter to your own SecurityAnalysisProvider implementations.
+
+## Sensitivity analysis
+### Bus reactive power
+
+New `BUS_REACTIVE_POWER` sensitivity function type has been added in sensitivity factor. You need to add a default behavior in switch cases or add a behavior to the new enum value.
+ 
