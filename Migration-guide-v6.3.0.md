@@ -2,7 +2,7 @@
 
 ## Reporter new API: ReportNode 
 
-Starting from this release, `Reporter` and and `Report` interfaces have been merged into a `ReportNode` interface, which contains the same features. The `com.powsybl.commons.reporter` package has been renamed into `com.powsybl.commons.report`, hence the corresponding imports are impacted.
+Starting from this release, `Reporter` and `Report` interfaces have been merged into a `ReportNode` interface, which contains the same features. The `com.powsybl.commons.reporter` package has been renamed into `com.powsybl.commons.report`, hence the corresponding imports are impacted.
 - The root `ReportNode` can be build thanks to the builder provided by `ReportNode.newRootReportNode()`,
 - A `ReportNode` can be added within another `ReportNode` thanks to the adder provided by `reportNode.newReportNode()`.
 
