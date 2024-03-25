@@ -117,6 +117,7 @@ If you used the following classes, you should add the new module in your project
 
 `SecurityAnalysisProvider.run(…)` now takes an additional parameter: `List<LimitReduction> limitReductions`. You need to add this parameter to your own SecurityAnalysisProvider implementations.
 
+#### Differences from version 6.3.0-alpha-1
 When you used the constructor with all the parameters to create a "LimitReduction", you should use the builder.
 Default values for the characteristics are:
 - `monitoringOnly`: false;
