@@ -171,11 +171,8 @@ The actions previously spread out in powsybl-core have been regrouped into the m
 ### Bus reactive power
 
 New `BUS_REACTIVE_POWER` sensitivity function type has been added in sensitivity factor. You need to add a default behavior in switch cases or add a behavior to the new enum value.
- 
-
 
 <br/>
-
 
 # ![Custom IIDM Impl](https://img.shields.io/badge/Custom%20IIDM%20Impl-8A2BE2.svg) Breaking changes for custom IIDM implementations maintainers
 
