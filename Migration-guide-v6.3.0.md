@@ -117,6 +117,36 @@ If you used the following classes, you should add the new module in your project
 
 `SecurityAnalysisProvider.run(…)` now takes an additional parameter: `List<LimitReduction> limitReductions`. You need to add this parameter to your own SecurityAnalysisProvider implementations.
 
+When you used the constructor with all the parameters to create a "LimitReduction", you should use the builder.
+Default values for the characteristics are:
+- `monitoringOnly`: false;
+- `contingencyContext`: `ContingencyContext.all()`;
+- `networkElementCriteria`: `Collections.emptyList()`;
+- `limitDurationCriteria`: `Collections.emptyList()`.
+
+Thus, you can omit setting one of the characteristics if you used its default value.
+
+For instance:
+
+```java
+       LimitReduction limitReduction = new LimitReduction(LimitType.APPARENT_POWER, 0.5, false,
+                ContingencyContext.all(),
+                Collections.emptyList(),
+                List.of(durationCriterion1, durationCriterion2));
+```
+
+could be rewritten in
+
+```java
+       LimitReduction limitReduction = LimitReduction.builder(LimitType.APPARENT_POWER, 0.5)
+                .withLimitDurationCriteria(durationCriterion1, durationCriterion2)
+                .build();
+```
+
+Note:
+- `monitoringOnly`, `networkElementCriteria` and `contingencyContext` are not specified as their default values are used;
+- the `with...Criteria(...)` methods take either a `List` or varArgs. You could thus omit the encapsulating `List.of()` for ease of use. But in either case, the previously definied criteria are replaced by the given ones. 
+
 ### Limit reduction value
 - `LimitViolation.getLimitReduction` now returns a `double` instead of a `float`;
 - If you have defined your own IIDM implementation, you should change the type of the `limitReductionValue` parameter from `float` to `double` in the `checkPermanentLimit…` and `checkTemporaryLimit…` methods of your `Branch`'s and `ThreeWindingTransformer`'s implementations;
