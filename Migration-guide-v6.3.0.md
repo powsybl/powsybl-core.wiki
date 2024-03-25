@@ -154,6 +154,6 @@ New `BUS_REACTIVE_POWER` sensitivity function type has been added in sensitivity
 
 ### Pairing key setter for dangling lines
 
-If you have defined your own IIDM implementation, you should implement the following methods:
-- in your `DanglingLine` implementations:
-  - `DanglingLine setPairingKey(String pairingKey)`
+If you have defined your own IIDM implementation, you should implement the following methods in your `DanglingLine` implementations:
+`DanglingLine setPairingKey(String pairingKey)`
+Note that in the in-memory implementation, setting the paring key is allowed only for unpaired dangling lines. An exception is thrown otherwise.
