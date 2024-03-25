@@ -167,7 +167,6 @@ The actions previously spread out in powsybl-core have been regrouped into the m
 - Module with artifactId `powsybl-action-util` renamed **`powsybl-action-ial-util`** and packages moved accordingly.
 
 
-
 ## Sensitivity analysis
 ### Bus reactive power
 
