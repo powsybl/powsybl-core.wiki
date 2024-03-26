@@ -112,6 +112,20 @@ If you used the following classes, you should add the new module in your project
   - `CriterionDeserializer`
   - `CriterionSerializer`
 
+
+## IIDM
+### Support of validation level for missing permanent limit
+
+The following utilitary methods:
+- `ValidationUtil.checkLoadingLimits(...)`;
+- `ValidationUtil.checkPermanentLimit(...)`;
+
+now take two additional parameters:
+- `boolean throwException`: should the method throw an exception when a missing permanent limit is detected? 
+- `ReportNode reportNode`: the reportNode to use to log potential errors. You can use `ReportNode.NO_OP` if you are not interested by this log.
+
+
+
 ## Security analysis
 ### Limit reduction
 
