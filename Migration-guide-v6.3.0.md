@@ -271,6 +271,16 @@ network.newExtension(CgmesMetadataModelsAdder.class)
         .add();
 ```
 
+## Time Series
+
+### Default version number for unversioned TimeSeries
+
+If you used the default `TimeSeriesCsvConfig` by calling `new TimeSeriesCsvConfig()` and imported some versioned TimeSeries with a version number at 0 (old default value for unversioned TimeSeries), it will now consider them as versioned TimeSeries since the new default value has been set to -1. 
+
+If you still want to import TimeSeries with a version number and have them considered as unversioned TimeSeries, you have to use the version number -1. However, it will now throw an exception. You need to replace your call from `new TimeSeriesCsvConfig()` to `new TimeSeriesCsvConfig(ZoneId.systemDefault(), TimeSeriesConstants.DEFAULT_SEPARATOR, true, TimeFormat.DATE_TIME, DEFAULT_MAX_COLUMNS, false)` in order to keep it working (you will still get warnings) or change your TimeSeries version number to another value if it's not meant to be an unversioned one.
+
+
+
 <br/>
 
 # ![Custom IIDM Impl](https://img.shields.io/badge/Custom%20IIDM%20Impl-8A2BE2.svg) Breaking changes for custom IIDM implementations maintainers
