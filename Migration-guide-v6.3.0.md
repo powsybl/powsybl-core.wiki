@@ -181,6 +181,9 @@ The actions previously spread out in powsybl-core have been regrouped into the m
 - Module with artifactId `powsybl-action-simulator` renamed **`powsybl-action-ial-simulator`** and packages moved accordingly;
 - Module with artifactId `powsybl-action-util` renamed **`powsybl-action-ial-util`** and packages moved accordingly.
 
+### Conditional actions results
+
+Compatibility is supported. `OperatorStrategyResult` object contains now a list of `ConditionalActionsResult` objects instead of only the results on final state of the simulation. Each `ConditionActionsResult` groups the result after applying the list of actions described in a `ConditionalActions` if the condition is satisfied. For an operator strategy with a single `ConditionalActions` object `ConditionalActionsResult` will have a single object containing the same results as before this feature. For operator strategy with multiple `ConditionalActions` objects, `ConditionalActionsResult` will have one result per `ConditionalActions` object and the last one in the list represents the last stage.
 
 ## Sensitivity analysis
 ### Bus reactive power
