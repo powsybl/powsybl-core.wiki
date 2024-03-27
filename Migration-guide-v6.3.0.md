@@ -93,6 +93,8 @@ Lastly, `Networks::allowReporterContextMultiThreadAccess` has therefore been ren
 
 In the `LoadFlowParameters`, the default value of `writeSlackBus` parameter is now `true`. This is a functional change, that could lead to differences during unit and integration tests. 
 
+
+
 ## Contingencies
 ### New module `powsybl-iidm-criteria`
 
@@ -111,6 +113,52 @@ If you used the following classes, you should add the new module in your project
 - previously in the `com.powsybl.contingency.json` package, now in `com.powsybl.iidm.criteria.json`:
   - `CriterionDeserializer`
   - `CriterionSerializer`
+
+### More robust `VoltageInterval`s
+
+#### Generalities
+
+`SingleNominalVoltageCriterion.VoltageInterval` was renommed as `VoltageInterval`.
+
+The following methods of `VoltageInterval` were renamed to match the bean methods syntax:
+- `getLowClosed()` => `isLowClosed()`
+- `getHighClosed()` => `isHighClosed()`
+
+#### Intervals with only one bound
+
+Intervals with only one bound are now considered as valid. This have the following impacts:
+
+`VoltageInterval.getNominalVoltageLowBound()` and `VoltageInterval.getNominalVoltageHighBound()` now return an `Optional<Double>` instead of a `Double` to indicated if a bound was defined or not.
+
+The concept of "null interval" was removed, as for the `VoltageInterval.isNull()` method. If you need to indicate that an interval was not set, use a "null" value instead.
+
+As a consequence, `getVoltageInterval...()` methods of `TwoNominalVoltageCriterion` and `ThreeNominalVoltageCriterion` now return an `Optional<VoltageInterval>` instead of a `VoltageInterval`.
+
+#### New ways to create an interval
+
+The historical constructor was removed. Instead, you can use either the `build()` static method which returns a builder, or one of the `greaterThan`, `lowerThan` and `between` static methods which return an interval with one or both bounds. 
+
+For instance, you can replace:
+
+```java
+new VoltageInterval(200.0, 230.0, true, true)
+```
+by either
+
+``` java
+VoltageInterval.builder()
+    .setLowBound(200.0, true)
+    .setHighBound(230.0, true)
+    .build()
+```
+
+or
+
+``` java
+VoltageInterval.between(200.0, 230.0, true, true)
+```
+
+
 
 
 ## IIDM
