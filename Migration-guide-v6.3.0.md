@@ -242,7 +242,34 @@ New `BUS_REACTIVE_POWER` sensitivity function type has been added in sensitivity
 
 ### New `CgmesMetadataModels` extension
 
-TODO Romain
+A new `CgmesMetadataModels` extension has been added, whose purpose is to store metadata information present in the `Model` node of the instance files. Please refer to IEC 61970-552 for more details about these metadata.
+The `CgmesMetadataModels` may contain several instances of `CgmesMetadataModel`, one per `CgmesSubset` (EQ, TP, SV, SSH...). The `CgmesMetadataModel` class now replaces the former classes `CgmesSshMetadata` and `CgmesSvMetadata` which have been removed in this version.
+
+To retrieve the Ssh and Sv metadata associated to the network (after reading a CGMES case for instance), this must now be done as follow:
+```java
+CgmesMetadataModels modelsExtension = network.getExtension(CgmesMetadataModels.class);
+CgmesMetadataModel sshModel = modelsExtension.getModelForSubset(CgmesSubset.STEADY_STATE_HYPOTHESIS).orElseThrow();
+CgmesMetadataModel svModel = modelsExtension.getModelForSubset(CgmesSubset.STATE_VARIABLES).orElseThrow();
+String sshDescription = sshModel.getDescription();
+int svVersion = svModel.getVersion(); 
+```
+Please note:
+`network.getExtension(CgmesMetadataModels.class)` can return a null value.
+`getModelForSubset` returns an optional.
+
+To create a new `CgmesMetadataModels` extension, to set metadata information for a CGMES export, this must be done as follow:
+```java
+network.newExtension(CgmesMetadataModelsAdder.class)
+        .newModel()
+        .setSubset(CgmesSubset.STEADY_STATE_HYPOTHESIS)
+        .setId("sshId")
+        .setDescription("SSH description")
+        .setModelingAuthoritySet("http://powsybl.org")
+        .setVersion(1)
+        .addProfile("http://steady-state-hypothesis")
+        .add()
+        .add();
+```
 
 <br/>
 
