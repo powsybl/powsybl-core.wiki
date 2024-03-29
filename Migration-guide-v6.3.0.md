@@ -279,7 +279,7 @@ If you used the default `TimeSeriesCsvConfig` by calling `new TimeSeriesCsvConfi
 
 If you still want to import TimeSeries with a version number and have them considered as unversioned TimeSeries, you have to use the version number -1. However, it will now throw an exception. You need to replace your call from `new TimeSeriesCsvConfig()` to `new TimeSeriesCsvConfig(ZoneId.systemDefault(), TimeSeriesConstants.DEFAULT_SEPARATOR, true, TimeFormat.DATE_TIME, DEFAULT_MAX_COLUMNS, false)` in order to keep it working (you will still get warnings) or change your TimeSeries version number to another value if it's not meant to be an unversioned one.
 
-
+Also, a third parameter was added to the static method `parseCsv(BufferedReader reader, TimeSeriesCsvConfig timeSeriesCsvConfig)`: you have to use `parseCsv(BufferedReader reader, TimeSeriesCsvConfig timeSeriesCsvConfig, ReportNode reportNode)` now.
 
 <br/>
 
