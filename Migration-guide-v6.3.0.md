@@ -257,7 +257,7 @@ Please note:
 `network.getExtension(CgmesMetadataModels.class)` can return a null value.
 `getModelForSubset` returns an optional.
 
-To create a new `CgmesMetadataModels` extension, to set metadata information for a CGMES export, this must be done as follow:
+To create a new `CgmesMetadataModels` extension (to set metadata information for a CGMES export for instance), this must be done as follow:
 ```java
 network.newExtension(CgmesMetadataModelsAdder.class)
         .newModel()
