@@ -25,7 +25,7 @@ Following deprecated methods have been deleted:
 - `StandbyAutomatonAdder.withLowVoltageSetPoint`
 - `UndirectedGraph.getMaxVertex` (If you override this method, rename it as `getVertexCapacity()`.)
 
-Because of the `PlatformConfigNamedProvider. ...BackwardsCompatible` methods' deprecation, `"default"` keyword will not be supported anymore in configuration files. Thus check that you use `"default-impl-name"` instead of `"default"` in your configuration, especially in `load-flow` and `dynamic-simulation` sections.
+:warning: **Because of the `PlatformConfigNamedProvider. ...BackwardsCompatible` methods' deprecation, `"default"` keyword will not be supported anymore in configuration files.** Thus check that you use `"default-impl-name"` instead of `"default"` in your configuration, especially in `load-flow` and `dynamic-simulation` sections.
 
 ### Behavior change
 
