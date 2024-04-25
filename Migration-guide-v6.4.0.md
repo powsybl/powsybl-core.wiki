@@ -27,10 +27,19 @@ Following deprecated methods have been deleted:
 
 :warning: **Because of the `PlatformConfigNamedProvider. ...BackwardsCompatible` methods' deprecation, `"default"` keyword will not be supported anymore in configuration files.** Thus check that you use `"default-impl-name"` instead of `"default"` in your configuration, especially in `load-flow` and `dynamic-simulation` sections.
 
-### Behavior change
+### Behavior changes
 
 The list returned by `CandidateComputations.getComputationsNames()` is now immutable.
 
+### Test methods renamed
+
+Following methods were renamed in `ComparisonUtils`:
+
+- `compareBytes` to `assertBytesEquals`;
+- `compareTxt` to `assertTxtEquals`;
+- `compareXml` to `assertXmlEquals`.
+
+This allows Sonar to detect these methods as assertions in the unit tests.
 
 
 <br/>
