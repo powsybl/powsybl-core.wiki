@@ -1,5 +1,11 @@
 # ![Breaking Change](https://img.shields.io/badge/-Breaking%20Change-red.svg) Breaking changes for all users  
 
+## Ref interface
+
+Starting from this release the `Ref` interface and its implementations `RefObj` and `RefChain` are now in powsybl-commons artifact, in `com.powsybl.commons.ref` package.
+
+The `Ref` interface was an internal utility class of powsybl-iidm-impl but its visibility was nonetheless public. If you were using this interface or one of its implementation, you need to replace the import clauses (e.g. the `import com.powsybl.iidm.network.impl.util.RefObj;` with  `com.powsybl.commons.ref.RefObj;`), and include `powsybl-commons` artifact in your `pom.xml` file.
+
 ## Code cleanup
 
 In this release, an effort was made to reduce the project's technical debt. This work introduced some breaking changes.
