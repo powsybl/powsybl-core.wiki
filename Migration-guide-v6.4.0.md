@@ -50,6 +50,18 @@ This allows Sonar to detect these methods as assertions in the unit tests.
 
 <br/>
 
-# ![Custom IIDM Impl](https://img.shields.io/badge/Custom%20IIDM%20Impl-8A2BE2.svg) Breaking changes for custom IIDM implementations maintainers
+# ![Custom IIDM Impl](https://img.shields.io/badge/Custom%20IIDM%20Impl-8A2BE2.svg) Notice for custom IIDM implementations maintainers
 
-_TODO_
+## New TCK feature
+
+This is not a breaking change, but we thought that this feature needed a special notice for IIDM implementation's maintainers.
+
+When a new test class is added to the TCK ("The IIDM Technology Compatibility Kit"), its tests are not launched with your custom IIDM implementation unless you create a test class implementing it. But with the previous versions, nothing told you that new tests were added and you may though that your IIDM implementation was fully tested.
+
+Starting from this release, a special TCK class was added to test that all other TCK tests are extended. To enable it, you need to create a new test class implementing `AbstractTckSuiteExhaustivityTest` in your IIDM implementation's test directory:
+
+```java
+class TckSuiteExhaustivityTest extends AbstractTckSuiteExhaustivityTest {}
+```
+
+This test will fail if any other TCK test is not extended in your own IIDM implementation's TCK test suite.
