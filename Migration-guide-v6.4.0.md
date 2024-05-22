@@ -52,7 +52,9 @@ This allows Sonar to detect these methods as assertions in the unit tests.
 
 # ![Custom IIDM Impl](https://img.shields.io/badge/Custom%20IIDM%20Impl-8A2BE2.svg) Notice for custom IIDM implementations maintainers
 
-## New TCK feature
+## TCK
+
+### New TCK feature
 
 This is not a breaking change, but we thought that this feature needed a special notice for IIDM implementation's maintainers.
 
@@ -65,3 +67,15 @@ class TckSuiteExhaustivityTest extends AbstractTckSuiteExhaustivityTest {}
 ```
 
 This test will fail if any other TCK test is not extended in your own IIDM implementation's TCK test suite.
+
+### New TCK dependency
+
+Custom IIDM implementation maintainers should add the following dependency in their TCK implementation's `pom.xml`:
+
+```xml
+<dependency>
+    <groupId>org.assertj</groupId>
+    <artifactId>assertj-core</artifactId>
+    <scope>test</scope>
+</dependency>
+```
