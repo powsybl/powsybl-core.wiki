@@ -52,6 +52,16 @@ This allows Sonar to detect these methods as assertions in the unit tests.
 
 # ![Custom IIDM Impl](https://img.shields.io/badge/Custom%20IIDM%20Impl-8A2BE2.svg) Notice for custom IIDM implementations maintainers
 
+## IIDM
+
+### Connectable connection/disconnection
+
+Custom IIDM implementation maintainers should define these new methods for `Connectable` implementations:
+- `boolean connect(Predicate<Switch> isTypeSwitchToOperate, ThreeSides side)`;
+- `boolean disconnect(Predicate<Switch> isSwitchOpenable, ThreeSides side)`
+
+They should act as their counterparts without the `side` parameter, but only on the specified side.
+
 ## TCK
 
 ### New TCK feature
