@@ -27,7 +27,7 @@ Following deprecated methods have been deleted:
 | `PlatformConfigNamedProvider.findDefaultBackwardsCompatible` | Use `PlatformConfigNamedProvider.findDefault` instead. |
 | `StandbyAutomaton.getHighVoltageSetPoint` | Use `StandbyAutomaton.getHighVoltageSetpoint` instead. |
 | `StandbyAutomaton.setHighVoltageSetPoint` | Use `StandbyAutomaton.setHighVoltageSetpoint` instead. |
-| `StandbyAutomaton.getLowVoltageSetPoint` | Use `StandbyAutomaton.setHighVoltageSetpoint` instead. |
+| `StandbyAutomaton.getLowVoltageSetPoint` | Use `StandbyAutomaton.setLowVoltageSetpoint` instead. |
 | `StandbyAutomaton.setLowVoltageSetPoint` | Use `StandbyAutomaton.setLowVoltageSetpoint` instead. |
 | `StandbyAutomatonAdder.withHighVoltageSetPoint` | Use `StandbyAutomatonAdder.withHighVoltageSetpoint` instead. |
 | `StandbyAutomatonAdder.withLowVoltageSetPoint` | Use `StandbyAutomatonAdder.withLowVoltageSetpoint` instead. |
