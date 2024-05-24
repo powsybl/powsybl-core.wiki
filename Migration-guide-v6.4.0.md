@@ -21,7 +21,7 @@ Following deprecated methods have been deleted:
 | Removed method | Replacement |
 | --- | --- |
 | `PlatformConfig.setDefaultConfig` | Directly pass `PlatformConfig` instance to the code you want to test. |
-| `PlatformConfig.moduleExists` | Use `PlatformConfig.getOptionalModuleConfig` instead. |
+| `PlatformConfig.moduleExists` | Test the result of `PlatformConfig.getOptionalModuleConfig` instead. |
 | `PlatformConfig.getModuleConfig` | Use `PlatformConfig.getOptionalModuleConfig` instead. |
 | `PlatformConfigNamedProvider.findBackwardsCompatible` | Use `PlatformConfigNamedProvider.find` instead. |
 | `PlatformConfigNamedProvider.findDefaultBackwardsCompatible` | Use `PlatformConfigNamedProvider.findDefault` instead. |
