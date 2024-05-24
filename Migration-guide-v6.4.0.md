@@ -18,18 +18,20 @@ For instance `IdBasedBusRef` is annotated with `@JsonTypeName(".IdBasedBusRef")`
 ### Removal of deprecated methods, and its impact
 
 Following deprecated methods have been deleted:
-- `PlatformConfig.setDefaultConfig`
-- `PlatformConfig.moduleExists`
-- `PlatformConfig.getModuleConfig`
-- `PlatformConfigNamedProvider.findBackwardsCompatible`
-- `PlatformConfigNamedProvider.findDefaultBackwardsCompatible`
-- `StandbyAutomaton.getHighVoltageSetPoint`
-- `StandbyAutomaton.setHighVoltageSetPoint`
-- `StandbyAutomaton.getLowVoltageSetPoint`
-- `StandbyAutomaton.setLowVoltageSetPoint`
-- `StandbyAutomatonAdder.withHighVoltageSetPoint`
-- `StandbyAutomatonAdder.withLowVoltageSetPoint`
-- `UndirectedGraph.getMaxVertex` (If you override this method, rename it as `getVertexCapacity()`.)
+| Removed method | Replacement |
+| --- | --- |
+| `PlatformConfig.setDefaultConfig` | Directly pass `PlatformConfig` instance to the code you want to test. |
+| `PlatformConfig.moduleExists` | Use `PlatformConfig.getOptionalModuleConfig` instead. |
+| `PlatformConfig.getModuleConfig` | Use `PlatformConfig.getOptionalModuleConfig` instead. |
+| `PlatformConfigNamedProvider.findBackwardsCompatible` | Use `PlatformConfigNamedProvider.find` instead. |
+| `PlatformConfigNamedProvider.findDefaultBackwardsCompatible` | Use `PlatformConfigNamedProvider.findDefault` instead. |
+| `StandbyAutomaton.getHighVoltageSetPoint` | Use `StandbyAutomaton.getHighVoltageSetpoint` instead. |
+| `StandbyAutomaton.setHighVoltageSetPoint` | Use `StandbyAutomaton.setHighVoltageSetpoint` instead. |
+| `StandbyAutomaton.getLowVoltageSetPoint` | Use `StandbyAutomaton.setHighVoltageSetpoint` instead. |
+| `StandbyAutomaton.setLowVoltageSetPoint` | Use `StandbyAutomaton.setLowVoltageSetpoint` instead. |
+| `StandbyAutomatonAdder.withHighVoltageSetPoint` | Use `StandbyAutomatonAdder.withHighVoltageSetpoint` instead. |
+| `StandbyAutomatonAdder.withLowVoltageSetPoint` | Use `StandbyAutomatonAdder.withLowVoltageSetpoint` instead. |
+| `UndirectedGraph.getMaxVertex` | If you override this method, rename it as `getVertexCapacity()`. |
 
 :warning: **Because of the `PlatformConfigNamedProvider. ...BackwardsCompatible` methods' deprecation, `"default"` keyword will not be supported anymore in configuration files.** Thus check that you use `"default-impl-name"` instead of `"default"` in your configuration, especially in `load-flow` and `dynamic-simulation` sections.
 
