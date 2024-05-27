@@ -6,6 +6,21 @@ Starting from this release the `Ref` interface and its implementations `RefObj` 
 
 The `Ref` interface was an internal utility class of powsybl-iidm-impl but its visibility was nonetheless public. If you were using this interface or one of its implementation, you need to replace the import clauses (e.g. the `import com.powsybl.iidm.network.impl.util.RefObj;` with  `com.powsybl.commons.ref.RefObj;`), and include `powsybl-commons` artifact in your `pom.xml` file.
 
+## Security analysis runner parameters
+
+For `SecurityAnalysisProvider` implementations, replace
+
+`run(Network, String workingStateId, LimitViolationDetector, LimitViolationFilter, ComputationManager, SecurityAnalysisParameters, ContingenciesProvider, List<SecurityAnalysisInterceptor>, List<OperatorStrategy>, List<Action>, List<StateMonitor>, List<LimitReduction>, ReportNode)`
+
+with
+
+`run(Network, String workingStateId, ContingenciesProvider, SecurityAnalysisRunParameters)`
+
+For `SecurityAnalysis` API, the various `run` and `runAsync` methods overloads are now limited to:
+- `run(Network, String workingStateId, ContingenciesProvider, SecurityAnalysisRunParameters)`
+- `runAsync(Network, List<Contingency>, SecurityAnalysisRunParameters)`
+- `runAsync(Network, List<Contingency>)`
+
 ## Code cleanup
 
 In this release, an effort was made to reduce the project's technical debt. This work introduced some breaking changes.
