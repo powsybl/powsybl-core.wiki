@@ -21,6 +21,33 @@ For `SecurityAnalysis` API, the various `run` and `runAsync` methods overloads a
 - `runAsync(Network, List<Contingency>, SecurityAnalysisRunParameters)`
 - `runAsync(Network, List<Contingency>)`
 
+
+## IIDM Validation Util rework
+
+
+The `ValidationUtil` utility class was reworked to ensure that the validation is well performed using a validation level. The impacts are the following:
+
+Except the `validate(…)` method, all the methods having `boolean throwException` as a parameter are no more accessible. Instead, you should use the method taking the parameters `ValidationLevel validation, ReportNode reportNode`.
+The validation level (which generally corresponds to the network's minimal validation level) will determine if, in case of error, it should be reported in `reportNode` or if an exception should be thrown.
+Furthermore, methods having only the `ValidationLevel validationLevel` parameter now take `ReportNode reportNode` as an additional parameter.
+
+For instance, you could not use the following methods anymore:
+
+- `checkActivePowerSetpoint(Validable validable, double activePowerSetpoint, boolean throwException)`
+- `checkActivePowerSetpoint(Validable validable, double activePowerSetpoint, ValidationLevel validationLevel)`
+
+Instead, you should use:
+- `checkActivePowerSetpoint(Validable validable, double activePowerSetpoint, ValidationLevel validationLevel, ReportNode reportNode)`
+
+<br/>
+
+In addition, the following methods were removed or are no more accessible:
+- `throwExceptionOrLogError(…)`
+- `checkConnected(…)`
+- `checkTemporaryLimits(…)`
+
+
+
 ## Code cleanup
 
 In this release, an effort was made to reduce the project's technical debt. This work introduced some breaking changes.
