@@ -11,7 +11,9 @@ The `Ref` interface was an internal utility class of powsybl-iidm-impl but its v
 - Starting from this release, the `ReportNode` JSON files from API v2.0 cannot be read anymore. Please switch to JSON files generated with API V2.1.
 - `ReportConstants.REPORT_SEVERITY_KEY` has been renamed into `ReportConstants.SEVERITY_KEY`
 
-## Security analysis runner parameters
+## Security analysis
+
+### Security analysis runner parameters
 
 For `SecurityAnalysisProvider` implementations, replace
 
@@ -26,6 +28,11 @@ For `SecurityAnalysis` API, the various `run` and `runAsync` methods overloads a
 - `runAsync(Network, List<Contingency>, SecurityAnalysisRunParameters)`
 - `runAsync(Network, List<Contingency>)`
 
+
+### LimitViolationDetector removed from SecurityAnalysis API
+Starting from this release the `LimitViolationDetector` is removed from security analysis API. The default implementations remains available, and the `DefaultSecurityAnalysis` default implementation still handles a `LimitViolationDetector` parameter through its constructor, although it is now becoming nullable. The `DefaultSecurityAnalysisProvider` now builds a `DefaultSecurityAnalysis` with a null `LimitViolationDetector`.
+
+If you want to still use the `LimitViolationDetector` you need to pass one to your security analysis (or to the `DefaultSecurityAnalysis`). Hence, you cannot use directly the `DefaultSecurityAnalysisProvider` anymore. It is thus not possible to call `SecurityAnalysis.find()` to create the `SecurityAnalysis.Runner` anymore. Instead, you should declare your own `SecurityAnalysisProvider` (which may or not extends `DefaultSecurityAnalysisProvider`) which will create a `DefaultSecurityAnalysis` using the constructor taking a `LimitViolationDetector`. As a consequence, the provider won't be retrieved dynamically from the `default-impl-name` property of the configuration file.
 
 ## IIDM Validation Util rework
 
