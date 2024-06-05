@@ -118,6 +118,12 @@ Custom IIDM implementation maintainers should define these new methods for `Conn
 
 They should act as their counterparts without the `side` parameter, but only on the specified side.
 
+### Three-winding transformers
+In `ThreeWindingsTransformer.Leg` interface, each implementations must add a `getTransformer()` method that gives the transformer associated to a leg. 
+In `ThreeWindingsTransformerToBeEstimatedAdder`, two new methods must be implemented:
+-  `withRatioTapChangerStatus(ThreeSides side, boolean toBeEstimated)` and
+- ` withPhaseTapChangerStatus(ThreeSides side, boolean toBeEstimated)`.
+
 ## TCK
 
 ### New TCK feature
