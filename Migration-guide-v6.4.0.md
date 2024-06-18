@@ -10,6 +10,7 @@ The `Ref` interface was an internal utility class of powsybl-iidm-impl but its v
 
 - Starting from this release, the `ReportNode` JSON files from API v2.0 cannot be read anymore. Please switch to JSON files generated with API V2.1.
 - `ReportConstants.REPORT_SEVERITY_KEY` has been renamed into `ReportConstants.SEVERITY_KEY`
+- When a root `ReportNode` was included in another `ReportNode`, only its children were added. This was fixed and now the `ReportNode` is "unrooted" and included itself. If you had made a workaround to recreate the root, you can revert it.
 
 ## Security analysis
 
