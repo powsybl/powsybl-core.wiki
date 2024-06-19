@@ -111,6 +111,25 @@ This allows Sonar to detect these methods as assertions in the unit tests.
 
 ## IIDM
 
+### Generic area model
+
+If you had define your own IIDM implementation, you should implement the following methods:
+- in your `Network` implementations:
+  - `Iterable<String> getAreaTypes();`
+  - `Stream<String> getAreaTypeStream();`
+  - `int getAreaTypeCount();`
+  - `AreaAdder newArea();`
+  - `Iterable<Area> getAreas();`
+  - `Stream<Area> getAreaStream();`
+  - `Area getArea(String id);`
+  - `int getAreaCount();`
+- in your `VoltageLevel` implementations:
+  - `Iterable<Area> getAreas();`
+  - `Stream<Area> getAreasStream();`
+  - `Optional<Area> getArea(String areaType);`
+  - `void addArea(Area area);`
+  - `void removeArea(Area area);`
+
 ### Connectable connection/disconnection
 
 Custom IIDM implementation maintainers should define these new methods for `Connectable` implementations:
