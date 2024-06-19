@@ -27,7 +27,7 @@ Note that voltage level `"VL1"`, line `"L1"` and dangling line "`DL1`" have to b
 
 
 ## Support of condensers
-A generator may behave as a synchronous condenser, for instance if it may control voltage even if its $TargetP$ is equal to zero. Therefore a new `isCondenser` parameter has been added to generators. In XIIDM, this parameter is optional and equal to false by default.
+A generator may behave as a condenser, for instance if it may control voltage even if its $TargetP$ is equal to zero. Therefore a new `isCondenser` parameter has been added to generators. In XIIDM, this parameter is optional and equal to false by default.
 
 ### Example, in XIIDM
 ```xml
