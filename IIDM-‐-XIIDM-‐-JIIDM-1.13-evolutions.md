@@ -27,8 +27,11 @@ Note that voltage level `"VL1"`, line `"L1"` and dangling line "`DL1`" have to b
 
 
 ## Support of condensers
-TODO
+A generator may behave as a synchronous condenser, for instance if it may control voltage even if its $TargetP$ is equal to zero. Therefore a new `isCondenser` parameter has been added to generators. In XIIDM, this parameter is optional and equal to false by default.
 
 ### Example, in XIIDM
 ```xml
+<iidm:generator id="generator1" energySource="OTHER" minP="0.0" maxP="100.0" voltageRegulatorOn="true" targetP="10.0" targetV="400.0" isCondenser="true" node="0">
+    <iidm:minMaxReactiveLimits minQ="-1.7976931348623157E308" maxQ="1.7976931348623157E308"/>
+</iidm:generator>
 ```
