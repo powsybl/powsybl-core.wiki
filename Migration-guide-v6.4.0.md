@@ -1,5 +1,10 @@
 # ![Breaking Change](https://img.shields.io/badge/-Breaking%20Change-red.svg) Breaking changes for all users  
 
+## Zero values for loading limits
+
+This is not really a breaking change, but you should be aware that `LoadingLimits` can now be imported/created with a zero value for permanent or temporary limits.
+As a consequence, you can now have a `Double.NaN` if you divide something by one of these limits. 
+
 ## Ref interface
 
 Starting from this release the `Ref` interface and its implementations `RefObj` and `RefChain` are now in powsybl-commons artifact, in `com.powsybl.commons.ref` package.
@@ -113,7 +118,7 @@ This allows Sonar to detect these methods as assertions in the unit tests.
 
 ### Generic area model
 
-If you had define your own IIDM implementation, you should implement the following methods:
+If you had defined your own IIDM implementation, you should implement the following methods:
 - in your `Network` implementations:
   - `Iterable<String> getAreaTypes();`
   - `Stream<String> getAreaTypeStream();`
@@ -143,6 +148,11 @@ In `ThreeWindingsTransformer.Leg` interface, each implementations must add a `ge
 In `ThreeWindingsTransformerToBeEstimatedAdder`, two new methods must be implemented:
 - `withRatioTapChangerStatus(ThreeSides side, boolean toBeEstimated)` and
 - `withPhaseTapChangerStatus(ThreeSides side, boolean toBeEstimated)`.
+
+### LoadingLimits
+
+If you had defined your own IIDM implementation, you should now allow 0 as a value for permanent and temporary limits.
+
 
 ## TCK
 
