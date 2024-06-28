@@ -165,6 +165,29 @@ In `ThreeWindingsTransformerToBeEstimatedAdder`, two new methods must be impleme
 
 If you had defined your own IIDM implementation, you should now allow 0 as a value for permanent and temporary limits.
 
+### Connection / disconnection for HVDC lines and tie lines
+
+If you had your own implementation for HVDC Lines, you now need to implement the following methods:
+```java
+    boolean connectConverterStations();
+    boolean connectConverterStations(Predicate<Switch> isTypeSwitchToOperate);
+    boolean connectConverterStations(Predicate<Switch> isTypeSwitchToOperate, TwoSides side);
+    boolean disconnectConverterStations();
+    boolean disconnectConverterStations(Predicate<Switch> isSwitchOpenable);
+    boolean disconnectConverterStations(Predicate<Switch> isSwitchOpenable, TwoSides side);
+```
+
+If you had your own implementation for Tie Lines, you now need to implement the following methods:
+```java
+    boolean connectDanglingLines();
+    boolean connectDanglingLines(Predicate<Switch> isTypeSwitchToOperate);
+    boolean connectDanglingLines(Predicate<Switch> isTypeSwitchToOperate, TwoSides side);
+    boolean disconnectDanglingLines();
+    boolean disconnectDanglingLines(Predicate<Switch> isSwitchOpenable);
+    boolean disconnectDanglingLines(Predicate<Switch> isSwitchOpenable, TwoSides side);
+```
+
+
 
 ## TCK
 
