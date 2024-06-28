@@ -67,7 +67,7 @@ In addition, the following methods were removed or are no more accessible:
 
 ## Active power control extension
 ### Differences from version 6.4.0-RC2
-To migrate from the 6.4.0-RC2 (there is nothing to do for previous versions), you should replace:
+To migrate from the 6.4.0-RC2 (**there is nothing to do for previous versions**), you should replace:
  - `ActivePowerControl.getMinPOverride()` by `ActivePowerControl.getMinTargetP()`;
  - `ActivePowerControl.getMaxPOverride()` by `ActivePowerControl.getMaxTargetP()`;
  - `ActivePowerControl.setMinPOverride(double)` by `ActivePowerControl.setMinTargetP(double)`;
