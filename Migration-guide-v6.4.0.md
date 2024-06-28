@@ -65,6 +65,18 @@ In addition, the following methods were removed or are no more accessible:
 - `checkTemporaryLimits(…)`
 
 
+## Active power control extension
+### Differences from version 6.4.0-RC2
+To migrate from the 6.4.0-RC2 (there is nothing to do for previous versions), you should replace:
+ - `ActivePowerControl.getMinPOverride()` by `ActivePowerControl.getMinTargetP()`;
+ - `ActivePowerControl.getMaxPOverride()` by `ActivePowerControl.getMaxTargetP()`;
+ - `ActivePowerControl.setMinPOverride(double)` by `ActivePowerControl.setMinTargetP(double)`;
+ - `ActivePowerControl.setMaxPOverride(double)` by `ActivePowerControl.setMaxTargetP(double)`;
+ - `ActivePowerControlAdder.withMinPOverride(double)` by `ActivePowerControlAdder. withMinTargetP(double)`;
+ - `ActivePowerControlAdder.withMaxPOverride(double)` by `ActivePowerControlAdder. withMaxTargetP(double)`;
+
+Serialized IIDM networks with "activePowerControl" v1.2 extension (only possible from the 6.4.0-RC2) can no more be deserialized (unless you edit them to replace "minPOverride" by "minTargetP" and "maxPOverride" by "maxTargetP").
+
 
 ## Code cleanup
 
