@@ -15,7 +15,7 @@ Welcome to the powsybl-core wiki!
 
 | **XIIDM version**    | **supported since core version** |
 |:----------------:|:------------------------:|
-|       _1.13_       |          _6.4.0 (coming soon)_           |
+|       1.13       |          6.4.0           |
 |       1.12       |          6.2.0           |
 |       1.11       |          6.0.0           |
 |       1.10       |          5.3.0           |
@@ -31,7 +31,7 @@ Welcome to the powsybl-core wiki!
 |       1.0        |          1.0.0           |
 
 - Latest migration guides
-  - _[powsybl-core 6.4.0](Migration-guide-v6.4.0) (coming soon)_
+  - [powsybl-core 6.4.0](Migration-guide-v6.4.0)
   - [powsybl-core 6.3.0](Migration-guide-v6.3.0)
   - [powsybl-core 6.2.0](Migration-guide-v6.2.0)
   - *[powsybl-core 6.1.0](Migration-guide-v6.1.0) (in progress)*
@@ -44,7 +44,7 @@ Welcome to the powsybl-core wiki!
   - [powsybl-core 4.9.0](Migration-guide-v4.9.0)
   
 - Read the latest IIDM/IIDM-XML evolutions
-  - *[IIDM/IIDM-XML/IIDM-JSON 1.13](https://github.com/powsybl/powsybl-core/wiki/IIDM-%E2%80%90-XIIDM-%E2%80%90-JIIDM-1.13-evolutions) (coming soon)*
+  - [IIDM/IIDM-XML/IIDM-JSON 1.13](https://github.com/powsybl/powsybl-core/wiki/IIDM-%E2%80%90-XIIDM-%E2%80%90-JIIDM-1.13-evolutions)
   - *[IIDM/IIDM-XML/IIDM-JSON 1.12](https://github.com/powsybl/powsybl-core/wiki/IIDM-%E2%80%90-XIIDM-%E2%80%90-JIIDM-1.12-evolutions) (in progress)*
   - [IIDM/IIDM-XML 1.11](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.11-evolutions)
   - [IIDM/IIDM-XML 1.10](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.10-evolutions)
