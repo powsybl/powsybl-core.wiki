@@ -1,17 +1,5 @@
 # ![Breaking Change](https://img.shields.io/badge/-Breaking%20Change-red.svg) Breaking changes for all users  
 
-## Change in Area modeling
-`Areas` were introduced in v6.4.0. But we detected a modeling inconsistency and chose to rename `acInterchangeTarget` attribute to `interchangeTarget` in v6.4.1, before it is widely used. 
-
-The following methods were renamed in `Area`:
-- `getAcInterchangeTarget()` => `getInterchangeTarget()`
-- `setAcInterchangeTarget(double)` => `setInterchangeTarget(double)`
-- `getTotalInterchange()` => `getInterchange()`
-
-
-:warning: Because of this modeling change, users who serialized iIDM-s containing Areas and acInterchangeTargets with powsybl-core 6.4.0 need to manually amend their serialized files in order to be able to read them in powsybl-core 6.4.1.
-
-
 ## Zero values for loading limits
 
 This is not really a breaking change, but you should be aware that `LoadingLimits` can now be imported/created with a zero value for permanent or temporary limits.
@@ -94,6 +82,18 @@ To migrate from the 6.4.0-RC2 (**there is nothing to do for previous versions**)
  - `ActivePowerControlAdder.withMaxPOverride(double)` by `ActivePowerControlAdder. withMaxTargetP(double)`;
 
 Serialized IIDM networks with "activePowerControl" v1.2 extension (only possible from the 6.4.0-RC2) can no more be deserialized (unless you edit them to replace "minPOverride" by "minTargetP" and "maxPOverride" by "maxTargetP").
+
+## Change in Area modeling
+`Areas` were introduced in v6.4.0. But we detected a modeling inconsistency and chose to rename `acInterchangeTarget` attribute to `interchangeTarget` in v6.4.1, before it is widely used. 
+
+The following methods were renamed in `Area`:
+- `getAcInterchangeTarget()` => `getInterchangeTarget()`
+- `setAcInterchangeTarget(double)` => `setInterchangeTarget(double)`
+- `getTotalInterchange()` => `getInterchange()`
+
+
+:warning: Because of this modeling change, users who serialized iIDM-s containing Areas and acInterchangeTargets with powsybl-core 6.4.0 need to manually amend their serialized files in order to be able to read them in powsybl-core 6.4.1.
+
 
 
 ## Code cleanup
