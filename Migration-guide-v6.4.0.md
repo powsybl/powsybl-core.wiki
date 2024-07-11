@@ -211,6 +211,14 @@ If you had your own implementation for Tie Lines, you now need to implement the 
 This is not really a breaking change, but a TCK test was added and so, the maintainers of a custom IIDM implementation must make sure that the neutralPosition of the TapChanger is correctly updated when using a stepsReplacer on the TapChanger or this new test will fail.
 
 
+### Area interchange target new name
+
+Because of the Area modeling change introduced in v6.4.1 (see [this section](https://github.com/powsybl/powsybl-core/wiki/Migration-guide-v6.4.0#change-in-area-modeling)), custom IIDM implementation maintainers should rename the following methods in their `Area` implementations:
+- `getAcInterchangeTarget()` => `getInterchangeTarget()`
+- `setAcInterchangeTarget(double)` => `setInterchangeTarget(double)`
+- `getTotalInterchange()` => `getInterchange()`
+
+
 ## TCK
 
 ### New TCK feature
