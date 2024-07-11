@@ -65,6 +65,12 @@ In addition, the following methods were removed or are no more accessible:
 - `checkTemporaryLimits(…)`
 
 
+## CGMES
+### Clear metadata models supersedes
+If you had define a custom `CgmesMetadataModel` implementation, you need to define a new method:
+`CgmesMetadataModelImpl clearSupersedes()`.
+
+
 ## Active power control extension
 ### Differences from version 6.4.0-RC2
 To migrate from the 6.4.0-RC2 (**there is nothing to do for previous versions**), you should replace:
@@ -216,3 +222,8 @@ Custom IIDM implementation maintainers should add the following dependency in th
     <scope>test</scope>
 </dependency>
 ```
+
+## Tap changer neutral position
+
+This is not really a breaking change, but a TCK test was added and so, the maintainers of a custom IIDM implementation must make sure that the neutralPosition of the TapChanger is correctly updated when using a stepsReplacer on the TapChanger or this new test will fail.
+
