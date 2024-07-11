@@ -1,6 +1,12 @@
 # ![Breaking Change](https://img.shields.io/badge/-Breaking%20Change-red.svg) Breaking changes for all users 
 
 
+## CGMES
+
+### Clear metadata models supersedes
+If you had define a custom `CgmesMetadataModel` implementation, you need to define a new method:
+`CgmesMetadataModelImpl clearSupersedes()`.
+
 
 <br/>
 
