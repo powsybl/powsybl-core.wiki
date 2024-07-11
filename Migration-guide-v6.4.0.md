@@ -67,6 +67,8 @@ In addition, the following methods were removed or are no more accessible:
 
 ## CGMES
 ### Clear metadata models supersedes
+**(v6.4.1)**
+
 If you had define a custom `CgmesMetadataModel` implementation, you need to define a new method:
 `CgmesMetadataModelImpl clearSupersedes()`.
 
@@ -84,6 +86,8 @@ To migrate from the 6.4.0-RC2 (**there is nothing to do for previous versions**)
 Serialized IIDM networks with "activePowerControl" v1.2 extension (only possible from the 6.4.0-RC2) can no more be deserialized (unless you edit them to replace "minPOverride" by "minTargetP" and "maxPOverride" by "maxTargetP").
 
 ## Change in Area modeling
+**(v6.4.1)**
+
 `Areas` were introduced in v6.4.0. But we detected a modeling inconsistency and chose to rename `acInterchangeTarget` attribute to `interchangeTarget` in v6.4.1, before it is widely used. 
 
 The following methods were renamed in `Area`:
@@ -207,11 +211,13 @@ If you had your own implementation for Tie Lines, you now need to implement the 
 
 
 ### Tap changer neutral position
+**(v6.4.1)**
 
 This is not really a breaking change, but a TCK test was added and so, the maintainers of a custom IIDM implementation must make sure that the neutralPosition of the TapChanger is correctly updated when using a stepsReplacer on the TapChanger or this new test will fail.
 
 
 ### Area interchange target new name
+**(v6.4.1)**
 
 Because of the Area modeling change introduced in v6.4.1 (see [this section](https://github.com/powsybl/powsybl-core/wiki/Migration-guide-v6.4.0#change-in-area-modeling)), custom IIDM implementation maintainers should rename the following methods in their `Area` implementations:
 - `getAcInterchangeTarget()` => `getInterchangeTarget()`
