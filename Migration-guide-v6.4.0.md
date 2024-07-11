@@ -194,6 +194,10 @@ If you had your own implementation for Tie Lines, you now need to implement the 
 ```
 
 
+### Tap changer neutral position
+
+This is not really a breaking change, but a TCK test was added and so, the maintainers of a custom IIDM implementation must make sure that the neutralPosition of the TapChanger is correctly updated when using a stepsReplacer on the TapChanger or this new test will fail.
+
 
 ## TCK
 
@@ -222,8 +226,3 @@ Custom IIDM implementation maintainers should add the following dependency in th
     <scope>test</scope>
 </dependency>
 ```
-
-## Tap changer neutral position
-
-This is not really a breaking change, but a TCK test was added and so, the maintainers of a custom IIDM implementation must make sure that the neutralPosition of the TapChanger is correctly updated when using a stepsReplacer on the TapChanger or this new test will fail.
-
