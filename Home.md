@@ -31,17 +31,12 @@ Welcome to the powsybl-core wiki!
 |       1.0        |          1.0.0           |
 
 - Latest migration guides
+  - [powsybl-core 6.5.0](Migration-guide-v6.5.0)
   - [powsybl-core 6.4.0](Migration-guide-v6.4.0)
   - [powsybl-core 6.3.0](Migration-guide-v6.3.0)
   - [powsybl-core 6.2.0](Migration-guide-v6.2.0)
   - *[powsybl-core 6.1.0](Migration-guide-v6.1.0) (in progress)*
   - [powsybl-core 6.0.0](Migration-guide-v6.0.0)
-  - [powsybl-core 5.3.0](Migration-guide-v5.3.0)
-  - *[powsybl-core 5.2.0](Migration-guide-v5.2.0) (in progress)*
-  - *[powsybl-core 5.1.0](Migration-guide-v5.1.0) (in progress)*
-  - [powsybl-core 5.0.0](Migration-guide-v5.0.0)
-  - *[powsybl-core 4.10.0](Migration-guide-v4.10.0) (in progress)*
-  - [powsybl-core 4.9.0](Migration-guide-v4.9.0)
   
 - Read the latest IIDM/IIDM-XML evolutions
   - [IIDM/IIDM-XML/IIDM-JSON 1.13](https://github.com/powsybl/powsybl-core/wiki/IIDM-%E2%80%90-XIIDM-%E2%80%90-JIIDM-1.13-evolutions)
@@ -54,6 +49,12 @@ Welcome to the powsybl-core wiki!
   <summary>Click to unfold archived guide pages</summary>
 
 - Older migration guides
+  - [powsybl-core 5.3.0](Migration-guide-v5.3.0)
+  - *[powsybl-core 5.2.0](Migration-guide-v5.2.0) (in progress)*
+  - *[powsybl-core 5.1.0](Migration-guide-v5.1.0) (in progress)*
+  - [powsybl-core 5.0.0](Migration-guide-v5.0.0)
+  - *[powsybl-core 4.10.0](Migration-guide-v4.10.0) (in progress)*
+  - [powsybl-core 4.9.0](Migration-guide-v4.9.0)
   - [powsybl-core 4.8.0](Migration-guide-v4.8.0)
   - [powsybl-core 4.7.0](Migration-guide-v4.7.0)
   - [powsybl-core 4.6.0](Migration-guide-v4.6.0)
