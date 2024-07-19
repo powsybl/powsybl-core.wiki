@@ -209,6 +209,8 @@ boolean disconnect(Predicate<Switch> isSwitchOpenable);
 ```
 Hence, if you have defined your own implementation of `Connectable`, you need to implement these methods.
 
+Please note that, if your connectable has multiple terminals, you have to connect/disconnect either all of them or none. Your implementation should not connect/disconnect only some of the terminals, to avoid having a connectable only partially connected.
+
 ### Connection/disconnection notifications
 
 If you have defined your own IIDM implementation, you should implement the following methods:
