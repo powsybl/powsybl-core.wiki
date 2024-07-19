@@ -1,5 +1,24 @@
 # ![Breaking Change](https://img.shields.io/badge/-Breaking%20Change-red.svg) Breaking changes for all users 
 
+## DataSources
+
+### New DataSources interfaces
+Two types of `DataSources` based on files now exists:
+
+- `DirectoryDataSource` (inherited by `GzDirectoryDataSource`, `Bzip2DirectoryDataSource`, `ZstdDirectoryDataSource`, `XZDirectoryDataSource`): considers files in a directory
+- `AbstractArchiveDataSource` (only `ZipArchiveDataSource` for now but a `TarArchiveDataSource` could be added later): considers files in an archive.
+
+Therefore, multiple classes have changed, please update your code if you used them directly:
+| Old classes | New classes     |
+|----------|------------- |
+| `Bzip2FileDataSource` | `Bzip2DirectoryDataSource`     |
+| `FileDataSource` | `DirectoryDataSource`     |
+| `GzFileDataSource` | `GzDirectoryDataSource`     |
+| `XZFileDataSource` | `XZDirectoryDataSource`     |
+| `ZipFileDataSource` | `ZipArchiveDataSource`     |
+| `ZstdFileDataSource` | `ZstdDirectoryDataSource`     |
+
+*Note:* Their constructors are not the same so you will have to adapt your code to the new ones, depending on which DataSource you use.
 
 ## CGMES
 
