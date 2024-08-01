@@ -20,6 +20,29 @@ Therefore, multiple classes have changed, please update your code if you used th
 
 *Note:* Their constructors are not the same so you will have to adapt your code to the new ones, depending on which DataSource you use.
 
+### Adding data extension
+
+Some datasource constructors have changed or have been deleted. Change accordingly:
+| Old constructor | New constructor     |
+|----------|------------- |
+| `Bzip2DirectoryDataSource(Path directory, String baseName, DataSourceObserver observer)`  or  `Bzip2DirectoryDataSource(Path directory, String baseName)` | `Bzip2DirectoryDataSource(Path directory, String baseName, String dataExtension, DataSourceObserver observer)`     |
+| `GzDirectoryDataSource(Path directory, String baseName, DataSourceObserver observer)`  or  `GzDirectoryDataSource(Path directory, String baseName)` | `GzDirectoryDataSource(Path directory, String baseName, String dataExtension, DataSourceObserver observer)`     |
+| `XZDirectoryDataSource(Path directory, String baseName, DataSourceObserver observer)`  or  `XZDirectoryDataSource(Path directory, String baseName)` | `XZDirectoryDataSource(Path directory, String baseName, String dataExtension, DataSourceObserver observer)`     |
+| `ZstdDirectoryDataSource(Path directory, String baseName, DataSourceObserver observer)`  or  `ZstdDirectoryDataSource(Path directory, String baseName)` | `ZstdDirectoryDataSource(Path directory, String baseName, String dataExtension, DataSourceObserver observer)`     |
+| `XZDirectoryDataSource(Path directory, String baseName, DataSourceObserver observer)`  or  `XzDirectoryDataSource(Path directory, String baseName)` | `XzDirectoryDataSource(Path directory, String baseName, String dataExtension, DataSourceObserver observer)`     |
+| `ZipArchiveDataSource(Path directory, String zipFileName, String baseName, DataSourceObserver observer)` | `ZipArchiveDataSource(Path directory, String zipFileName, String baseName, String dataExtension, DataSourceObserver observer)`     |
+|  `ZipArchiveDataSource(Path directory, String zipFileName, String baseName)` | `ZipArchiveDataSource(Path directory, String zipFileName, String baseName, String dataExtension)`     |
+
+
+"Double" extensions (`.iidm.xml`, `.iidm.json`, `.iidm.bin`) are not anymore considered by the importers. If you used them, please use those instead:
+| Old double extension | Extension to use     |
+|----------|------------- |
+| `.iidm.xml` | `.xiidm`     |
+| `.iidm.json` | `.jiidm`     |
+| `.iidm.bin` | `.biidm`     |
+
+Previously, when providing a filename to a datasource method (`exists`, `newOutputStream`, etc.), the datasource compression format extension was always added to the filename. Now it is added to the filename only if the filename doesn't have one already.
+
 ## CGMES
 
 ### Clear metadata models supersedes
