@@ -43,6 +43,13 @@ Some datasource constructors have changed or have been deleted. Change according
 
 Previously, when providing a filename to a datasource method (`exists`, `newOutputStream`, etc.), the datasource compression format extension was always added to the filename. Now it is added to the filename only if the filename doesn't have one already.
 
+#### CgmesOnDataSource
+The following methods of `CgmesOnDataSource` now throw an `IOException`:
+ - `public boolean exists()`
+ - `public boolean existsCim14()`
+
+If you call them, you should catch or propagate this exception. To keep the same behavior as before, you can catch this exception and propagate it in a new `UncheckedIOException`.
+
 ## CGMES
 
 ### Clear metadata models supersedes
