@@ -64,3 +64,10 @@ If you had define a custom `CgmesMetadataModel` implementation, you need to defi
 ## Tap changer neutral position
 
 This is not really a breaking change, but a TCK test was added and so, the maintainers of a custom IIDM implementation must make sure that the neutralPosition of the TapChanger is correctly updated when using a stepsReplacer on the TapChanger or this new test will fail.
+
+## Setter for temporary limits
+
+Custom IIDM implementation maintainers should implement:
+
+ `LoadingLimits.setTemporaryLimitValue(int acceptableDuration, double temporaryLimitValue)`
+
