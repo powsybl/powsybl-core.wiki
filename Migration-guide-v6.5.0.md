@@ -69,5 +69,10 @@ This is not really a breaking change, but a TCK test was added and so, the maint
 
 Custom IIDM implementation maintainers should implement:
 
- `LoadingLimits.setTemporaryLimitValue(int acceptableDuration, double temporaryLimitValue)`
+- `LoadingLimits.setTemporaryLimitValue(int acceptableDuration, double temporaryLimitValue)`
 
+
+## Flatten network
+
+Custom IIDM implementation maintainers should add the following method in their `Network` implementations:
+- `Network.flatten()`.
