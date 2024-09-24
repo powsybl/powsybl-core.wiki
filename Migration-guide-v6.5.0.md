@@ -57,6 +57,12 @@ If you had define a custom `CgmesMetadataModel` implementation, you need to defi
 `CgmesMetadataModelImpl clearSupersedes()`.
 
 
+## Network Modifications dry run
+
+Classes extending `AbstractNetworkModification` now have to implement a new method `getName` returning the name of the network modification.
+
+
+
 <br/>
 
 # ![Custom IIDM Impl](https://img.shields.io/badge/Custom%20IIDM%20Impl-8A2BE2.svg) Notice for custom IIDM implementations maintainers
