@@ -71,6 +71,25 @@ The two following `AbstractToolTest` methods have been removed:`assertCommand` a
 - for regex : `assertCommandSuccessfulRegex`/`assertCommandErrorRegex` 
 If both standard and error outputs were checked, please use the method `assertCommandResult`.
 
+
+## ReportNode serialization
+
+When using an `ObjectMapper` to read a `ReportNode`, you should not specify the implementation anymore but the interface; for instance:
+
+```java
+new ObjectMapper().readValue(inputStream), ReportNodeImpl.class);
+```
+
+becomes
+```java
+new ObjectMapper().readValue(inputStream), ReportNode.class);
+```
+
+In addition:
+- `RootContext` has been renamed to `TreeContext` as while writing the javadoc the tree was always mentioned instead of the root.
+- `RootContext.getTimestamp()` was moved in `TypedValue` and now takes a `DateTimeFormatter` as parameter.
+
+
 <br/>
 
 # ![Custom IIDM Impl](https://img.shields.io/badge/Custom%20IIDM%20Impl-8A2BE2.svg) Notice for custom IIDM implementations maintainers
