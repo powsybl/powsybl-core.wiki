@@ -61,6 +61,8 @@ If you had define a custom `CgmesMetadataModel` implementation, you need to defi
 
 Classes extending `AbstractNetworkModification` now have to implement a new method `getName` returning the name of the network modification.
 
+## Eurostag example network fix
+In Eurostag example network, N**VH**1_XNODE2 dangling line id has been renamed to N**HV**1_XNODE2.
 
 
 <br/>
