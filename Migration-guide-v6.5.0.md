@@ -64,6 +64,12 @@ Classes extending `AbstractNetworkModification` now have to implement a new meth
 ## Eurostag example network fix
 In Eurostag example network, N**VH**1_XNODE2 dangling line id has been renamed to N**HV**1_XNODE2.
 
+## `AbstractToolTest::assertCommand` refactor
+The two following `AbstractToolTest` methods have been removed:`assertCommand` and `assertCommandMatchTextOrRegex`. Please use instead :
+- for string equality with the command output: `assertCommandSuccessful` / `assertCommandError`
+- for string contained in the command output : `assertCommandSuccessfulMatch` / `assertCommandErrorMatch`
+- for regex : `assertCommandSuccessfulRegex`/`assertCommandErrorRegex` 
+If both standard and error outputs were checked, please use the method `assertCommandResult`.
 
 <br/>
 
