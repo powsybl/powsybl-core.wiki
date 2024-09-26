@@ -90,6 +90,21 @@ In addition:
 - `RootContext.getTimestamp()` was moved in `TypedValue` and now takes a `DateTimeFormatter` as parameter.
 
 
+## Dynamic simulation OutputVariables
+Output variables are replacing the curves in the API starting from this release.
+Therefore, the following renaming has occurred: 
+- `Curve` renamed to `OutputVariable`; a curve becomes an `OutputVariable` with a `CURVE` `OutputType`.
+- `CurveGroovyExtension` renamed to `OutputVariableGroovyExtension`
+- `CurveSupplier` renamed to `OutputVariablesSupplier`
+- `GroovyCurvesSupplier` renamed to `GroovyOutputVariablesSupplier`
+
+Moreover, some new methods have been added in the API, which you need to implement in your own dynamic simulation implementation.
+- in `DynamicSimulationResult` interface: `Map<String, Double> getFinalStateValues()`
+- in `OutputVariable` interface:
+  - `String getModelId()`
+  - `String getVariableName()`
+  - `OutputType getOutputType()`
+
 <br/>
 
 # ![Custom IIDM Impl](https://img.shields.io/badge/Custom%20IIDM%20Impl-8A2BE2.svg) Notice for custom IIDM implementations maintainers
