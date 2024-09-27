@@ -105,6 +105,39 @@ Moreover, some new methods have been added in the API, which you need to impleme
   - `String getVariableName()`
   - `OutputType getOutputType()`
 
+
+## Platform config values for parameters
+
+### Providers
+* `LoadFlowProvider` and `ShortCircuitProvider`: The method `getSpecificParameters(PlatformConfig platformConfig)` has been added to enable providers to retrieve parameters with any overrides specified in the platform configuration.
+* Custom Module Configuration: The `getModuleConfig(PlatformConfig platformConfig)` method must be implemented by all `LoadFlowProvider` and `ShortCircuitProvider` implementations to use `getSpecificParameters(PlatformConfig platformConfig)`. 
+This method retrieves configuration details for the specific provider module from the `PlatformConfig`, allowing for customized behavior based on platform settings.
+
+### Importers and Exporters
+* Importers and Exporters now account for configuration when retrieving parameters with `getParameters()`. This ensures that parameters account for any platform-specific configuration settings.
+
+For instance:
+```java
+    @Override
+    public List<Parameter> getParameters() {
+        return STATIC_PARAMETERS;
+    }
+```
+
+should be replaced by:
+```java
+    @Override
+    public List<Parameter> getParameters() {
+        return ConfiguredParameter.load(STATIC_PARAMETERS, getFormat(), defaultValueConfig);
+    }
+```
+
+If you don't have a `defaultValueConfig` in your class, you can use `ParameterDefaultValueConfig.INSTANCE`.
+
+
+
+
+
 <br/>
 
 # ![Custom IIDM Impl](https://img.shields.io/badge/Custom%20IIDM%20Impl-8A2BE2.svg) Notice for custom IIDM implementations maintainers
