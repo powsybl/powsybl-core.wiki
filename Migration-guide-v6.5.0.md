@@ -114,7 +114,7 @@ Moreover, some new methods have been added in the API, which you need to impleme
 This method retrieves configuration details for the specific provider module from the `PlatformConfig`, allowing for customized behavior based on platform settings.
 
 ### Importers and Exporters
-* Importers and Exporters now account for configuration when retrieving parameters with `getParameters()`. This ensures that parameters account for any platform-specific configuration settings.
+* Importers and Exporters (classes annotated with `@AutoService(Importer.class)` or `@AutoService(Exporter.class)`) now account for configuration when retrieving parameters with `getParameters()`. This ensures that parameters account for any platform-specific configuration settings.
 
 For instance:
 ```java
