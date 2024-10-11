@@ -135,6 +135,29 @@ should be replaced by:
 If you don't have a `defaultValueConfig` in your class, you can use `ParameterDefaultValueConfig.INSTANCE`.
 
 
+## Only if you migrate from v6.5.0-RC1
+### Stable data in `ViolationLocation`
+
+Only for migrating from 6.5.0-RC1:
+- To retrieve data from a `ViolationLocation`, you now have to check it's type and cast it in the corresponding implementation.
+- The `getBusId()` method from `BusBreakerViolationLocation` is replaced by a `getBusIds()` method returning the list of the ids of the **configured** buses instead of the sole id of the **merged** bus (which is not stable).
+- The `getBusbarIds()` method from `NodeBreakerViolationLocation` is replaced by a `getNodes()` method returning the list of the nodes where the violation was detected. If needed, it is possible to retrieve the list of all concerned busbar sections using the following code:
+```java
+NodeBreakerViolationLocation vloc = (NodeBreakerViolationLocation) violationLocation;
+VoltageLevel vl = network.getVoltageLevel(vloc.getVoltageLevelId());
+List<String> busbarSectionIds = vloc.getNodes().stream()
+        .map(node -> vl.getNodeBreakerView().getTerminal(node))
+        .filter(Objects::nonNull)
+        .map(Terminal::getConnectable)
+        .filter(t -> t.getType() == IdentifiableType.BUSBAR_SECTION)
+        .map(Identifiable::getId)
+        .toList();
+```
+
+
+
+
+
 
 
 
