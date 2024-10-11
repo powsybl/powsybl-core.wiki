@@ -136,9 +136,9 @@ If you don't have a `defaultValueConfig` in your class, you can use `ParameterDe
 
 
 ## Only if you migrate from v6.5.0-RC1
-### Stable data in `ViolationLocation`
+### Stable ids/nodes in `ViolationLocation`
 
-Only for migrating from 6.5.0-RC1:
+**Only for migrating from 6.5.0-RC1:**
 - To retrieve data from a `ViolationLocation`, you now have to check it's type and cast it in the corresponding implementation.
 - The `getBusId()` method from `BusBreakerViolationLocation` is replaced by a `getBusIds()` method returning the list of the ids of the **configured** buses instead of the sole id of the **merged** bus (which is not stable).
 - The `getBusbarIds()` method from `NodeBreakerViolationLocation` is replaced by a `getNodes()` method returning the list of the nodes where the violation was detected. If needed, it is possible to retrieve the list of all concerned busbar sections using the following code:
