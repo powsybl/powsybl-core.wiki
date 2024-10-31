@@ -11,10 +11,11 @@ Instead, use `SubstationIdMapping.getFictitiousVoltageLevelForContainer(String c
   - `Optional<String> node(CgmesTerminal t, boolean nodeBreaker);`
   - `Optional<CgmesContainer> nodeContainer(String nodeId);`
 
+- `SubstationIdMapping` was renamed to `NodeContainerMapping`.  
+As a consequence, method `substationIdMapping()` of `com.powsybl.cgmes.conversion.Context` was renamed to `nodeContainerMapping()`.
+
 ### Simplifying unit tests
 
-`SubstationIdMapping` was renamed to `NodeContainerMapping`.  
-As a consequence, method `substationIdMapping()` of `com.powsybl.cgmes.conversion.Context` was renamed to `nodeContainerMapping()`.
 
 The following methods of `CgmesConformity1ModifiedCatalog`, were removed:
 - `miniNodeBreakerCimLine()`
