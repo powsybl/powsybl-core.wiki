@@ -18,6 +18,7 @@ As a consequence, method `substationIdMapping()` of `com.powsybl.cgmes.conversio
 
 
 The following methods of `CgmesConformity1ModifiedCatalog`, were removed:
+- `miniGridNodeBreakerMissingVoltageLevel()`
 - `miniNodeBreakerCimLine()`
 - `miniNodeBreakerSwitchBetweenVoltageLevelsOpen()`
 - `miniNodeBreakerJoinVoltageLevelSwitch()`
