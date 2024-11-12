@@ -27,9 +27,10 @@ The following methods of `CgmesConformity1ModifiedCatalog`, were removed:
 
 They were used for unit testing, but they relied on big CGMES files ; this slowed the tests execution. If you still need to use them, you can retrieve the methods at [this URL](https://github.com/powsybl/powsybl-core/blob/5e36b26d8736f03a4a6edd6f42a5e6f4c52d7972/cgmes/cgmes-conformity/src/main/java/com/powsybl/cgmes/conformity/CgmesConformity1ModifiedCatalog.java) and the corresponding CGMES files in [this directory](https://github.com/powsybl/powsybl-core/tree/5e36b26d8736f03a4a6edd6f42a5e6f4c52d7972/cgmes/cgmes-conformity/src/main/resources/conformity-modified/cas-1.1.3-data-4.0.3/MiniGrid/NodeBreaker). 
 
+## Math
 
-
-
+### UndirectedGraph notification deactivation
+Starting from this release, default implementations for `addVertexIfNotPresent` and `vertexExists` methods have been removed from `UndirectedGraph` interface.
 
 <br/>
 
