@@ -4,7 +4,7 @@
 
 ### Network events
 In this release, `NetworkListener` has been modified with breaking changes:
- - `onUpdate` overload without variant ID has been removed, we expect now to have one with variant ID to use everywhere and with a null `variantId` in case of an attribute that does not depend on variant.
+ - `onUpdate` and `onExtensionUpdate` overload without variant ID have been removed, we expect now to have one with variant ID to use everywhere and with a null `variantId` in case of an attribute that does not depend on variant.
  - `onElementAdded` has been renamed `onPropertyAdded` and default empty implementation has been removed
  - `onElementReplaced` has been renamed `onPropertyReplaced` and default empty implementation has been removed 
  - `onElementRemoved` has been renamed `onPropertyRemoved` and default empty implementation has been removed 
