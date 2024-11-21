@@ -28,6 +28,24 @@ Instead, use `SubstationIdMapping.getFictitiousVoltageLevelForContainer(String c
 - `SubstationIdMapping` was renamed to `NodeContainerMapping`.  
 As a consequence, method `substationIdMapping()` of `com.powsybl.cgmes.conversion.Context` was renamed to `nodeContainerMapping()`.
 
+
+## Math
+
+### UndirectedGraph notification deactivation
+Starting from this release, default implementations for `addVertexIfNotPresent` and `vertexExists` methods have been removed from `UndirectedGraph` interface.
+
+<br/>
+
+# ![Custom IIDM Impl](https://img.shields.io/badge/Custom%20IIDM%20Impl-8A2BE2.svg) Notice for custom IIDM implementations maintainers
+
+
+<br/>
+
+
+# ![Test Data Change](https://img.shields.io/badge/-Test%20Data%20Change-c98e00.svg) Changes in the test data 
+
+## CGMES
+
 ### Simplifying unit tests
 
 
@@ -40,13 +58,4 @@ The following methods of `CgmesConformity1ModifiedCatalog`, were removed:
 - `miniNodeBreakerSubstationNode()`
 
 They were used for unit testing, but they relied on big CGMES files ; this slowed the tests execution. If you still need to use them, you can retrieve the methods at [this URL](https://github.com/powsybl/powsybl-core/blob/5e36b26d8736f03a4a6edd6f42a5e6f4c52d7972/cgmes/cgmes-conformity/src/main/java/com/powsybl/cgmes/conformity/CgmesConformity1ModifiedCatalog.java) and the corresponding CGMES files in [this directory](https://github.com/powsybl/powsybl-core/tree/5e36b26d8736f03a4a6edd6f42a5e6f4c52d7972/cgmes/cgmes-conformity/src/main/resources/conformity-modified/cas-1.1.3-data-4.0.3/MiniGrid/NodeBreaker). 
-
-## Math
-
-### UndirectedGraph notification deactivation
-Starting from this release, default implementations for `addVertexIfNotPresent` and `vertexExists` methods have been removed from `UndirectedGraph` interface.
-
-<br/>
-
-# ![Custom IIDM Impl](https://img.shields.io/badge/Custom%20IIDM%20Impl-8A2BE2.svg) Notice for custom IIDM implementations maintainers
 
