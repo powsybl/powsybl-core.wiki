@@ -38,6 +38,10 @@ Starting from this release, default implementations for `addVertexIfNotPresent` 
 
 # ![Custom IIDM Impl](https://img.shields.io/badge/Custom%20IIDM%20Impl-8A2BE2.svg) Notice for custom IIDM implementations maintainers
 
+## New method in Boundary interface
+Custom IIDM implementations that are implementing the `Boundary` interface (which is not necessarily the case) should add the following method to their implementation:
+- `getI()`
+
 
 <br/>
 
