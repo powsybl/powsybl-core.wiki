@@ -42,6 +42,11 @@ Starting from this release, default implementations for `addVertexIfNotPresent` 
 Custom IIDM implementations that are implementing the `Boundary` interface (which is not necessarily the case) should add the following method to their implementation:
 - `getI()`
 
+## New method in RemoteReactivePowerControl extension
+
+Custom IIDM implementation maintainers should implement the following method in their `RemoteReactivePowerControl` implementations:
+- `RemoteReactivePowerControl setRegulatingTerminal(Terminal regulatingTerminals);`
+
 
 <br/>
 
