@@ -29,6 +29,12 @@ Instead, use `SubstationIdMapping.getFictitiousVoltageLevelForContainer(String c
 As a consequence, method `substationIdMapping()` of `com.powsybl.cgmes.conversion.Context` was renamed to `nodeContainerMapping()`.
 
 
+### Non-linear shunt conversion performances
+
+Interface `CgmesModel` has a new method that should be implemented if you have classes implementing this interface:
+  - `PropertyBags nonlinearShuntCompensatorPoints()`
+
+
 ## Math
 
 ### UndirectedGraph notification deactivation
