@@ -40,6 +40,25 @@ Interface `CgmesModel` has a new method that should be implemented if you have c
 ### UndirectedGraph notification deactivation
 Starting from this release, default implementations for `addVertexIfNotPresent` and `vertexExists` methods have been removed from `UndirectedGraph` interface.
 
+## AMPL
+### AMPL export v1.2
+Users of AMPL export will need to adapt the AMPL import they are using to take account of:
+- the new columns in version 1.2:
+  - generator table: `"condenser"`;
+  - LCC converter stations table: `"q0 (MVar)"`;
+  - HVDC line table: `"ac emul."`, `"P offset (MW)"` and `"k (MW/rad)"`
+- the name change in the battery table:
+  - `"q0 (MW)"` => `"q0 (MVar)"`
+
+They can also export their AMPL files in the previous version (v1.1) by using the `iidm.export.ampl.export-version` export property:
+```java
+AmplExporter exporter;
+// ...
+Properties properties = new Properties();
+properties.put("iidm.export.ampl.export-version", "1.1");
+exporter.export(network, properties, dataSource);
+```
+
 <br/>
 
 # ![Custom IIDM Impl](https://img.shields.io/badge/Custom%20IIDM%20Impl-8A2BE2.svg) Notice for custom IIDM implementations maintainers
