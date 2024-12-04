@@ -72,6 +72,10 @@ Custom IIDM implementations that are implementing the `Boundary` interface (whic
 Custom IIDM implementation maintainers should implement the following method in their `RemoteReactivePowerControl` implementations:
 - `RemoteReactivePowerControl setRegulatingTerminal(Terminal regulatingTerminals);`
 
+## New method in VoltageLevel
+
+Custom IIDM implementation maintainers should implement the following method in their `VoltageLevel` implementations:
+- `void convertToTopology(TopologyKind newTopologyKind);`
 
 <br/>
 
