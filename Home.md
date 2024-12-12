@@ -31,8 +31,8 @@ Welcome to the powsybl-core wiki!
 |       1.0        |          1.0.0           |
 
 - Latest migration guides
-  - _[powsybl-core 6.7.0](Migration-guide-v6.7.0) (in progress)_
-  - _[powsybl-core 6.6.0](Migration-guide-v6.6.0) (next release)_
+  - _[powsybl-core 6.7.0](Migration-guide-v6.7.0) (next release)_
+  - [powsybl-core 6.6.0](Migration-guide-v6.6.0)
   - [powsybl-core 6.5.0](Migration-guide-v6.5.0)
   - [powsybl-core 6.4.0](Migration-guide-v6.4.0)
   - [powsybl-core 6.3.0](Migration-guide-v6.3.0)
