@@ -1,5 +1,15 @@
 # ![Breaking Change](https://img.shields.io/badge/-Breaking%20Change-red.svg) Breaking changes for all users 
 
+## New UCTE naming strategy
+
+If you have a custom UCTE naming strategy (i.e. a class implementing `com.powsybl.ucte.converter.NamingStrategy`), you should implement the following method:
+- `void initializeNetwork(Network network);`
+
+<br/>
+By default, the "Default" naming strategy is used when exporting a network in UCTE.
+If you want to use the new naming strategy, you should define the following property in your configuration:
+- `ucte.export.naming-strategy`: `Counter`
+
 
 <br/>
 
