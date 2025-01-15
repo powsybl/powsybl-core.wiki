@@ -13,6 +13,27 @@ If you want to use the new naming strategy, you should define the following prop
 
 <br/>
 
+## Replacing `CGMES.switchType` property
+Any access to the `CGMES.switchType` property should be replaced with `CGMES.originalClass` property. For instance:
+```java
+String cgmesSwitchType = network.getSwitch("someSwitchUUID").getProperty("CGMES.switchType");
+```
+should be replaced by:
+```java
+String cgmesSwitchType = network.getSwitch("someSwitchUUID").getProperty(Conversion.PROPERTY_CGMES_ORIGINAL_CLASS);
+```
+
+Similarly, any network saved to a serialized IIDM file should be updated by replacing all occurences of `CGMES.switchType` with `CGMES.originalClass` property, in case the network needs to be exported to CGMES and the original CGMES switch types are needed.
+You could do this with following code:
+```java
+for (Switch s : network.getSwitches()) {
+    String cgmesSwitchType = s.getProperty("CGMES.switchType");
+    if (cgmesSwitchType != null) {
+        s.setProperty("CGMES.originalClass", cgmesSwitchType);
+    }
+}
+```
+
 
 # ![Custom IIDM Impl](https://img.shields.io/badge/Custom%20IIDM%20Impl-8A2BE2.svg) Notice for custom IIDM implementations maintainers
 
