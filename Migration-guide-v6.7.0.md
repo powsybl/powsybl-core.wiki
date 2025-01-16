@@ -37,6 +37,11 @@ for (Switch s : network.getSwitches()) {
 
 # ![Custom IIDM Impl](https://img.shields.io/badge/Custom%20IIDM%20Impl-8A2BE2.svg) Notice for custom IIDM implementations maintainers
 
+## Initialize an adder with an existing object
+Custom IIDM implementation maintainers should add the following method in their Network implementations:
+- `LineAdder newLine(Line line)`.
+
+
 
 <br/>
 
