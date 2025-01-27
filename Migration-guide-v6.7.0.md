@@ -1,6 +1,7 @@
 # ![Breaking Change](https://img.shields.io/badge/-Breaking%20Change-red.svg) Breaking changes for all users 
 
-## New UCTE naming strategy
+## UCTE
+### New UCTE naming strategy
 
 If you have a custom UCTE naming strategy (i.e. a class implementing `com.powsybl.ucte.converter.NamingStrategy`), you should implement the following method:
 - `void initializeNetwork(Network network);`
@@ -13,7 +14,8 @@ If you want to use the new naming strategy, you should define the following prop
 
 <br/>
 
-## Replacing `CGMES.switchType` property
+## CGMES
+### Replacing `CGMES.switchType` property
 Any access to the `CGMES.switchType` property should be replaced with `CGMES.originalClass` property. For instance:
 ```java
 String cgmesSwitchType = network.getSwitch("someSwitchUUID").getProperty("CGMES.switchType");
@@ -33,6 +35,35 @@ for (Switch s : network.getSwitches()) {
     }
 }
 ```
+
+### Refactor grouped queries
+
+Methods removed from `CgmesModel`:
+- `Map<String, PropertyBags> groupedTransformerEnds()`
+- `List<String> ratioTapChangerListForPowerTransformer(String powerTransformerId)`
+- `PropertyBags ratioTapChangerTable(String tableId)`
+- `List<String> phaseTapChangerListForPowerTransformer(String powerTransformerId)`
+- `PropertyBags phaseTapChangerTable(String tableId)`
+- `PropertyBags nonlinearShuntCompensatorPoints(String shuntId)`
+
+Have been replaced by these methodes in `Context`:
+- `public PropertyBags transformerEnds(String transformerId)`
+- `public PropertyBags ratioTapChangers(String transformerId)`
+- `public PropertyBags ratioTapChangerTablePoints(String tableId)`
+- `public PropertyBags phaseTapChangers(String transformerId)`
+- `public PropertyBags phaseTapChangerTablePoints(String tableId)`
+- `public PropertyBags nonlinearShuntCompensatorPoints(String shuntId)`
+
+Also, in `CgmesModel`, the following methods have been renamed for more consistency:
+- `ratioTapChangerTablesPoints()` into `ratioTapChangerTablePoints()`
+- `phaseTapChangerTablesPoints()` into `phaseTapChangerTablePoints()`
+
+
+
+
+<br/>
+
+
 
 
 # ![Custom IIDM Impl](https://img.shields.io/badge/Custom%20IIDM%20Impl-8A2BE2.svg) Notice for custom IIDM implementations maintainers
