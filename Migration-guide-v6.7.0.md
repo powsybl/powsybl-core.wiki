@@ -73,6 +73,33 @@ The following methods of `CgmesConformity1ModifiedCatalog`, were removed:
 They were used for unit testing, but they relied on big CGMES files ; this slowed the tests execution. If you still need to use them, you can retrieve the methods at [this URL](https://github.com/powsybl/powsybl-core/blob/5e36b26d8736f03a4a6edd6f42a5e6f4c52d7972/cgmes/cgmes-conformity/src/main/java/com/powsybl/cgmes/conformity/CgmesConformity1ModifiedCatalog.java) and the corresponding CGMES files in [this directory](https://github.com/powsybl/powsybl-core/tree/5e36b26d8736f03a4a6edd6f42a5e6f4c52d7972/cgmes/cgmes-conformity/src/main/resources/conformity-modified/cas-1.1.3-data-4.0.3). 
 
 
+## Time series
+### Time series in nanoseconds
+
+The interface `TimeSeriesIndex` has new methods that you have to implement, should you implement this interface:
+- `void writeJson(JsonGenerator generator, TimeSeries.TimeFormat format)`
+- `String toJson(TimeSeries.TimeFormat format)`
+
+Following the change of underlying date-time variable format (from `long` to `Instant`), the `TimeSeriesIndex.toJson` and `TimeSeriesIndex.writeJson` exported formats have been changed to allow nano-second precision while keeping the backward compatibility, thanks to a new enum `TimeSeriesIndex.ExportFormat`:
+- Old format that will still be used when `timeFormat = TimeSeriesIndex.ExportFormat.MILLISECONDS` (default value) for backward compatibility:
+```json
+{
+  "startTime" : 1420070400000,
+  "endTime" : 1420074000000,
+  "spacing" : 900000
+}
+```
+- New format that will be used when `timeFormat = TimeSeriesIndex.ExportFormat.NANOSECONDS`:
+```json
+{
+  "startInstant" : 1420070400000000000,
+  "endInstant" : 1420074000000000000,
+  "timeStep" : 900000000000
+}
+```
+
+
+
 
 
 <br/>
@@ -89,6 +116,27 @@ Custom IIDM implementation maintainers should add the following methods:
 - in their `Substation` implementations:
   - `TwoWindingsTransformerAdder newTwoWindingsTransformer(TwoWindingsTransformer twoWindingsTransformer)`.
 
+
+
+
+<br/>
+
+# ![Deprecated](https://img.shields.io/badge/-Deprecated-blue.svg) Deprecated methods
+
+## Time series methods deprecation
+
+Since time is now managed by using `Instant` instead of `long` variables, a few methods have been deprecated and will be removed in a future release:
+| Class | Deprecated method | New method |
+|---------|----------------------------|------------------|
+| `TimeSeriesIndex` and all classes implementing this interface | `long getTimeAt(int point)` | `Instant getInstantAt(int point)` |
+| `AbstractPoint` and all classes extending this abstract class | `public long getTime()` | `public Instant getInstant()` |
+| `IrregularTimeSeriesIndex` | `public IrregularTimeSeriesIndex(long[] times)` | `public IrregularTimeSeriesIndex(Instant[] instants)` |
+| `RegularTimeSeriesIndex` | `public RegularTimeSeriesIndex(long startTime, long endTime, long spacing)` | `public RegularTimeSeriesIndex(Instant startInstant, Instant endInstant, Duration timeStep)` |
+| `RegularTimeSeriesIndex` | `public long getStartTime()` | `public Instant getStartInstant()` |
+| `RegularTimeSeriesIndex` | `public long getEndTime()` | `public Instant getEndInstant()` |
+| `RegularTimeSeriesIndex` | `public long getSpacing()` | `public Instant getTimeStep()` |
+| `DoublePoint` | `public DoublePoint(int index, long time, double value)` | `public DoublePoint(int index, Instant instant, double value)`|
+| `StringPoint` | `public StringPoint(int index, long time, String value)` | `public StringPoint(int index, Instant instant, String value)`|
 
 
 <br/>
