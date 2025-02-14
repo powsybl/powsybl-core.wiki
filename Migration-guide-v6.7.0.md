@@ -125,6 +125,8 @@ Custom IIDM implementation maintainers should add the following methods:
 - in their `Substation` implementations:
   - `TwoWindingsTransformerAdder newTwoWindingsTransformer(TwoWindingsTransformer twoWindingsTransformer)`.
 
+## Inconsistent voltage thresholds in standByAutomaton
+Custom IIDM implementation maintainers should allow having inconsistent low/high voltages in the `StandbyAutomaton` extension (which is an extension on `StaticVarCompensator`) when "standBy" is false. In this case, setting "standBy" to true should then throw an exception.
 
 
 
