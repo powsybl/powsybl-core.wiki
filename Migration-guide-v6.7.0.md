@@ -107,6 +107,20 @@ Following the change of underlying date-time variable format (from `long` to `In
 }
 ```
 
+## Network modifications
+
+### Fixed `throwException` support
+
+This is not really a breaking change, but the behavior of some `NetworkModification`s was changed starting from this version. They previously threw an Exception when a problem was encountered in their `apply(...)` method, even with `throwException` set to `false` (which was obviously a mistake). Now they only throw an Exception when `throwException` is set to `true`. These network modifications are:
+- every modification extending `AbstractTripping` (i.e. network modification classes named `XxxTripping`)
+- `CloseSwitch`
+- `ConnectGenerator`
+- `OpenSwitch`
+- `PhaseShifterOptimizeTap`
+- `PhaseShifterSetAsFixedTap`
+- `PhaseShifterShiftTap`
+- `ShuntCompensatorModification`
+
 
 
 
