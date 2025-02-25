@@ -80,7 +80,9 @@ They were used for unit testing, but they relied on big CGMES files ; this slowe
 ## Commons
 
 ### TreeDataReader
-This breaking change affects only users which added their own implementation of `TreeDataReader` (for instance for a custom serialization format). Those users need to rename the `skipChildNodes` method into `skipNode`. They also need to take care of skipping the whole node in this method, and not only skipping the children nodes.
+`TreeDataReader.skipChildNodes()` was renamed into `TreeDataReader.skipNode()`. It now skip the whole node and not only the children nodes (therefore, attributes are also skipped).
+
+Users which added their own implementation of `TreeDataReader` (for instance for a custom serialization format) need to rename the `skipChildNodes` method into `skipNode`. They also need to take care of skipping the whole node in this method, and not only skipping the children nodes.
 
 ## Time series
 ### Time series in nanoseconds
