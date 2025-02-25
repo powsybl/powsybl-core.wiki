@@ -36,6 +36,51 @@ for (Switch s : network.getSwitches()) {
 }
 ```
 
+### Cgmes control areas
+
+#### Import
+During import, CGMES control areas (objects of class `ControlArea`) are now mapped directly to PowSyBl objects of type `Area`.
+Here is a correspondance table to access to the control area data:
+
+| Data | Previously | Now |
+| --- | --- | --- |
+| **Location** | `CgmesControlArea` extension | IIDM `Area` of type `CgmesNames.CONTROL_AREA_TYPE_KIND_INTERCHANGE` |
+| **ID** | `extension.getId()` | `area.getId()` |
+| **Name** | `extension.getName()` | `area.getName()` |
+| **Net interchange** | `extension.getNetInterchange()` | `area.getInterchangeTarget()`<br/>`    .orElse(Double.NaN)` |
+| **P tolerance** | `extension.getPTolerance()` | `Double.parseDouble(area.getProperty(CgmesNames.P_TOLERANCE, "NaN")` |
+| **energyIdentCodeEic** | `extension.getEnergyIdentificationCodeEIC()` | `area.getAliasFromType(CgmesNames.ENERGY_IDENT_CODE_EIC)`<br/>`    .orElse(null)` |
+| **Terminals** | `extension.getTerminals()` | `area.getAreaBoundaryStream()`<br/>`    .map(AreaBoundary::getTerminal)`<br/>`    .filter(Optional::isPresent)`<br/>`    .map(Optional::get)`<br/>`    .toSet()` |
+| **Boundaries** | `extension.getBoundaries()` | `area.getAreaBoundaryStream()`<br/>`    .map(AreaBoundary::getBoundary)`<br/>`    .filter(Optional::isPresent)`<br/>`    .map(Optional::get)`<br/>`    .toSet()` |
+
+
+
+#### Export
+
+Previously, during export, if the `CgmesControlArea` extension was not present in the exported network, a new one was created and a control area representing the whole network was added to it, with the terminals of all dangling lines defined as its tie flows. As a result, the CGMES export always had a control area of type interchange.
+
+After this PR, no control area is automatically created during export. The export process itself will not add, remove or change the attributes of the objects in the IIDM model.
+
+If the user wants to define a control area interchange based on the whole network, it can do it programmatically using the following line of code:
+
+```Java
+new CgmesExport().createDefaultControlAreaInterchange(network);
+````
+
+It is located in the `CgmesExport` exporter because the creation of a default area involves potential access to reference data (boundaries) and using some export parameters that the user may have already configured. The relevant data: the sourcing actor (that determines its region and the corresponding EIC code), the consideration of boundary nodes (and associated tie flows) as AC or DC. Also, the user can provide some of the parameters explicitly, if needed. As an example, including the final call to CGMES export:
+
+```Java
+Properties exportParams = new Properties();
+exportParams.put(CgmesImport.BOUNDARY_LOCATION, "....");
+exportParams.put(CgmesExport.NAMING_STRATEGY, NamingStrategyFactory.CGMES);
+
+new CgmesExport().createDefaultControlAreaInterchange(network, exportParams);
+network.write("CGMES", exportParams, outputPath);
+```
+
+
+
+
 ### Refactor grouped queries
 
 Methods removed from `CgmesModel`:
