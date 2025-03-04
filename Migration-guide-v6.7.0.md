@@ -189,6 +189,16 @@ Custom IIDM implementation maintainers should add the following methods:
 ## Inconsistent voltage thresholds in standByAutomaton
 Custom IIDM implementation maintainers should allow having inconsistent low/high voltages in the `StandbyAutomaton` extension (which is an extension on `StaticVarCompensator`) when "standBy" is false. In this case, setting "standBy" to true should then throw an exception.
 
+## Reactive capability curves
+ReactiveCapabilityCurve API has been modified, introducing two methods :
+- `getMinQ(double p, boolean extrapolateReactiveLimitSlope)`
+- `getMaxQ(double p, boolean extrapolateReactiveLimitSlope)`
+
+(When `extrapolateReactiveLimitSlope = false` the behavior is the same as existing `getMinQ(p)` and `getMaxQ(p)`.)
+
+These new methods must be implemented by custom IIDM implementations.
+
+A new utility method, `ReactiveCapabilityCurveUtil.extrapolateReactiveLimitsSlope(...)`, which computes a point outside [minQ ; maxQ], was added to help you to implement the new API methods.
 
 
 <br/>
