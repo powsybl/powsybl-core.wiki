@@ -104,6 +104,22 @@ Also, in `CgmesModel`, the following methods have been renamed for more consiste
 - `phaseTapChangerTablesPoints()` into `phaseTapChangerTablePoints()`
 
 
+
+### `CgmesNamespace.Cim` interface refactoring
+
+If you are calling one of the following methods of `CgmesNamespace.Cim`, you must replace it by:
+| Previously | Now |
+| --- | --- |
+| `getLimitTypeAttributeName()` | `getLimitTypeAttributeName()` <br/> in `OperationalLimitTypeEq` class <br/> of `com.powsybl.cgmes.conversion.export.elements` package |
+| `getLimitKindClassName()` | `getLimitKindClassName()` <br/> in `OperationalLimitTypeEq` class <br/> of `com.powsybl.cgmes.conversion.export.elements` package |
+| `getLimitValueAttributeName()` | `getLimitValueAttributeName()` <br/> in `LoadingLimitEq` class <br/> of `com.powsybl.cgmes.conversion.export.elements` package |
+| `writeConnectivityNodes()` | `getVersion() == 100` |
+| `writeGeneratingUnitInitialP()` | `getVersion() == 16` |
+| `writeLimitInfiniteDuration()` | `getVersion() == 100` |
+| `writeTculControlMode()` | `getVersion() <= 16` |
+
+
+
 ### Unit tests refactoring
 
 The following methods of `CgmesConformity1ModifiedCatalog`, were removed:
