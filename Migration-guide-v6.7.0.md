@@ -185,6 +185,41 @@ This is not really a breaking change, but the behavior of some `NetworkModificat
 - `ShuntCompensatorModification`
 
 
+## Groovy scripts
+### GroovyScriptExtension.load change
+Classes implementing GroovyScriptExtension have to change their method `void load(Binding binding, ComputationManager computationManager)` to `void load(Binding binding, Map<Class<?>, Object> contextObjects)`
+If the `computationManager` was used inside, it now has to be found in the map.
+See for example how the LoadFlowGroovyScriptExtension changes from:
+```groovy
+   @Override
+    void load(Binding binding, ComputationManager computationManager) {
+        binding.loadFlow = { Network network, LoadFlowParameters parameters = this.parameters ->
+            LoadFlow.run(network, network.getVariantManager().getWorkingVariantId(), computationManager, parameters)
+        }
+        binding.loadflow = { Network network, LoadFlowParameters parameters = this.parameters ->
+            LoadFlow.run(network, network.getVariantManager().getWorkingVariantId(), computationManager, parameters)
+        }
+    }
+```
+to:
+```groovy
+    @Override
+    void load(Binding binding, Map<Class<?>, Object> contextObjects) {
+        if (contextObjects.keySet().contains(ComputationManager.class)) {
+            ComputationManager computationManager = contextObjects.get(ComputationManager.class) as ComputationManager
+
+            binding.loadFlow = { Network network, LoadFlowParameters parameters = this.parameters ->
+                LoadFlow.run(network, network.getVariantManager().getWorkingVariantId(), computationManager, parameters)
+            }
+            binding.loadflow = { Network network, LoadFlowParameters parameters = this.parameters ->
+                LoadFlow.run(network, network.getVariantManager().getWorkingVariantId(), computationManager, parameters)
+            }
+        }
+    }
+```
+
+
+
 
 
 
