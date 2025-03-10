@@ -145,6 +145,13 @@ They were used for unit testing, but they relied on big CGMES files ; this slowe
 
 Users which added their own implementation of `TreeDataReader` (for instance for a custom serialization format) need to rename the `skipChildNodes` method into `skipNode`. They also need to take care of skipping the whole node in this method, and not only skipping the children nodes.
 
+### ReportNode timestamp feature
+Timestamps can not be automatically added on a whole `ReportNode` tree.
+If timestamp is needed on a specific `ReportNode`, the user has to add it explicitly with a call to `withTimestamp()` or `withTimestamp(pattern)`, and to refer to it in the message template if it should be displayed to the end user.
+
+The `TimestampPattern` and the `Locale` used are specified at the construction of the root `ReportNode`, but separately. Hence, you need to replace the use of `withTimestampPattern(String pattern, Locale locale)` with `withDefaultTimestampPattern(String pattern).withLocale(Locale locale)`.
+Finally, you should replace the use of `withTimestampPattern(String pattern)` with `withDefaultTimestampPattern(String pattern)`.
+
 ## Time series
 ### Time series in nanoseconds
 
