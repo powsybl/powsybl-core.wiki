@@ -226,7 +226,15 @@ to:
 ```
 
 
+## Load flow
+### LoadFlowProvider parameters
 
+Anyone who created a `LoadFlowProvider` implementation must add to their implementation a new method that updates an existing specific parameters extension using the information found in the PlatformConfig provided:
+```java
+void updateSpecificParameters(Extension<LoadFlowParameters> extension, PlatformConfig config)
+```
+
+You can get inspiration from [powsybl/powsybl-open-loadflow#1176](https://github.com/powsybl/powsybl-open-loadflow/pull/1176).
 
 
 
