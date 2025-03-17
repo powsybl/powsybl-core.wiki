@@ -236,6 +236,11 @@ void updateSpecificParameters(Extension<LoadFlowParameters> extension, PlatformC
 
 You can get inspiration from [powsybl/powsybl-open-loadflow#1176](https://github.com/powsybl/powsybl-open-loadflow/pull/1176).
 
+### Balance type `PROPORTIONAL_TO_REMAINING_MARGIN` behavior
+If you are a load flow model **maintainer**, you should implement the following change of behavior in your model:
+- In the previous versions, when using `PROPORTIONAL_TO_REMAINING_MARGIN` balance type, participation factor of a generator was proportional to the difference `maxP - tartgetP`, even if the power distribution needs to reduce `targetP`.
+- Starting from this release, the factor depends on the sign of the mismatch that is distributed. If it is positive, behavior stays the same. If it is negative, participation factor is proportional to the difference `targetP - minP`.
+
 
 
 <br/>
