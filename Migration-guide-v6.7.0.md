@@ -78,6 +78,20 @@ new CgmesExport().createDefaultControlAreaInterchange(network, exportParams);
 network.write("CGMES", exportParams, outputPath);
 ```
 
+### Mixed topology export
+In case of a network with mixed topology, that is with some `VoltageLevel` in `node/breaker` topology kind and some other `VoltageLevel` in `bus/breaker` topology kind, the CGMES export was always a `NODE_BREAKER` one in the previous PowSyBl versions.
+
+The export is now a `BUS_BRANCH` one if the CIM version for export is 16 (default value).
+
+In order to restore a `NODE_BREAKER` export for a mixed-topology network, one has to set the TOPOLOGY_KIND CgmesExport parameter as follows:
+``` java
+Network network = ...;
+
+// Export to CGMES as node-breaker
+Properties exportParameters = new Properties();
+exportParameters.put(CgmesExport.TOPOLOGY_KIND, "NODE_BREAKER");
+network.write("CGMES", exportParameters, Path.of("cgmes_file")); 
+```
 
 
 
