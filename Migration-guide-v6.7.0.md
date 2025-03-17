@@ -306,8 +306,4 @@ Since time is now managed by using `Instant` instead of `long` variables, a few 
 | `StringPoint` | `public StringPoint(int index, long time, String value)` | `public StringPoint(int index, Instant instant, String value)`|
 
 
-<br/>
-
-
-# ![Test Data Change](https://img.shields.io/badge/-Test%20Data%20Change-c98e00.svg) Changes in the test data 
 
