@@ -309,6 +309,12 @@ A new utility method, `ReactiveCapabilityCurveUtil.extrapolateReactiveLimitsSlop
 
 # ![Deprecated](https://img.shields.io/badge/-Deprecated-blue.svg) Deprecated methods
 
+## Report node methods deprecation
+The following method is now deprecated:
+`ReportNodeAdderOrBuilder.withMessageTemplate(String key, String messageTemplate)`.
+
+Consider migrating to ReportNode API V3 and using `ReportNodeAdderOrBuilder.withMessageTemplate(String key)` instead.
+
 ## Time series methods deprecation
 
 Since time is now managed by using `Instant` instead of `long` variables, a few methods have been deprecated and will be removed in a future release:
