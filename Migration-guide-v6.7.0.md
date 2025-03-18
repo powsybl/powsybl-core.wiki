@@ -159,6 +159,25 @@ They were used for unit testing, but they relied on big CGMES files ; this slowe
 
 Users which added their own implementation of `TreeDataReader` (for instance for a custom serialization format) need to rename the `skipChildNodes` method into `skipNode`. They also need to take care of skipping the whole node in this method, and not only skipping the children nodes.
 
+
+### Report node V3 for i18n
+The third version of the report node API introduces a mechanism for internationalizing messages (i18n).
+
+#### For all users
+When creating a new `ReportNode` root, the i18n bundles should be loaded. You can either:
+  - Use the new `ReportNode.newRootReportNode().withResourceBundles(String... bundleBaseNames)` method, if you want to use specific bundles,
+  - Or call `ReportNode.newRootReportNode().withAllResourceBundlesFromClasspath()`, if you want to use all the bundles present in your classpath.
+
+#### If you add your own messages
+First of all, take a look at the [user documentation](https://powsybl.readthedocs.io/projects/powsybl-core/en/v6.7.0-rc1/user/functional_logs/i18n.html) to have a big picture of the functionality and at its good practices.
+
+Then, you can apply the following migration steps:
+- All the message templates (see your calls to `ReportNodeBuilder#withMessageTemplate(key, messageTemplate)`) should be moved to a single ResourceBundle for each repository. Scripts which help doing the extraction were added to [powsybl-dev-tools](https://github.com/powsybl/powsybl-dev-tools/tree/main/scripts/reportNode).
+- Replace calls to `withMessageTemplate(key, messageTemplate)` with calls to `withMessageTemplate(key)`.
+- To make your resource bundle easily available to the user, please add an implementation of `ReportResourceBundle` marked as a service (you can take inspiration from the [`powsybl-core` service](https://github.com/powsybl/powsybl-core/blob/v6.7.0-RC1/commons/src/main/java/com/powsybl/commons/report/PowsyblCoreReportResourceBundle.java).
+- Finally, for the other PowSyBl repositories, translation into french is expected - please request for help if needed!
+
+
 ### ReportNode timestamp feature
 Timestamps can not be automatically added on a whole `ReportNode` tree.
 If timestamp is needed on a specific `ReportNode`, the user has to add it explicitly with a call to `withTimestamp()` or `withTimestamp(pattern)`, and to refer to it in the message template if it should be displayed to the end user.
