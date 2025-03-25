@@ -168,7 +168,9 @@ When creating a new `ReportNode` root, the i18n bundles should be loaded. You ca
   - Use the new `ReportNode.newRootReportNode().withResourceBundles(String... bundleBaseNames)` method, if you want to use specific bundles,
   - Or call `ReportNode.newRootReportNode().withAllResourceBundlesFromClasspath()`, if you want to use all the bundles present in your classpath.
 
-#### If you add your own messages
+#### To internationalize your project/library's logs
+_This step is not required for now, but it will be in a future version, when the deprecated `withMessageTemplate(key, messageTemplate)`  will be removed._
+
 First of all, take a look at the [user documentation](https://powsybl.readthedocs.io/projects/powsybl-core/en/v6.7.0-rc1/user/functional_logs/i18n.html) to have a big picture of the functionality and at its good practices.
 
 Then, you can apply the following migration steps:
