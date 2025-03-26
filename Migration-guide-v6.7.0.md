@@ -4,11 +4,13 @@
 ### New UCTE naming strategy
 
 If you have a custom UCTE naming strategy (i.e. a class implementing `com.powsybl.ucte.converter.NamingStrategy`), you should implement the following method:
+
 - `void initializeNetwork(Network network);`
 
 <br/>
 By default, the "Default" naming strategy is used when exporting a network in UCTE.
 If you want to use the new naming strategy, you should define the following property in your configuration:
+
 - `ucte.export.naming-strategy`: `Counter`
 
 
@@ -165,8 +167,12 @@ The third version of the report node API introduces a mechanism for internationa
 
 #### For all users
 When creating a new `ReportNode` root, the i18n bundles should be loaded. You can either:
-  - Use the new `ReportNode.newRootReportNode().withResourceBundles(String... bundleBaseNames)` method, if you want to use specific bundles,
-  - Or call `ReportNode.newRootReportNode().withAllResourceBundlesFromClasspath()`, if you want to use all the bundles present in your classpath.
+  1. Use the new `ReportNode.newRootReportNode().withResourceBundles(String... bundleBaseNames)` method, if you want to use specific bundles,
+  2. Or call `ReportNode.newRootReportNode().withAllResourceBundlesFromClasspath()`, if you want to use all the bundles present in your classpath.
+
+If you choose to specify the bundle names (first option), you have to use the following names for `powsybl-core` messages:
+ - `PowsyblCoreReportResourceBundle.BASE_NAME` for the production messages;
+ - `PowsyblCoreTestReportResourceBundle.TEST_BASE_NAME` for the test messages;
 
 #### To internationalize your project/library's logs
 _This step is not required for now, but it will be in a future version, when the deprecated `withMessageTemplate(key, messageTemplate)`  will be removed._
