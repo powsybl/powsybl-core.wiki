@@ -183,6 +183,7 @@ Then, you can apply the following migration steps:
 - All the message templates (see your calls to `ReportNodeBuilder#withMessageTemplate(key, messageTemplate)`) should be moved to a single ResourceBundle for each repository. Scripts which help doing the extraction were added to [powsybl-dev-tools](https://github.com/powsybl/powsybl-dev-tools/tree/main/scripts/reportNode).
 - Replace calls to `withMessageTemplate(key, messageTemplate)` with calls to `withMessageTemplate(key)`.
 - To make your resource bundle easily available to the user, please add an implementation of `ReportResourceBundle` marked as a service (you can take inspiration from the [`powsybl-core` service](https://github.com/powsybl/powsybl-core/blob/v6.7.0-RC1/commons/src/main/java/com/powsybl/commons/report/PowsyblCoreReportResourceBundle.java).
+- If your project use the ["maven-resources-plugin" filtering option](https://maven.apache.org/plugins/maven-resources-plugin/examples/filter.html#filtering), you should consider excluding the i18n resource bundle files from its processing, or some of the defined template variables may be replaced by the maven plugin. This can be achieved by defining a specific resource directory for the files which should be processed.
 - Finally, for the other PowSyBl repositories, translation into french is expected - please request for help if needed!
 
 
