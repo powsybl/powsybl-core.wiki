@@ -340,4 +340,10 @@ Since time is now managed by using `Instant` instead of `long` variables, a few 
 | `StringPoint` | `public StringPoint(int index, long time, String value)` | `public StringPoint(int index, Instant instant, String value)`|
 
 
+## CGMES post processors' methods deprecation (v6.7.1)
 
+If you called one of these methods, you should use their new signatures instead (old signatures are now deprecated):
+- `CgmesAnalogPostProcessor.process(...)`
+- `CgmesDiscretePostProcessor.process(...)`
+
+They both now take a `Map<String, PropertyBag> idToBayBag` instead of a `PropertyBags bays`.
