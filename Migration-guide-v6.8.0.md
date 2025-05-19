@@ -2,6 +2,16 @@
 
 ## Commons
 
+## IIDM
+### New parameter for ValidationUtil.validate
+
+The `boolean throwException` parameter of `ValidationUtil.validate(...)` was replaced by an enum value.
+If you used this method, you can use one of the following values:
+- `ValidationUtil.ActionOnError.THROW_EXCEPTION`: throw an exception if an error is detected - corresponds to older `throwException` = `true`);
+- `ValidationUtil.ActionOnError.LOG_ERROR`: report all the errors in the given reportNode and on the console - corresponds to older `throwException` = `false`);
+- `ValidationUtil.ActionOnError.IGNORE`: ignore all the errors (no exception, no logs and no reports)
+
+
 
 <br/>
 
