@@ -11,6 +11,13 @@ If you used this method, you can use one of the following values:
 - `ValidationUtil.ActionOnError.LOG_ERROR`: report all the errors in the given reportNode and on the console - corresponds to older `throwException` = `false`);
 - `ValidationUtil.ActionOnError.IGNORE`: ignore all the errors (no exception, no logs and no reports)
 
+### Equipments class' removal
+Starting from this release, the `Equipments` class has been removed from iidm API. If you were using `getConnectionInfoInBusBreakerView(Terminal t)`, use the following code instead:
+```java
+connected = t.getBusBreakerView().getBus();
+bus = Optional.ofNullable(t.getBusBreakerView().getBus()).orElse(t.getBusBreakerView().getConnectableBus());
+```
+
 
 
 <br/>
