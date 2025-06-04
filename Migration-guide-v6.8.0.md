@@ -11,6 +11,23 @@ If you used this method, you can use one of the following values:
 - `ValidationUtil.ActionOnError.LOG_ERROR`: report all the errors in the given reportNode and on the console - corresponds to older `throwException` = `false`);
 - `ValidationUtil.ActionOnError.IGNORE`: ignore all the errors (no exception, no logs and no reports)
 
+## Identifiers
+### UTF-16 support in IdWithWildcardsNetworkElementIdentifier
+
+- The JSON serialization of `IdWithWildcardsNetworkElementIdentifier` now contains a `wildcard` attribute. When reading a JSON without this attribute, the default wildcard (`?`) is used.
+- As a consequence, the serializations of the following elements (which can contain a `IdWithWildcardsNetworkElementIdentifier`) are potentially impacted. Their serialization version numbers were increased:
+
+| Category | Element | Previous version | New version |
+| --- | --- | --- | --- |
+| Action list | `ActionList` | `1.1` | `1.2` |
+| Contingency list | `IdentifierContingencyList` | `1.2` | `1.3` |
+| Contingency list | `ListOfContingencyLists` | `1.0` | `1.1` |
+
+:warning: *The JSON serialized version of these elements (action or contingency list) may be not readable with older versions of PowSyBl.*
+
+Also, this change of serialization versions can have an impact on your unit tests (if you use a JSON serialized object as a reference).
+
+
 ## Quality
 ### Equipments class' removal
 Starting from this release, the previously deprecated `Equipments` class has been removed from iidm API. If you were using `getConnectionInfoInBusBreakerView(Terminal t)`, use the following code instead:
