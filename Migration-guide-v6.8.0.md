@@ -45,6 +45,11 @@ bus = Optional.ofNullable(t.getBusBreakerView().getBus()).orElse(t.getBusBreaker
 
 # ![Custom IIDM Impl](https://img.shields.io/badge/Custom%20IIDM%20Impl-8A2BE2.svg) Notice for custom IIDM implementations maintainers
 
+## New method in `ThreeWindingsTransformer`
+Custom IIDM implementation maintainers should implement the following method in their `ThreeWindingsTransformer`'s implementations:
+```java
+Terminal getTerminal(String voltageLevelId);
+```
 
 <br/>
 
