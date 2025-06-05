@@ -27,6 +27,31 @@ If you used this method, you can use one of the following values:
 
 Also, this change of serialization versions can have an impact on your unit tests (if you use a JSON serialized object as a reference).
 
+## CGMES
+### Unit tests refactoring
+
+The following methods of `CgmesConformity1ModifiedCatalog`, were removed:
+- `smallNodeBreakerHvdcDcLine2Inverter1Rectifier2()`
+- `smallNodeBreakerHvdcDcLine2BothConvertersTargetPpcc1inverter2rectifier()`
+- `smallNodeBreakerHvdcDcLine2BothConvertersTargetPpcc1rectifier2inverter()`
+- `smallNodeBreakerHvdcVscReactiveQPcc()`
+- `smallNodeBreakerHvdcNanTargetPpcc()`
+- `smallNodeBreakerHvdcMissingDCLineSegment()`
+- `smallNodeBreakerHvdcMissingAcDcConverters()`
+- `smallNodeBreakerHvdcTwoDcLineSegments()`
+- `smallNodeBreakerHvdcTwoDcLineSegmentsOneTransformer()`
+- `smallNodeBreakerHvdcTwoAcDcConvertersOneDcLineSegments()`
+- `smallNodeBreakerHvdcWithTransformers()`
+- `smallNodeBreakerHvdcWithTwoTransformers()`
+- `smallNodeBreakerHvdcWithDifferentConverterTypes()`
+- `smallNodeBreakerHvdcWithVsCapabilityCurve()`
+- `smallNodeBreakerVscConverterRemotePccTerminal()`
+- `smallNodeBreakerHvdcTwoAcDcConvertersTwoDcLineSegments()`
+- `smallNodeBreakerHvdcTwoAcDcConvertersTwoDcLineSegmentsNoAcConnectionAtOneEnd()`
+
+They were used for unit testing, but they relied on big CGMES files ; this slowed the tests execution. If you still need to use them, you can retrieve the methods at [this URL](https://github.com/powsybl/powsybl-core/blob/v6.7.0/cgmes/cgmes-conformity/src/main/java/com/powsybl/cgmes/conformity/CgmesConformity1ModifiedCatalog.java) and the corresponding CGMES files in [this directory](https://github.com/powsybl/powsybl-core/tree/v6.7.0/cgmes/cgmes-conformity/src/main/resources/conformity-modified/cas-1.1.3-data-4.0.3). 
+
+
 
 ## Quality
 ### Equipments class' removal
