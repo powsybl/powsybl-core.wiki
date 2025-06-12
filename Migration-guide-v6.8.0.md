@@ -28,6 +28,18 @@ If you used this method, you can use one of the following values:
 Also, this change of serialization versions can have an impact on your unit tests (if you use a JSON serialized object as a reference).
 
 ## CGMES
+### Drop support for CIM14
+- CIM 14 CGMES files are not supported anymore. Please use CIM16 (2.4.15) or CIM100 (3.0) files.
+- As a direct consequence, the followings were removed:
+  - `CgmesModel.CIM_14_NAMESPACE`,
+  - `CgmesModel.CIM_14`,
+  - `CgmesOnDataSource.existsCim14()` : now it would have always returned `false`,
+  - `CgmesModel.Cim.hasProfiles()`: now it would have always returned `true`.
+- The `CgmesModel` interface was also modified. The method `modelProfiles` is no longer a default method, meaning that you have now to implement it if you designed your own implementation of the interface.
+- The public constant `CIM_LIST` from the `CgmesNamespace` class has gone from `List.of(CIM_14, CIM_16, CIM_100)` to `List.of(CIM_16, CIM_100)`
+- Deleted CIM14 network files are available in previous releases ( $vX.Y.Z \leq v6.7.0$) if needed.
+
+
 ### Unit tests refactoring
 
 The following methods of `CgmesConformity1ModifiedCatalog`, were removed:
