@@ -11,6 +11,10 @@ If you used this method, you can use one of the following values:
 - `ValidationUtil.ActionOnError.LOG_ERROR`: report all the errors in the given reportNode and on the console - corresponds to older `throwException` = `false`);
 - `ValidationUtil.ActionOnError.IGNORE`: ignore all the errors (no exception, no logs and no reports)
 
+## Contingency
+### Introduction of a ContingencyElementFactory
+Users should replaces calls of `ContingencyElement.of(Identifiable<?> identifiable)` to `ContingencyElementFactory.create(Identifiable<?> identifiable)`
+
 ## Identifiers
 ### UTF-16 support in IdWithWildcardsNetworkElementIdentifier
 
