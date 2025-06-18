@@ -92,6 +92,16 @@ Custom IIDM implementation maintainers should implement the following method in 
 Terminal getTerminal(String voltageLevelId);
 ```
 
+## Properties on OperationalLimitsGroup
+Custom IIDM implementations' maintainers should implement the following methods in their `OperationalLimitsGroup` implementations:
+- `public boolean hasProperty()`
+- `public boolean hasProperty(String key)`
+- `public String getProperty(String key)`
+- `public String getProperty(String key, String defaultValue)`
+- `public String setProperty(String key, String value)`
+- `public boolean removeProperty(String key)`
+- `public Set<String> getPropertyNames()`
+
 <br/>
 
 
