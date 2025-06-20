@@ -3,6 +3,14 @@
 ## Commons
 
 ## IIDM
+### Adaptations for IIDM 1.14
+
+Downstream projects should:
+- Update their classes extending `AbstractVersionableNetworkExtensionSerDe` to add an entry for the new version (1.14) in the first map of the call to `super(...)`;
+- Upgrade the version in their XIIDM / JIIDM unit test files corresponding to the current version:
+  - For ".xiidm" or ".xml" files: replace `xmlns:iidm="http://www.powsybl.org/schema/iidm/1_13"` with `xmlns:iidm="http://www.powsybl.org/schema/iidm/1_14"`;
+  - For ".json" or ".jiidm" files: replace `"version" : "1.13"` with `"version" : "1.14"`.
+
 ### New parameter for ValidationUtil.validate
 
 The `boolean throwException` parameter of `ValidationUtil.validate(...)` was replaced by an enum value.
