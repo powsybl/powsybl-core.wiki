@@ -14,7 +14,8 @@ Welcome to the powsybl-core wiki!
 - `XIIDM` networks have a dedicated version. The different versions are supported since a version of `powsybl-core`. Please find bellow the table of associations:
 
 | **XIIDM version**    | **supported since core version** |
-|:----------------:|:------------------------:|
+|:-------------------:|:------------------------:|
+| _1.14 (next version)_ |   _6.8.0 (next release)_   |
 |       1.13       |          6.4.0           |
 |       1.12       |          6.2.0           |
 |       1.11       |          6.0.0           |
@@ -42,6 +43,7 @@ Welcome to the powsybl-core wiki!
   - [powsybl-core 6.0.0](Migration-guide-v6.0.0)
   
 - Read the latest IIDM/IIDM-XML evolutions
+  - *[IIDM/IIDM-XML/IIDM-JSON 1.14](https://github.com/powsybl/powsybl-core/wiki/IIDM-%E2%80%90-XIIDM-%E2%80%90-JIIDM-1.14-evolutions) (next release)*
   - [IIDM/IIDM-XML/IIDM-JSON 1.13](https://github.com/powsybl/powsybl-core/wiki/IIDM-%E2%80%90-XIIDM-%E2%80%90-JIIDM-1.13-evolutions)
   - *[IIDM/IIDM-XML/IIDM-JSON 1.12](https://github.com/powsybl/powsybl-core/wiki/IIDM-%E2%80%90-XIIDM-%E2%80%90-JIIDM-1.12-evolutions) (in progress)*
   - [IIDM/IIDM-XML 1.11](https://github.com/powsybl/powsybl-core/wiki/IIDM-&-XIIDM-1.11-evolutions)
