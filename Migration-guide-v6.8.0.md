@@ -51,6 +51,18 @@ Also, this change of serialization versions can have an impact on your unit test
 - The public constant `CIM_LIST` from the `CgmesNamespace` class has gone from `List.of(CIM_14, CIM_16, CIM_100)` to `List.of(CIM_16, CIM_100)`
 - Deleted CIM14 network files are available in previous releases ( $vX.Y.Z \leq v6.7.0$) if needed.
 
+### New DC conversion
+
+- The `CgmesModel` interface has been modified with:
+  - 2 additions:
+    * `PropertyBags dcSwitches()`
+    * `PropertyBags dcGrounds()`
+  - 1 deletion:
+    * `CgmesDcTerminal dcTerminal(String dcTerminalId)`
+
+- Context.getDc() was removed.
+
+- The `com.powsybl.cgmes.conversion.elements.hvdc` package was removed and replaced by a new `com.powsybl.cgmes.conversion.elements.dc` package.
 
 ### Unit tests refactoring
 
