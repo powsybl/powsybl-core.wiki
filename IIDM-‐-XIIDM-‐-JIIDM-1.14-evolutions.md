@@ -30,3 +30,14 @@ assertAll(
         () -> assertEquals(Set.of(), group.getPropertyNames()),
         () -> assertNull(group.getProperty(property1)));
 ```
+
+## Load tap changing capabilities on phase tap changers
+
+- Both `iidm:PhaseTapChanger`-s and `iidm:RatioTapChanger`-s have a `loadTapChangingCapabilities` attribute, indicating if tap position can be changed while the transformer is carrying current.
+- The `TapChanger.regulating` status can be enabled **only if** `TapChanger.loadTapChangingCapabilities` is true.
+- Backward compatibility for serialized iIDM in previous (iIDM <= v1.13) versions:
+  - Phase Tap Changers are all assumed to be with `loadTapChangingCapabilities` set to true.
+  - Ratio Tap Changers having `loadTapChangingCapabilities` set to false and regulating set to true are imported with regulating set to false.
+
+CGMES use case: the corresponding flag in CIM is `cim:TapChanger.ltcFlag`, which exists then for both `cim:RatioTapChanger` and `cim:PhaseTapChanger`.
+
