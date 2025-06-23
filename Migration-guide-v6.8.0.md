@@ -3,13 +3,25 @@
 ## Commons
 
 ## IIDM
-### Adaptations for IIDM 1.14
+### IIDM 1.14
+#### Adaptations for IIDM 1.14
 
 Downstream projects should:
 - Update their classes extending `AbstractVersionableNetworkExtensionSerDe` to add an entry for the new version (1.14) in the first map of the call to `super(...)`;
 - Upgrade the version in their XIIDM / JIIDM unit test files corresponding to the current version:
   - For ".xiidm" or ".xml" files: replace `xmlns:iidm="http://www.powsybl.org/schema/iidm/1_13"` with `xmlns:iidm="http://www.powsybl.org/schema/iidm/1_14"`;
   - For ".json" or ".jiidm" files: replace `"version" : "1.13"` with `"version" : "1.14"`.
+
+#### LoadTapChangingCapabilities for phase tap changers
+
+Importer of other grid formats such as CGMES, UCTE-DEF, PSS/E etc. must ensure that regulation is enabled only on TapChangers with `loadTapChangingCapabilities` set to true.
+
+Network simulators implementing simulation of ratio or tap phase tap control do not need to check the `loadTapChangingCapabilities` status anymore, since iIDM validation ensures regulation can be enabled only for tap changers with on load tap changing capability.
+
+For backward compatibility of existing external code, PhaseTapChangerAdder assumes a default value of `true` (unlike RatioTapChangerAdder in which default is false).
+
+`ValidationUtil.checkPhaseTapChangerRegulation(...)` now takes an additional `boolean loadTapChangingCapabilities` parameter.
+
 
 ### New parameter for ValidationUtil.validate
 
@@ -18,6 +30,9 @@ If you used this method, you can use one of the following values:
 - `ValidationUtil.ActionOnError.THROW_EXCEPTION`: throw an exception if an error is detected - corresponds to older `throwException` = `true`);
 - `ValidationUtil.ActionOnError.LOG_ERROR`: report all the errors in the given reportNode and on the console - corresponds to older `throwException` = `false`);
 - `ValidationUtil.ActionOnError.IGNORE`: ignore all the errors (no exception, no logs and no reports)
+
+
+
 
 ## Contingency
 ### Introduction of a ContingencyElementFactory
@@ -121,6 +136,14 @@ Custom IIDM implementations' maintainers should implement the following methods 
 - `public String setProperty(String key, String value)`
 - `public boolean removeProperty(String key)`
 - `public Set<String> getPropertyNames()`
+
+## New methods for phase tap changers
+Custom IIDM implementations' maintainers should implement the following methods:
+- In `PhaseTapChanger`'s implementations (noted as `C` below):
+  - `C setLoadTapChangingCapabilities(boolean loadTapChangingCapabilities)`
+  - `boolean hasLoadTapChangingCapabilities()`
+- In `PhaseTapChangeAdder`'s implementations (noted as `S` below):
+  - `S setLoadTapChangingCapabilities(boolean loadTapChangingCapabilities)`
 
 <br/>
 
