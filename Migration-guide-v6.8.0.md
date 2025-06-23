@@ -22,6 +22,16 @@ For backward compatibility of existing external code, PhaseTapChangerAdder assum
 
 `ValidationUtil.checkPhaseTapChangerRegulation(...)` now takes an additional `boolean loadTapChangingCapabilities` parameter.
 
+#### Phase tap changers' FIXED_TAP regulation mode removal
+Phase tap changer regulation mode `RegulationMode.FIXED_TAP` was removed.
+
+Retro compatibility exists to still handle older IIDM versioned files (<1.14) with FIXED_TAP mode. The mode in IIDM will then be CURRENT_LIMITER with regulating=false so an import/export round trip with FIXED_TAP regulation mode at the beginning will fail but functionnally there should be no impact.
+
+If you used `FIXED_TAP` mode:
+- to disable the regulation on an already existing phase tap changer, you should call `phaseTapChanger.setRegulating(false)` instead.
+- to initialize a phase tap changer, you should set regulating to false, and use another regulation mode (default one is `CURRENT_LIMITER`).
+
+
 
 ### New parameter for ValidationUtil.validate
 
@@ -144,6 +154,10 @@ Custom IIDM implementations' maintainers should implement the following methods:
   - `boolean hasLoadTapChangingCapabilities()`
 - In `PhaseTapChangeAdder`'s implementations (noted as `S` below):
   - `S setLoadTapChangingCapabilities(boolean loadTapChangingCapabilities)`
+
+## New default regulation mode for phase tap changers
+Custom IIDM implementations' maintainers should change the default `regulationMode` value to `CURRENT_LIMITER` in their `PhaseTapChangerAdder`'s implementations.
+
 
 <br/>
 
