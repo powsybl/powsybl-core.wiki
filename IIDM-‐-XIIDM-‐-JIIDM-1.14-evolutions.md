@@ -41,3 +41,12 @@ assertAll(
 
 CGMES use case: the corresponding flag in CIM is `cim:TapChanger.ltcFlag`, which exists then for both `cim:RatioTapChanger` and `cim:PhaseTapChanger`.
 
+
+## Phase tap changers' FIXED_TAP regulation mode removal
+Having a phase tap changer in a `FIXED_TAP` regulation mode is similar to having a non-regulating `PhaseTapChanger`. This non-regulating status is already represented with the `regulating` boolean. Therefore this mode induces confusion in the possible combinations of the (`regulationMode`, `regulating`) attributes couples.
+
+Starting from this version, a `PhaseTapChanger` regulation mode can only be set among the two following ones: `CURRENT_LIMITER`, `ACTIVE_POWER_CONTROL`. The mode is required in `STEADY_STATE_HYPOTHESIS` validation level, and having an empty mode is only allowed in `EQUIPMENT` validation level.
+
+To assure the retro-compatibility on previous IIDM versions, when a phase tap changer is imported with a `FIXED_TAP` regulation mode, a warning message is logged, the regulation mode is set to the default value (`CURRENT_LIMITER`) and `regulating` is set to `false`.
+
+
