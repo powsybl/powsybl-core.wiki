@@ -49,4 +49,10 @@ Starting from this version, a `PhaseTapChanger` regulation mode can only be set 
 
 To assure the retro-compatibility on previous IIDM versions, when a phase tap changer is imported with a `FIXED_TAP` regulation mode, a warning message is logged, the regulation mode is set to the default value (`CURRENT_LIMITER`) and `regulating` is set to `false`.
 
+## Static var compensator regulation
+Starting from this version, a new `regulating` flag is available on static var compensators. It allows to switch from regulating to non-regulating without losing information about the regulation mode defined for the SVC (previously, to disable regulation, you would have to change the regulation mode to `OFF`).
+As a consequence, regulation mode `OFF` is removed.
 
+The default regulation mode value is set to `VOLTAGE` if none is given in the first place.
+
+To assure the retro-compatibility on previous IIDM versions, when a SVC is imported with a `OFF` regulation mode, the regulation mode is set to the default value (`VOLTAGE`) and `regulating` is set to `false`.
