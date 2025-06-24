@@ -31,6 +31,16 @@ If you used `FIXED_TAP` mode:
 - to disable the regulation on an already existing phase tap changer, you should call `phaseTapChanger.setRegulating(false)` instead.
 - to initialize a phase tap changer, you should set regulating to false, and use another regulation mode (default one is `CURRENT_LIMITER`).
 
+#### Flag to enable static var compensator regulation
+`RegulationMode.OFF` was removed. If you used it:
+- to disable the regulation on an already existing StaticVarCompensator, you should call `svc.setRegulating(false)` instead and set the regulationMode to `VOLTAGE` or `REACTIVE_POWER`.
+- to initialize a StaticVarCompensator, you should set `regulating` to `false`, and use another regulation mode (default one is `VOLTAGE`).
+
+Globally:
+- in a check, you should now use `svc.isRegulating()`
+- when creating a StaticVarCompensator, it is now mandatory to explicitly set the `regulating` attribute. If not the validation will fail.
+-  if you want to set regulating to `true` then you should set its regulating set point (reactive power or voltage setpoint) and its consequently `RegulationMode` **before** setting the regulating value as some controls are made to check that the regulation is correctly set before activating the regulation.
+
 
 
 ### New parameter for ValidationUtil.validate
@@ -157,6 +167,22 @@ Custom IIDM implementations' maintainers should implement the following methods:
 
 ## New default regulation mode for phase tap changers
 Custom IIDM implementations' maintainers should change the default `regulationMode` value to `CURRENT_LIMITER` in their `PhaseTapChangerAdder`'s implementations.
+
+## SVC regulation changes
+Custom IIDM implementations' maintainers should implement the following methods:
+- in `StaticVarCompensator`'s implementations:
+  - `boolean isRegulating()`
+  - `StaticVarCompensator setRegulating(boolean regulating)`
+- in `StaticVarCompensatorAdder`'s implementations:
+  - `StaticVarCompensatorAdder setRegulating(boolean regulating)`
+
+In their `StaticVarCompensatorAdder` implementations, they should set:
+- `regulating` to false when it is `null` in `EQUIPMENT` level;
+- `regulationMode` to `VOLTAGE` when it is `null`.
+
+In their `RegulatingPoint` implementations, they should:
+- have `regulating` depending on the variant;
+- initialize `regulating` to `VOLTAGE` by default.
 
 
 <br/>
