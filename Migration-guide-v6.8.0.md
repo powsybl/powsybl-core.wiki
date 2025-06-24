@@ -41,6 +41,23 @@ Globally:
 - when creating a StaticVarCompensator, it is now mandatory to explicitly set the `regulating` attribute. If not the validation will fail.
 -  if you want to set regulating to `true` then you should set its regulating set point (reactive power or voltage setpoint) and its consequently `RegulationMode` **before** setting the regulating value as some controls are made to check that the regulation is correctly set before activating the regulation.
 
+#### Solved values
+Loadflow runs compute the tap positions of tap changers and the section counts of compensators. But with the previous IIDM versions, the loadflow models replaced the original values with the resulting values. This was a problem because running another loadflow on the same network may give different results.
+To avoid this, new attributes were introduced in IIDM v1.14:
+- `TapChanger.getSolvedTapPosition()`
+- `ShuntCompensator.getSolvedSectionCount()`
+
+New methods were also introduced to replace the original values with the solved values, **if they have a value**:
+* `Networks.applySolvedValues(Network network)`: perform the replacement on a whole network:
+  * For transformers: copy `solvedTapPosition` in `tapPosition`.
+  * For shunt compensators: copy `solvedSectionCount` in `sectionCount`.
+  * For batteries: copy terminal's `p` and `q` respectively in `targetP` and `targetQ`.
+  * For generators: copy terminal's `p` and `q` respectively in `targetP` and `targetQ` and bus' `v` in `targetV`.
+  * For dangling lines: copy terminal's `p` and `q` respectively in `targetP` and `targetQ` and bus' `v` in `targetV`.
+  * For loads: copy terminal's `p` and `q` respectively in `p0` and `q0`.
+* `applySolvedValues` on all these network elements, if you want to copy only the solved values for a single network element.
+
+Since all loadflow models may not support
 
 
 ### New parameter for ValidationUtil.validate
