@@ -58,7 +58,7 @@ New methods were also introduced to replace the original values with the solved 
 * `applySolvedValues` on all these network elements, if you want to copy only the solved values for a single network element.
 * `applySolvedTapPositionAndSolvedSectionCount(Network network)`: perform the replacement on the whole network, but only for `solvedTapPosition` (for transformers) and `solvedSectionCount` (for shunt compensators) fields.
 
-Since all loadflow models may not (already) support these new fields, if you want to keep the same behavior as previously, you just have to call `applySolvedTapPositionAndSolvedSectionCount(Network network)` after your loadflow runs.
+As not all load flow models may support these new fields, if you want to maintain the same behaviour as before, simply call the `applySolvedTapPositionAndSolvedSectionCount(Network network)` method after your load flow has run.
 
 
 ### New parameter for ValidationUtil.validate
