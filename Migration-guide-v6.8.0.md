@@ -56,8 +56,9 @@ New methods were also introduced to replace the original values with the solved 
   * For dangling lines: copy terminal's `p` and `q` respectively in `targetP` and `targetQ` and bus' `v` in `targetV`.
   * For loads: copy terminal's `p` and `q` respectively in `p0` and `q0`.
 * `applySolvedValues` on all these network elements, if you want to copy only the solved values for a single network element.
+* `applySolvedTapPositionAndSolvedSectionCount(Network network)`: perform the replacement on the whole network, but only for `solvedTapPosition` (for transformers) and `solvedSectionCount` (for shunt compensators) fields.
 
-Since all loadflow models may not support
+Since all loadflow models may not (already) support these new fields, if you want to keep the same behavior as previously, you just have to call `applySolvedTapPositionAndSolvedSectionCount(Network network)` after your loadflow runs.
 
 
 ### New parameter for ValidationUtil.validate
