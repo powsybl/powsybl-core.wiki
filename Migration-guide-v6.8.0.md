@@ -184,6 +184,16 @@ In their `RegulatingPoint` implementations, they should:
 - have `regulating` depending on the variant;
 - initialize `regulating` to `VOLTAGE` by default.
 
+## Solved section count on shunt compensator
+
+Custom IIDM implementations' maintainers should implement the following methods:
+- in their `ShuntCompensator`'s implementations:
+  - `Integer getSolvedSectionCount()`
+  - `ShuntCompensator setSolvedSectionCount(int solvedSectionCount)`
+  - `ShuntCompensator unsetSolvedSectionCount()`
+- in their `ShuntCompensatorAdder`'s implementations:
+  - `ShuntCompensatorAdder setSolvedSectionCount(Integer solvedSectionCount)`
+
 
 <br/>
 
