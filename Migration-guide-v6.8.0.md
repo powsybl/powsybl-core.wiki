@@ -52,8 +52,8 @@ New methods were also introduced to replace the original values with the solved 
   * For transformers: copy `solvedTapPosition` in `tapPosition`.
   * For shunt compensators: copy `solvedSectionCount` in `sectionCount`.
   * For batteries: copy terminal's `p` and `q` respectively in `targetP` and `targetQ`.
-  * For generators: copy terminal's `p` and `q` respectively in `targetP` and `targetQ` and bus' `v` in `targetV`.
-  * For dangling lines: copy terminal's `p` and `q` respectively in `targetP` and `targetQ` and bus' `v` in `targetV`.
+  * For generators: copy terminal's `p` and `q` respectively in `targetP` and `targetQ`, and bus' `v` in `targetV`.
+  * For dangling lines: copy terminal's `p` and `q` respectively in `targetP` and `targetQ`, and bus' `v` in `targetV`.
   * For loads: copy terminal's `p` and `q` respectively in `p0` and `q0`.
 * `applySolvedValues` on all these network elements, if you want to copy only the solved values for a single network element.
 * `applySolvedTapPositionAndSolvedSectionCount(Network network)`: perform the replacement on the whole network, but only for `solvedTapPosition` (for transformers) and `solvedSectionCount` (for shunt compensators) fields.
