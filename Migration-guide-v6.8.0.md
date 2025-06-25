@@ -212,6 +212,17 @@ Custom IIDM implementations' maintainers should implement the following methods:
 - in their `ShuntCompensatorAdder`'s implementations:
   - `ShuntCompensatorAdder setSolvedSectionCount(Integer solvedSectionCount)`
 
+## Solved tap position on tap changer
+
+Custom IIDM implementations' maintainers should implement the following methods:
+- in their `TapChanger`'s implementations:
+  - `Integer getSolvedTapPosition()`
+  - `C setSolvedTapPosition(int solvedTapPosition)`
+  - `C unsetSolvedTapPosition()`
+  - `S getSolvedCurrentStep();`
+- in their `TapChangerAdder`'s implementations:
+  - `S setSolvedTapPosition(Integer solvedTapPosition)`
+
 
 <br/>
 
