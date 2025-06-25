@@ -65,3 +65,17 @@ To avoid this, new attributes were introduced in IIDM v1.14:
 
 New methods were also introduced to replace the original values with the solved values.  
 See [powsybl-core 6.8.0 migration guide](https://github.com/powsybl/powsybl-core/wiki/Migration-guide-v6.8.0#solved-values) for more details.
+
+
+<br/>
+<br/>
+
+## Detailed DC model (beta)
+**:warning: Disclamer: This feature is currently in beta version**:
+- Future releases will enhance this model with support for DC topology processing and serialization/deserialization.
+- These improvements will introduce breaking changes and will not be backward compatible.
+
+Currently, this model is only available in the iIDM representation (and not in the serialization formats).
+
+See the documentation [here](https://powsybl.readthedocs.io/projects/powsybl-core/en/stable/grid_model/network_subnetwork.html#dc-equipments) for details.
+
