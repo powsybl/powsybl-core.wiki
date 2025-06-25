@@ -56,3 +56,12 @@ As a consequence, regulation mode `OFF` is removed.
 The default regulation mode value is set to `VOLTAGE` if none is given in the first place.
 
 To assure the retro-compatibility on previous IIDM versions, when a SVC is imported with a `OFF` regulation mode, the regulation mode is set to the default value (`VOLTAGE`) and `regulating` is set to `false`.
+
+## Solved values
+Load flow runs compute the tap positions of tap changers and the section counts of compensators. But with the previous IIDM versions, the load flow models replaced the original values with the resulting values. This was a problem because running another load flow on the same network may give different results.
+To avoid this, new attributes were introduced in IIDM v1.14:
+- `TapChanger.getSolvedTapPosition()`
+- `ShuntCompensator.getSolvedSectionCount()`
+
+New methods were also introduced to replace the original values with the solved values.  
+See [powsybl-core 6.8.0 migration guide](https://github.com/powsybl/powsybl-core/wiki/Migration-guide-v6.8.0#solved-values) for more details.
