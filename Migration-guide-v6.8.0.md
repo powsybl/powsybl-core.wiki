@@ -175,17 +175,6 @@ Custom IIDM implementations' maintainers should implement the following methods 
 - `public boolean removeProperty(String key)`
 - `public Set<String> getPropertyNames()`
 
-## New methods for phase tap changers
-Custom IIDM implementations' maintainers should implement the following methods:
-- In `PhaseTapChanger`'s implementations (noted as `C` below):
-  - `C setLoadTapChangingCapabilities(boolean loadTapChangingCapabilities)`
-  - `boolean hasLoadTapChangingCapabilities()`
-- In `PhaseTapChangeAdder`'s implementations (noted as `S` below):
-  - `S setLoadTapChangingCapabilities(boolean loadTapChangingCapabilities)`
-
-## New default regulation mode for phase tap changers
-Custom IIDM implementations' maintainers should change the default `regulationMode` value to `CURRENT_LIMITER` in their `PhaseTapChangerAdder`'s implementations.
-
 ## SVC regulation changes
 Custom IIDM implementations' maintainers should implement the following methods:
 - in `StaticVarCompensator`'s implementations:
@@ -202,7 +191,7 @@ In their `RegulatingPoint` implementations, they should:
 - have `regulating` depending on the variant;
 - initialize `regulating` to `VOLTAGE` by default.
 
-## Solved section count on shunt compensator
+## Solved section count on shunt compensators
 
 Custom IIDM implementations' maintainers should implement the following methods:
 - in their `ShuntCompensator`'s implementations:
@@ -212,7 +201,18 @@ Custom IIDM implementations' maintainers should implement the following methods:
 - in their `ShuntCompensatorAdder`'s implementations:
   - `ShuntCompensatorAdder setSolvedSectionCount(Integer solvedSectionCount)`
 
-## Solved tap position on tap changer
+## Load tap changing capabilities methods for phase tap changers
+Custom IIDM implementations' maintainers should implement the following methods:
+- In `PhaseTapChanger`'s implementations (noted as `C` below):
+  - `C setLoadTapChangingCapabilities(boolean loadTapChangingCapabilities)`
+  - `boolean hasLoadTapChangingCapabilities()`
+- In `PhaseTapChangeAdder`'s implementations (noted as `S` below):
+  - `S setLoadTapChangingCapabilities(boolean loadTapChangingCapabilities)`
+
+## New default regulation mode for phase tap changers
+Custom IIDM implementations' maintainers should change the default `regulationMode` value to `CURRENT_LIMITER` in their `PhaseTapChangerAdder`'s implementations.
+
+## Solved tap position on tap changers
 
 Custom IIDM implementations' maintainers should implement the following methods:
 - in their `TapChanger`'s implementations:
