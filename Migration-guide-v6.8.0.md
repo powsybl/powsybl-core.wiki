@@ -224,6 +224,67 @@ Custom IIDM implementations' maintainers should implement the following methods:
   - `S setSolvedTapPosition(Integer solvedTapPosition)`
 
 
+## Detailed DC model
+
+If you defined your own IIDM implementation, you should implement the following methods:
+
+- in your `Network` implementations:
+  - DcNode
+    - `DcNodeAdder newDcNode()`
+    - `Iterable<DcNode> getDcNodes()`
+    - `Stream<DcNode> getDcNodeStream()`
+    - `int getDcNodeCount()`
+    - `DcNode getDcNode(String id)`
+  - DcLine
+    - `DcLineAdder newDcLine()`
+    - `Iterable<DcLine> getDcLines()`
+    - `Stream<DcLine> getDcLineStream()`
+    - `int getDcLineCount()`
+    - `DcLine getDcLine(String id)`
+  - DcSwitch
+    - `DcSwitchAdder newDcSwitch()`
+    - `Iterable<DcSwitch> getDcSwitchs()`
+    - `Stream<DcSwitch> getDcSwitchStream()`
+    - `int getDcSwitchCount()`
+    - `DcSwitch getDcSwitch(String id)`
+  - DcGround
+    - `DcGroundAdder newDcGround()`
+    - `Iterable<DcGround> getDcGrounds()`
+    - `Stream<DcGround> getDcGroundStream()`
+    - `int getDcGroundCount()`
+    - `DcGround getDcGround(String id)`
+  - LineCommutatedConverter
+    - `Iterable<LineCommutatedConverter> getLineCommutatedConverters()`
+    - `Stream<LineCommutatedConverter> getLineCommutatedConverterStream()`
+    - `int getLineCommutatedConverterCount()`
+    - `LineCommutatedConverter getLineCommutatedConverter(String id)`
+  - VoltageSourceConverter
+    - `Iterable<VoltageSourceConverter> getVoltageSourceConverters()`
+    - `Stream<VoltageSourceConverter> getVoltageSourceConverterStream()`
+    - `int getVoltageSourceConverterCount()`
+    - `VoltageSourceConverter getVoltageSourceConverter(String id)`
+  - DcConnectable
+    - `Iterable<DcConnectable> getDcConnectables()`
+    - `Stream<DcConnectable> getDcConnectableStream()`
+    - `int getDcConnectableCount()`
+    - `DcConnectable getDcConnectable(String id)`
+
+- in your `VoltageLevel` implementation:
+  - LineCommutatedConverter
+    - `LineCommutatedConverterAdder newLineCommutatedConverter()`
+    - `Iterable<LineCommutatedConverter> getLineCommutatedConverters()`
+    - `Stream<LineCommutatedConverter> getLineCommutatedConverterStream()`
+    - `int getLineCommutatedConverterCount()`
+  - VoltageSourceConverter
+    - `VoltageSourceConverterAdder newVoltageSourceConverter()`
+    - `Iterable<VoltageSourceConverter> getVoltageSourceConverters()`
+    - `Stream<VoltageSourceConverter> getVoltageSourceConverterStream()`
+    - `int getVoltageSourceConverterCount()`
+
+- in your `TopologyVisitor` implementation:
+  - `void visitAcDcConverter(AcDcConverter<?> converter, TwoSides side)`
+
+
 <br/>
 
 
