@@ -1,6 +1,10 @@
 # ![Breaking Change](https://img.shields.io/badge/-Breaking%20Change-red.svg) Breaking changes for all users 
 
 ## Commons
+### ReportNode usage in ValidationUtil
+- `NetworkReports.parentHasBothRatioAndPhaseTapChanger(ReportNode reportNode, String parentMessage)` was replaced by `NetworkReports.transformerHasBothRatioAndPhaseTapChanger(ReportNode reportNode, String id)`.
+- `NetworkReports.parentHasDuplicatePointForActivePower(ReportNode reportNode, String ownerMessage, Double p)` was replaced by `NetworkReports.parentHasDuplicatePointForActivePower(ReportNode reportNode, String id, Double p)`.
+
 
 ## IIDM
 ### IIDM 1.14
@@ -294,6 +298,12 @@ If you defined your own IIDM implementation, you should implement the following 
 
 - in your `TopologyVisitor` implementation:
   - `void visitAcDcConverter(AcDcConverter<?> converter, TwoSides side)`
+
+
+## getMessageHeader return type
+
+Users which were using a custom IIDM implementation need to return a `MessageHeader` instead of a `String` for `getMessageHeader` method in the classes implementing `Validable`.
+
 
 
 <br/>
