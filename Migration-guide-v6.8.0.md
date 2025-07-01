@@ -73,6 +73,16 @@ If you used this method, you can use one of the following values:
 - `ValidationUtil.ActionOnError.LOG_ERROR`: report all the errors in the given reportNode and on the console - corresponds to older `throwException` = `false`);
 - `ValidationUtil.ActionOnError.IGNORE`: ignore all the errors (no exception, no logs and no reports)
 
+### Limits creation methods' change
+The methods `newCurrentLimits`, `newApparentPowerLimits` and `newActivePowerLimits` on `Branch` and `FlowsLimitsHolder` are now deprecated.
+
+Their use should be replaced by the call to the new method `getOrCreateSelectedOperationalLimitsGroup()` (that creates an`OperationalLimitsGroup` and set it as selected, if needed) followed by a call to the limits' creation on the group.
+
+Basically, replace `myDanglingLine.newCurrentLimits()` by  `myDanglingLine.getOrCreateSelectedOperationalLimitsGroup().newCurrentLimits()`
+
+Note that previously, the deprecated methods only created the default group - if needed - at the limits' creation (during the call to `add()` on the resulting limits adder). Now, the default group is created by the deprecated methods. Therefore, the group is created even if `add()` is never called on the resulting adder.
+
+
 
 
 
@@ -190,6 +200,17 @@ Custom IIDM implementations' maintainers should implement the following methods 
 - `public boolean removeProperty(String key)`
 - `public Set<String> getPropertyNames()`
 
+## Get or create selected operational limits group
+
+Custom IIDM implementations' maintainers should implement the following methods:
+
+- in their `Branch` implementations:
+  - `OperationalLimitsGroup getOrCreateSelectedOperationalLimitsGroup1();`
+  - `OperationalLimitsGroup getOrCreateSelectedOperationalLimitsGroup2();`
+    
+- In their `FlowsLimitsHolder` implementations:
+  - `OperationalLimitsGroup getOrCreateSelectedOperationalLimitsGroup();`
+
 ## SVC regulation changes
 Custom IIDM implementations' maintainers should implement the following methods:
 - in `StaticVarCompensator`'s implementations:
@@ -303,6 +324,8 @@ If you defined your own IIDM implementation, you should implement the following 
 ## getMessageHeader return type
 
 Users which were using a custom IIDM implementation need to return a `MessageHeader` instead of a `String` for `getMessageHeader` method in the classes implementing `Validable`.
+
+
 
 
 
