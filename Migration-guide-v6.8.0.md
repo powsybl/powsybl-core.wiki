@@ -117,6 +117,17 @@ Also, this change of serialization versions can have an impact on your unit test
 
 - The `com.powsybl.cgmes.conversion.elements.hvdc` package was removed and replaced by a new `com.powsybl.cgmes.conversion.elements.dc` package.
 
+
+### CGMES import property removal
+
+CGMES import parameter `CgmesImport.PROFILE_FOR_INITIAL_VALUES_SHUNT_SECTIONS_TAP_POSITIONS` (`"iidm.import.cgmes.profile-for-initial-values-shunt-sections-tap-positions"`) was removed.
+Now that there are distinct attributes for initial values (`sectionCount` and `tapPosition`) and solved values (resp. `solvedSectionCount` and `solvedTapPosition`), this parameter was no more pertinent.
+
+If you need to have the SV values in the initial values' attributes (which corresponds to the `"SV"` value of the removed parameter), you can copy the solved values in the initial values' attributes by calling
+`Networks.applySolvedTapPositionAndSolvedSectionCount(network);`
+
+
+
 ### Unit tests refactoring
 
 The following methods of `CgmesConformity1ModifiedCatalog`, were removed:
