@@ -82,6 +82,13 @@ Basically, replace `myDanglingLine.newCurrentLimits()` by  `myDanglingLine.getOr
 
 Note that previously, the deprecated methods only created the default group - if needed - at the limits' creation (during the call to `add()` on the resulting limits adder). Now, the default group is created by the deprecated methods. Therefore, the group is created even if `add()` is never called on the resulting adder.
 
+### Regulation value check in current limiter
+
+When validating a `PhaseTapChanger` by calling `ValidationUtil.checkPhaseTapChangerRegulation(Validable validable, PhaseTapChanger.RegulationMode regulationMode, double regulationValue, boolean regulating, Terminal regulationTerminal,
+ Network network, ValidationLevel validationLevel, ReportNode reportNode)` method with `STEADY_STATE_HYPOTHESIS` validationLevel, a `ValidationException` is now thrown if `regulationMode=CURRENT_LIMITER` and `regulationValue` is negative.
+
+With this new rule, manually creating or modifying a `PhaseTapChanger` will throw an exception when it is configured in `CURRENT_LIMITER` regulation with a negative regulation value.
+At CGMES or IIDM import, when a negative regulation value is encountered for a phase tap changer in `CURRENT_LIMITER` regulation, its sign will be changed (the value will be considered as positive).
 
 
 
