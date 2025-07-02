@@ -5,6 +5,9 @@
 - `NetworkReports.parentHasBothRatioAndPhaseTapChanger(ReportNode reportNode, String parentMessage)` was replaced by `NetworkReports.transformerHasBothRatioAndPhaseTapChanger(ReportNode reportNode, String id)`.
 - `NetworkReports.parentHasDuplicatePointForActivePower(ReportNode reportNode, String ownerMessage, Double p)` was replaced by `NetworkReports.parentHasDuplicatePointForActivePower(ReportNode reportNode, String id, Double p)`.
 
+### ReportNode test bundle renaming
+`PowsyblCoreTestReportResourceBundle` has been renamed to `PowsyblTestReportResourceBundle`.
+
 
 ## IIDM
 ### IIDM 1.14
