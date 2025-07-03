@@ -185,6 +185,9 @@ connected = t.getBusBreakerView().getBus();
 bus = Optional.ofNullable(t.getBusBreakerView().getBus()).orElse(t.getBusBreakerView().getConnectableBus());
 ```
 
+## Dependencies
+### Annotations
+Replace every `import javax.annotation.Nullable;` with `import org.jspecify.annotations.Nullable;`
 
 
 <br/>
@@ -334,9 +337,6 @@ If you defined your own IIDM implementation, you should implement the following 
 ## getMessageHeader return type
 
 Users which were using a custom IIDM implementation need to return a `MessageHeader` instead of a `String` for `getMessageHeader` method in the classes implementing `Validable`.
-
-
-
 
 
 <br/>
