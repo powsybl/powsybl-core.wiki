@@ -10,6 +10,12 @@ Instead, these values are now stored directly on IIDM OperationalLimitsGroup in 
 Note that the old property is no more used (not generated nor read).
 
 
+## PSS/E
+### Improve substations support with areas
+
+The `ContainersMapping#create(...)` method has an additional parameter: an integer function to assign an area to the bus of a given number:
+`ToIntFunction<Integer> busToControlArea`
+
 <br/>
 
 
