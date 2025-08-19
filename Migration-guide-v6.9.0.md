@@ -2,6 +2,15 @@
 
 ## IIDM
 
+### TCK
+#### More defined ThreeWindingsTransformerAdder checks
+For custom IIDM implementations' users only (powsybl-core IIDM implementation is not concerned):
+
+Previously the TCK didn't define precisely when the checks on the 3WT legs were performed. It could have been during the construction of the 3WT (in the `ThreeWindingsTransformerAdder.add()` method) — as it is done in the powsybl-core IIDM implementation, or directly when the leg was added in the 3WT adder (in the `ThreeWindingsTransformerAdder.LegAdder.add()` method).
+
+Now, the TCK states that these checks are performed at the 3WT's construction.
+
+
 ## CGMES
 ### OperationalLimitSet name and rdfid storage in IIDM
 CGMES OperationalLimitSet name and rdf:id shouldn't be looked for on IIDM Line, TwoWindingsTransformer, ThreeWindingsTransformer's Leg and DanglingLine anymore, in the `"CGMES.OperationalLimitSet_identifiers"` property.
@@ -32,7 +41,9 @@ You can find details on the configuration of each of them in their documentation
 
 # ![Custom IIDM Impl](https://img.shields.io/badge/Custom%20IIDM%20Impl-8A2BE2.svg) Notice for custom IIDM implementations maintainers
 
+#### More restrictive ThreeWindingsTransformerAdder checks
 
+While it was possible before, checks on the 3WT legs now have to be done during the construction of the 3WT (in the `ThreeWindingsTransformerAdder.add()` method) and not during the construction of the legs.
 
 
 <br/>
