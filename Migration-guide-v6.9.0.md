@@ -25,6 +25,10 @@ Note that the old property is no more used (not generated nor read).
 The `ContainersMapping#create(...)` method has an additional parameter: an integer function to assign an area to the bus of a given number:
 `ToIntFunction<Integer> busToControlArea`
 
+## Dynamic simulation
+### DynamicSimulationResult deprecation removal
+Remove `DynamicSimulationResult.isOk`, and use `DynamicSimulationResult.Status` instead.
+
 ## Security analysis
 ### Default security analysis removal
 The `com.powsybl:powsybl-security-analysis-default` artifact was removed. It contained a non-performant security analysis implementation.
