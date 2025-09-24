@@ -2,6 +2,23 @@
 
 ## IIDM
 
+### Extensions
+Starting from this release, `AbstractVersionableNetworkExtensionSerDe` constructor now takes only 3 arguments:
+- An extensionName, like before
+- An extensionClass, like before
+- An array of versions
+
+The versions are objects extending `SerDeVersion` and defined in each extension. Each version is storing the following attributes:
+- the resource path to the xsd
+- the namespace URI
+- the namespace default prefix,
+- the version numbers
+- the minimal (included) and maximal (excluded) IIDM versions compatible with the present extension version
+- the serialization name
+
+A few methods can be removed from the extensions as they are now defined in `AbstractVersionableNetworkExtensionSerDe`: `getXsdAsStream()`, `getXsdAsStreamList()`.
+Depending on the expected behavior, you might have to override some methods from `AbstractVersionableNetworkExtensionSerDe`, like `getVersion`, `getDefaultVersion()`, etc.
+
 ### TCK
 #### More defined ThreeWindingsTransformerAdder checks
 For custom IIDM implementations' users only (powsybl-core IIDM implementation is not concerned):
