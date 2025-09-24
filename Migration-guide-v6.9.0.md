@@ -41,6 +41,62 @@ You can find details on the configuration of each of them in their documentation
 <br/>
 
 
+## Removed deprecated classes and methods
+The following deprecated classes have been removed:
+
+|Class|Package|
+|-------|------------|
+|`ZipHelper`|powsybl-commons|
+|`AbstractMultiVariantConnectableExtension`|powsybl-iidm-impl|
+
+The following deprecated methods have been removed:
+
+|Method|Class|Package|
+|----------|-------|------------|
+|`find`|TerminalMapping|powsybl-cgmes-conversion|
+|`moduleExists`|ModuleConfigRepository|powsybl-commons|
+|`getTimeout`|SimpleCommand|powsybl-computation|
+|`getTimeout`|SimpleCommandImpl|powsybl-computation|
+|`checkValidity`|Contingency|powsybl-contingency-api|
+|`getP0`|Battery|powsybl-iidm-api|
+|`setP0`|Battery|powsybl-iidm-api|
+|`getQ0`|Battery|powsybl-iidm-api|
+|`setQ0`|Battery|powsybl-iidm-api|
+|`setP0`|BatteryAdder|powsybl-iidm-api|
+|`setQ0`|BatteryAdder|powsybl-iidm-api|
+|`importData`|Importer|powsybl-iidm-api|
+|`isTieLine`|Line|powsybl-iidm-api|
+|`create`|NetworkFactory|powsybl-iidm-api|
+|`withBbs1`|CreateBranchFeederBaysBuilder|powsybl-iidm-modification|
+|`withBbsId2`|CreateBranchFeederBaysBuilder|powsybl-iidm-modification|
+|`getBbsId1`|CreateCouplingDevice|powsybl-iidm-modification|
+|`getBbsId2`|CreateCouplingDevice|powsybl-iidm-modification|
+|`withBusbarSectionId1`|CreateCouplingDeviceBuilder|powsybl-iidm-modification|
+|`withBusbarSectionId2`|CreateCouplingDeviceBuilder|powsybl-iidm-modification|
+|`withBbsId`|CreateFeederBayBuilder|powsybl-iidm-modification|
+|`setExtensionsWriter`|NetworkSerializerContext|powsybl-iidm-serde|
+|`createWithCurrentLimits`|EurostagTutorialExample1Factory|powsybl-iidm-test|
+|`isNoGeneratorReactiveLimits`|LoadFlowParameters|powsybl-loadflow-api|
+|`setNoGeneratorReactiveLimits`|LoadFlowParameters|powsybl-loadflow-api|
+|`isSimulShunt`|LoadFlowParameters|powsybl-loadflow-api|
+|`setSimulShunt`|LoadFlowParameters|powsybl-loadflow-api|
+|`getValue`|DenseMatrix|powsybl-math|
+|`onValue`|Matrix|powsybl-math|
+|`getM`|Matrix|powsybl-math|
+|`getN`|Matrix|powsybl-math|
+|`setValue`|Matrix|powsybl-math|
+|`addValue`|Matrix|powsybl-math|
+|`isWithVoltageMap`|ShortCircuitParameters|powsybl-shortcircuit-api|
+|`setWithVoltageMap`|ShortCircuitParameters|powsybl-shortcircuit-api|
+
+The following methods also have been removed:
+
+|Method|Class|Package|
+|----------|-------|------------|
+|`timeout`|SimpleCommandBuilder|powsybl-computation|
+|`SimpleCommandImpl(String, String, Function, int, List, List)`|SimpleCommandImpl|powsybl-computation|
+
+*Note: a new constructor without the `timeout` parameter has been added to `SimpleCommandImpl`*.
 
 
 # ![Custom IIDM Impl](https://img.shields.io/badge/Custom%20IIDM%20Impl-8A2BE2.svg) Notice for custom IIDM implementations maintainers
