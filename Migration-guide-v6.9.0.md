@@ -38,7 +38,6 @@ If you used it, you should now use another implementation. PowSyBl provides 2 of
 
 You can find details on the configuration of each of them in their documentation pages ([powsybl-open-loadflow](https://powsybl.readthedocs.io/projects/powsybl-open-loadflow/en/stable/security/parameters.html) / [powsybl-dynawo](https://powsybl.readthedocs.io/projects/powsybl-dynawo/en/stable/security_analysis/configuration.html)).
 
-<br/>
 
 
 ## Removed deprecated classes and methods
@@ -98,6 +97,7 @@ The following methods also have been removed:
 
 *Note: a new constructor without the `timeout` parameter has been added to `SimpleCommandImpl`*.
 
+<br/>
 
 # ![Custom IIDM Impl](https://img.shields.io/badge/Custom%20IIDM%20Impl-8A2BE2.svg) Notice for custom IIDM implementations maintainers
 
