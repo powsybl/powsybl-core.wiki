@@ -3,6 +3,7 @@
 ## IIDM
 
 ### Extensions
+#### Refacto
 Starting from this release, `AbstractVersionableNetworkExtensionSerDe` constructor now takes only 3 arguments:
 - An extensionName, like before
 - An extensionClass, like before
@@ -18,6 +19,9 @@ The versions are objects extending `SerDeVersion` and defined in each extension.
 
 A few methods can be removed from the extensions as they are now defined in `AbstractVersionableNetworkExtensionSerDe`: `getXsdAsStream()`, `getXsdAsStreamList()`.
 Depending on the expected behavior, you might have to override some methods from `AbstractVersionableNetworkExtensionSerDe`, like `getVersion`, `getDefaultVersion()`, etc.
+
+#### LegFortescue
+Custom IIDM implementations' maintainers should define their own implementation of `LegFortescue`.
 
 ### TCK
 #### More defined ThreeWindingsTransformerAdder checks
