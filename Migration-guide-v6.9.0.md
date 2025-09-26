@@ -53,6 +53,13 @@ If you need it, you can retrieve it [here](https://github.com/powsybl/powsybl-co
 - `QUERY_CATALOG_NAME_INIT`, if you want to load the network from the EQ file;
 - `QUERY_CATALOG_NAME_UPDATE`, if you want to update the network with SSH / SV values.
 
+In `CgmesReport`, both `invalidAngleVoltageBusReport(...)` and `invalidAngleVoltageNodeReport(...)` were replaced by `invalidAngleVoltageReport(...)`.
+
+If you implement your own `CgmesModel`, you should define the following method:
+```java
+PropertyBags svVoltages();
+```
+
 
 ## PSS/E
 ### Improve substations with areas support
