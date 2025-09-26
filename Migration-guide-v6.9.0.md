@@ -77,7 +77,11 @@ public static void connect(Context context, BranchAdder<?, ?> adder,
 public void connect(BranchAdder<?, ?> adder, boolean t1Connected, boolean t2Connected)
 
 public void connect(BranchAdder<?, ?> adder, boolean t1Connected, boolean t2Connected, boolean branchIsClosed)
+
+PowerFlow powerFlowSV()
 ```
+
+
 
 
 
