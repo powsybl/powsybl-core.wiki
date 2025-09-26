@@ -81,6 +81,13 @@ public void connect(BranchAdder<?, ?> adder, boolean t1Connected, boolean t2Conn
 PowerFlow powerFlowSV()
 ```
 
+`HvdcConverterConversion` constructor has no more `double lossFactor` parameter. It is now used as parameter for the `update(...)` method.
+
+The following methods of `RegulatingControlMapping.RegulatingControl` were removed:
+```java
+public double getTargetValue()
+public double getTargetDeadBand()
+```
 
 
 
