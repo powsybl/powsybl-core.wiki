@@ -2,6 +2,13 @@
 
 ## IIDM
 
+### AC/DC converters
+If you listened to the AC/DC converters' notifications, you should be aware that the notification attributes for DC Terminal was changed as follows:
+- `pX` -> `p_dcX`
+- `iX` -> `i_dcX`
+- `connectedX` ->`connected_dcX`
+where X is the DC terminal side or number (1 or 2).
+
 ### Extensions
 #### Refacto
 Starting from this release, `AbstractVersionableNetworkExtensionSerDe` constructor now takes only 3 arguments:
@@ -120,9 +127,34 @@ The following methods also have been removed:
 
 <br/>
 
+
+
+
+
 # ![Custom IIDM Impl](https://img.shields.io/badge/Custom%20IIDM%20Impl-8A2BE2.svg) Notice for custom IIDM implementations maintainers
 
-#### More restrictive ThreeWindingsTransformerAdder checks
+## AC/DC converters have TerminalNumber
+
+If you defined your own IIDM implementation:
+- API changes **not** related to the beta status of the DC detailed modeling
+  - you should *implement* the following methods:
+    - in your `Terminal` implementations:
+      - `TerminalNumber getTerminalNumber()`
+  - you should *modify* the following methods:
+    - in your `TopologyVisitor` implementation:
+      - `void visitAcDcConverter(AcDcConverter<?> converter, TwoSides side)` signature changed to `void visitAcDcConverter(AcDcConverter<?> converter, TerminalNumber terminalNumber)`
+- API changes related to the beta status of the DC detailed modeling
+  - you should *modify* the following methods:
+    - in your `AcDcConverter` implementation:
+      - `TwoSides getSide(Terminal terminal)` signature changed to `TerminalNumber getTerminalNumber(Terminal terminal)`
+      - `Terminal getTerminal(TwoSides side)` signature changed to `Optional<Terminal> getTerminal(TerminalNumber terminalNumber)`
+      - `TwoSides getSide(DcTerminal dcTerminal)` signature changed to `TerminalNumber getTerminalNumber(DcTerminal dcTerminal)`
+      - `DcTerminal getDcTerminal(TwoSides side)` signature changed to `DcTerminal getDcTerminal(TerminalNumber terminalNumber)`
+
+
+
+
+## More restrictive ThreeWindingsTransformerAdder checks
 
 While it was possible before, checks on the 3WT legs now have to be done during the construction of the 3WT (in the `ThreeWindingsTransformerAdder.add()` method) and not during the construction of the legs.
 
