@@ -55,9 +55,10 @@ If you need it, you can retrieve it [here](https://github.com/powsybl/powsybl-co
 
 In `CgmesReport`, both `invalidAngleVoltageBusReport(...)` and `invalidAngleVoltageNodeReport(...)` were replaced by `invalidAngleVoltageReport(...)`.
 
-If you implement your own `CgmesModel`, you should define the following method:
+If you implement your own `CgmesModel`, you should define the following methods:
 ```java
 PropertyBags svVoltages();
+PropertyBags generatingUnits();
 ```
 
 
