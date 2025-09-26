@@ -46,6 +46,13 @@ Instead, these values are now stored directly on IIDM OperationalLimitsGroup in 
 
 Note that the old property is no more used (not generated nor read).
 
+### CGMES import update
+
+The `CgmesModelFactory.copy(CgmesModel cgmes)` method, which wasn't used, was removed.
+If you need it, you can retrieve it [here](https://github.com/powsybl/powsybl-core/blob/fa21e0a4b9f6c75aa2017a18d7b691ac55e3ec56/cgmes/cgmes-model/src/main/java/com/powsybl/cgmes/model/CgmesModelFactory.java#L88). You'll only have to adapt it to use as the additional `queryCatalogName` parameter in the `CgmesModelTripleStore` constructor:
+- `QUERY_CATALOG_NAME_INIT`, if you want to load the network from the EQ file;
+- `QUERY_CATALOG_NAME_UPDATE`, if you want to update the network with SSH / SV values.
+
 
 ## PSS/E
 ### Improve substations with areas support
