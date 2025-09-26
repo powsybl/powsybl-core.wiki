@@ -61,6 +61,26 @@ PropertyBags svVoltages();
 PropertyBags generatingUnits();
 ```
 
+The following methods were removed from `AbstractConductingEquipmentConversion`:
+
+```java
+public static void connect(Context context, InjectionAdder<?, ?> adder, String busId, boolean connected, int node)
+
+public void connect(BranchAdder<?, ?> adder,
+        String iidmVoltageLevelId1, String busId1, boolean t1Connected, int node1,
+        String iidmVoltageLevelId2, String busId2, boolean t2Connected, int node2)
+
+public static void connect(Context context, BranchAdder<?, ?> adder,
+        String iidmVoltageLevelId1, String busId1, boolean t1Connected, int node1,
+        String iidmVoltageLevelId2, String busId2, boolean t2Connected, int node2)
+
+public void connect(BranchAdder<?, ?> adder, boolean t1Connected, boolean t2Connected)
+
+public void connect(BranchAdder<?, ?> adder, boolean t1Connected, boolean t2Connected, boolean branchIsClosed)
+```
+
+
+
 
 ## PSS/E
 ### Improve substations with areas support
