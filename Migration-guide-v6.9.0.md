@@ -94,6 +94,10 @@ int iidmNode(int n, boolean equipmentIsConnected);
 public void connect(VoltageLevel.NodeBreakerView.SwitchAdder adder, boolean open);
 
 public void connect(VoltageLevel.BusBreakerView.SwitchAdder adder, boolean open);
+
+boolean terminalConnected();
+
+public void connect(InjectionAdder<?, ?> adder);
 ```
 
 - The following methods take an additional parameter `String originalClass`:
