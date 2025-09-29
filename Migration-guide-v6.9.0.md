@@ -88,6 +88,12 @@ public void connect(BranchAdder<?, ?> adder, boolean t1Connected, boolean t2Conn
 public void connect(BranchAdder<?, ?> adder, boolean t1Connected, boolean t2Connected, boolean branchIsClosed)
 
 PowerFlow powerFlowSV()
+
+int iidmNode(int n, boolean equipmentIsConnected);
+
+public void connect(VoltageLevel.NodeBreakerView.SwitchAdder adder, boolean open);
+
+public void connect(VoltageLevel.BusBreakerView.SwitchAdder adder, boolean open);
 ```
 
 - The following methods take an additional parameter `String originalClass`:
@@ -135,6 +141,16 @@ public DanglingLine convertOverDanglingLine(DanglingLineAdder adder);
 The following method of `AbstractBranchConversion` has an additional `String originalClass` parameter:
 ```java
 protected void convertBranch(double r, double x, double gch, double bch, String originalClass);
+```
+
+The following methods of `NodeMapping` were removed:
+```java
+public NodeMapping(Context context);
+// replaced by "public NodeMapping()"
+
+public int iidmNodeForTerminal(CgmesTerminal t, boolean isSwitchEnd, VoltageLevel vl);
+public int iidmNodeForTerminal(CgmesTerminal t, boolean isSwitchEnd, VoltageLevel vl, boolean equipmentIsConnected);
+// Both replaced by "public int iidmNodeForTerminal(CgmesTerminal t, VoltageLevel vl)"
 ```
 
 </details>
