@@ -73,6 +73,8 @@ In `AbstractConductingEquipmentConversion`:
 ```java
 public static void connect(Context context, InjectionAdder<?, ?> adder, String busId, boolean connected, int node)
 
+public void connect(BranchAdder<?, ?> adder);
+
 public void connect(BranchAdder<?, ?> adder,
         String iidmVoltageLevelId1, String busId1, boolean t1Connected, int node1,
         String iidmVoltageLevelId2, String busId2, boolean t2Connected, int node2)
@@ -88,7 +90,7 @@ public void connect(BranchAdder<?, ?> adder, boolean t1Connected, boolean t2Conn
 PowerFlow powerFlowSV()
 ```
 
-- The following methods take an additionnal parameter `String originalClass`:
+- The following methods take an additional parameter `String originalClass`:
 ```java
 public DanglingLine convertToDanglingLine(String eqInstance, int boundarySide, String originalClass);
 public DanglingLine convertToDanglingLine(String eqInstance, int boundarySide, double r, double x, double gch, double bch, String originalClass);
@@ -128,6 +130,11 @@ public double angleAtBoundary(String node);
 The `PowerFlow fother` parameter of the following method of `EquivalentInjectionConversion` was removed:
 ```java
 public DanglingLine convertOverDanglingLine(DanglingLineAdder adder);
+```
+
+The following method of `AbstractBranchConversion` has an additional `String originalClass` parameter:
+```java
+protected void convertBranch(double r, double x, double gch, double bch, String originalClass);
 ```
 
 </details>
