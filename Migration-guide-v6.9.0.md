@@ -67,7 +67,8 @@ PropertyBags svVoltages();
 PropertyBags generatingUnits();
 ```
 
-The following methods were removed from `AbstractConductingEquipmentConversion`:
+In `AbstractConductingEquipmentConversion`:
+- The following methods were removed:
 
 ```java
 public static void connect(Context context, InjectionAdder<?, ?> adder, String busId, boolean connected, int node)
@@ -87,12 +88,46 @@ public void connect(BranchAdder<?, ?> adder, boolean t1Connected, boolean t2Conn
 PowerFlow powerFlowSV()
 ```
 
+- The following methods take an additionnal parameter `String originalClass`:
+```java
+public DanglingLine convertToDanglingLine(String eqInstance, int boundarySide, String originalClass);
+public DanglingLine convertToDanglingLine(String eqInstance, int boundarySide, double r, double x, double gch, double bch, String originalClass);
+```
+
+- The following method is now `protected`:
+```java
+protected static void computeFlowsOnModelSide(DanglingLine danglingLine, Context context);
+```
+
+- The `connect` method was replaced by:
+```java
+public void connectWithOnlyEq(InjectionAdder<?, ?> adder, int terminal);
+```
+
+
 `HvdcConverterConversion` constructor has no more `double lossFactor` parameter. It is now used as parameter for the `update(...)` method.
 
 The following methods of `RegulatingControlMapping.RegulatingControl` were removed:
 ```java
 public double getTargetValue()
 public double getTargetDeadBand()
+```
+
+The following methods of `CgmesBoundary` were removed:
+
+```java
+public boolean hasPowerFlow(String node);
+public PowerFlow powerFlowAtNode(String node);
+public void addPowerFlowAtNode(String node, PowerFlow f);
+public void addVoltageAtBoundary(String node, double v, double angle);
+public boolean hasVoltage(String node);
+public double vAtBoundary(String node);
+public double angleAtBoundary(String node);
+```
+
+The `PowerFlow fother` parameter of the following method of `EquivalentInjectionConversion` was removed:
+```java
+public DanglingLine convertOverDanglingLine(DanglingLineAdder adder);
 ```
 
 </details>
