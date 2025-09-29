@@ -47,6 +47,12 @@ Instead, these values are now stored directly on IIDM OperationalLimitsGroup in 
 Note that the old property is no more used (not generated nor read).
 
 ### CGMES import update
+These changes concern you only if you override or directly call specific inner methods of the CGMES import:
+
+<details>
+<summary>Expand for more details</summary>
+
+#### CGMES import changes
 
 The `CgmesModelFactory.copy(CgmesModel cgmes)` method, which wasn't used, was removed.
 If you need it, you can retrieve it [here](https://github.com/powsybl/powsybl-core/blob/fa21e0a4b9f6c75aa2017a18d7b691ac55e3ec56/cgmes/cgmes-model/src/main/java/com/powsybl/cgmes/model/CgmesModelFactory.java#L88). You'll only have to adapt it to use as the additional `queryCatalogName` parameter in the `CgmesModelTripleStore` constructor:
@@ -89,6 +95,7 @@ public double getTargetValue()
 public double getTargetDeadBand()
 ```
 
+</details>
 
 
 
