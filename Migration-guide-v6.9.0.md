@@ -153,6 +153,14 @@ public int iidmNodeForTerminal(CgmesTerminal t, boolean isSwitchEnd, VoltageLeve
 // Both replaced by "public int iidmNodeForTerminal(CgmesTerminal t, VoltageLevel vl)"
 ```
 
+The following method of `ACLineSegmentConversion` was moved to `TieLineConversion`:
+```java
+public static void convertToTieLine(Context context, DanglingLine dl1, DanglingLine dl2);
+```
+
+
+
+
 </details>
 
 
