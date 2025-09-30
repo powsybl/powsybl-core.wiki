@@ -84,7 +84,6 @@ public static void connect(Context context, BranchAdder<?, ?> adder,
         String iidmVoltageLevelId2, String busId2, boolean t2Connected, int node2)
 
 public void connect(BranchAdder<?, ?> adder, boolean t1Connected, boolean t2Connected)
-
 public void connect(BranchAdder<?, ?> adder, boolean t1Connected, boolean t2Connected, boolean branchIsClosed)
 
 PowerFlow powerFlowSV()
@@ -92,12 +91,20 @@ PowerFlow powerFlowSV()
 int iidmNode(int n, boolean equipmentIsConnected);
 
 public void connect(VoltageLevel.NodeBreakerView.SwitchAdder adder, boolean open);
-
 public void connect(VoltageLevel.BusBreakerView.SwitchAdder adder, boolean open);
 
 boolean terminalConnected();
 
 public void connect(InjectionAdder<?, ?> adder);
+
+public PowerFlow stateVariablesPowerFlow(int n);
+PowerFlow powerFlow();
+PowerFlow powerFlowSV(int n);
+
+protected void convertedTerminals(Terminal... ts);
+
+protected double p0();
+protected double q0();
 ```
 
 - The following methods take an additional parameter `String originalClass`:
