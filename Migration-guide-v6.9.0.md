@@ -169,6 +169,13 @@ The following method of `ACLineSegmentConversion` was moved to `TieLineConversio
 public static void convertToTieLine(Context context, DanglingLine dl1, DanglingLine dl2);
 ```
 
+The following methods of `SvInjectionConversion` were removed:
+
+```java
+public SvInjectionConversion(PropertyBag p, Context context);
+public boolean valid();
+public void convert();
+```
 
 
 
