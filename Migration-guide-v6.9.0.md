@@ -177,6 +177,12 @@ public boolean valid();
 public void convert();
 ```
 
+The following methodof `DCLinkUpdate` takes an additional parameter:
+```java
+public DCLinkUpdate(HvdcLine hvdcLine, PropertyBag converter1, PropertyBag converter2, DefaultData defaultData);
+# Before, it was:
+# public DCLinkUpdate(HvdcLine hvdcLine, PropertyBag converter1, PropertyBag converter2);
+```
 
 
 </details>
