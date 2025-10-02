@@ -295,6 +295,40 @@ If you defined your own IIDM implementation:
       - `DcTerminal getDcTerminal(TwoSides side)` signature changed to `DcTerminal getDcTerminal(TerminalNumber terminalNumber)`
 
 
+## DC detailed model topology processing
+
+Custom IIDM implementations' maintainers should:
+- write their own implementations of `DcBus` and `AbstractDcComponent`;
+- implement the following methods:
+  - in `DcNode` implementations:
+    - `double getV();`
+    - `DcNode setV(double v);`
+    - `DcBus getDcBus();`
+    - `int getDcTerminalCount();`
+    - `List<DcTerminal> getDcTerminals();`
+    - `Stream<DcTerminal> getDcTerminalStream();`
+    - `int getConnectedDcTerminalCount();`
+    - `List<DcTerminal> getConnectedDcTerminals();`
+    - `Stream<DcTerminal> getConnectedDcTerminalStream();`
+    - `Iterable<DcGround> getDcGrounds();`
+    - `Stream<DcGround> getDcGroundStream();`
+    - `Iterable<DcLine> getDcLines();`
+    - `Stream<DcLine> getDcLineStream();`
+    - `Iterable<LineCommutatedConverter> getLineCommutatedConverters();`
+    - `Stream<LineCommutatedConverter> getLineCommutatedConverterStream();`
+    - `Iterable<VoltageSourceConverter> getVoltageSourceConverters();`
+    - `Stream<VoltageSourceConverter> getVoltageSourceConverterStream();`
+    - `void visitConnectedEquipments(DcTopologyVisitor visitor);`
+    - `void visitConnectedOrConnectableEquipments(DcTopologyVisitor visitor);`
+  - in `DcTerminal` implementations:
+    - `DcBus getDcBus();`
+  - in `Network` implementations:
+    - `Collection<Component> getDcComponents();`
+    - `DcBus getDcBus(String id);`
+    - `Iterable<DcBus> getDcBuses();`
+    - `Stream<DcBus> getDcBusStream();`
+    - `int getDcBusCount();`
+
 
 
 ## More restrictive ThreeWindingsTransformerAdder checks
