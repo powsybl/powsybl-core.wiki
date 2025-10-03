@@ -30,6 +30,22 @@ Depending on the expected behavior, you might have to override some methods from
 #### LegFortescue
 Custom IIDM implementations' maintainers should define their own implementation of `LegFortescue`.
 
+
+#### Geo-data format change
+
+Users previously importing data with ODRE format have to swap to importing data with GeoJSON format by changing the classes used in their code, as well as the imported files:
+
+| ODRE classes (now removed) | GeoJSON classes |
+|---------------------|--------------------------|
+| OdreGeoDataAdder | GeoJsonDataAdder |
+| OdreGeoDataCsvLoader | GeoJsonDataLoader |
+| OdreGeoDataAdderPostProcessor | GeoJsonAdderPostProcessor |
+| GeographicDataParser | GeoJsonDataParser |
+
+Geographical data for lines was previously divided between aerial lines and underground lines. It is now expected to be all in a single file for all lines.
+
+
+
 ### TCK
 #### More defined ThreeWindingsTransformerAdder checks
 For custom IIDM implementations' users only (powsybl-core IIDM implementation is not concerned):
