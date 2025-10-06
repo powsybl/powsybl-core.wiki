@@ -212,6 +212,25 @@ public DCLinkUpdate(HvdcLine hvdcLine, PropertyBag converter1, PropertyBag conve
 The `ContainersMapping#create(...)` method has an additional parameter: an integer function to assign an area to the bus of a given number:
 `ToIntFunction<Integer> busToControlArea`
 
+## Load flow
+### Improve loadflow run parameters
+A new methods has been added to the loadflow provider API: `LoadFlowProvider.run(Network, String, LoadFlowRunParameters)`.
+
+Some methods have been deprecated in the loadflow API. Users should switch to the new API:
+| Deprecated method | New method |
+|----------------------------|------------------|
+|`runAsync(Network, String, ComputationManager, LoadFlowParameters, ReportNode)`|`runAsync(Network, String, LoadFlowRunParameters)`|
+|`runAsync(Network, String, ComputationManager, LoadFlowParameters)`|`runAsync(Network, String, LoadFlowRunParameters)`|
+|`runAsync(Network, ComputationManager, LoadFlowParameters)`|`runAsync(Network, LoadFlowRunParameters)`|
+|`run(Network, String, ComputationManager, LoadFlowParameters, ReportNode)`|`run(Network, String, LoadFlowRunParameters)`|
+|`run(Network, String, ComputationManager, LoadFlowParameters)`|`run(Network, String, LoadFlowRunParameters)`|
+|`run(Network, ComputationManager, LoadFlowParameters)`|`run(Network, LoadFlowRunParameters)`|
+
+*Nota: this change has to be done for the `LoadFlow.Runner` methods and for the `LoadFlow` static methods.*
+
+The `run` method of the the `LoadFlowProvider` has also been modified. The method `run(Network, ComputationManager, String, LoadFlowParameters, ReportNode)` has been deprecated in favor of `run(Network, String, LoadFlowRunParameters)`.
+
+
 ## Dynamic simulation
 ### DynamicSimulationResult deprecation removal
 Remove `DynamicSimulationResult.isOk`, and use `DynamicSimulationResult.Status` instead.
