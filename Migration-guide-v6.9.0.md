@@ -1,5 +1,9 @@
 # ![Breaking Change](https://img.shields.io/badge/-Breaking%20Change-red.svg) Breaking changes for all users 
 
+## Compatibility
+### Java version support
+PowSyBl-Core now only supports Java 21 and higher. Please check that your installed SDK is still compatible. If you are using Ubuntu 20.04 LTS and the preinstalled Maven version, you will need to upgrade your Maven version too at least up to a version 3.9.x.
+
 ## IIDM
 
 ### AC/DC converters
