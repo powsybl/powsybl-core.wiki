@@ -255,6 +255,9 @@ You can find details on the configuration of each of them in their documentation
 
 
 ## Sensitivity analysis
+### Sensitivity analysis' default variant change
+This is not really a breaking change, but users should be aware that previously, the sensitivity analysis was run by default on the initial variant. Now, it is run on the current variant. In most of the cases, this change has no impact as the sensitivity analysis is run on a network with a single variant.
+
 ### Sensitivity analysis run parameters
 A new method has been added to the sensitivity analysis provider API: `SensitivityAnalysisProvider.run(Network, String, SensitivityFactorReader, SensitivityResultWriter, SensitivityAnalysisRunParameters)`. The old method `run(Network, ComputationManager, String, SensitivityFactorReader, SensitivityResultWriter, List<Contingency>, List<SensitivityVariableSet>, SensitivityAnalysisParameters, ComputationManager, ReportNode)` has been deprecated.
 
