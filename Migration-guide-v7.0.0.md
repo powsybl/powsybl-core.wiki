@@ -254,6 +254,15 @@ If you used it, you should now use another implementation. PowSyBl provides 2 of
 You can find details on the configuration of each of them in their documentation pages ([powsybl-open-loadflow](https://powsybl.readthedocs.io/projects/powsybl-open-loadflow/en/stable/security/parameters.html) / [powsybl-dynawo](https://powsybl.readthedocs.io/projects/powsybl-dynawo/en/stable/security_analysis/configuration.html)).
 
 
+## Sensitivity analysis
+### Sensitivity analysis run parameters
+A new method has been added to the sensitivity analysis provider API: `SensitivityAnalysisProvider.run(Network, String, SensitivityFactorReader, SensitivityResultWriter, SensitivityAnalysisRunParameters)`. The old method `run(Network, ComputationManager, String, SensitivityFactorReader, SensitivityResultWriter, List<Contingency>, List<SensitivityVariableSet>, SensitivityAnalysisParameters, ComputationManager, ReportNode)` has been deprecated.
+
+The `run` and `runAsync` methods in the sensitivity analysis API have been updated: methods with parameters  `List<Contingency>`, `List<SensitivityVariableSet>`, `SensitivityAnalysisParameters`, `ComputationManager` and/or `ReportNode` have been deprecated in favor of their equivalent using `SensitivityAnalysisRunParameters`.
+Users should switch to the new API:
+
+*Nota: this change has to be done for the `SensitivityAnalysis.Runner` methods and for the `SensitivityAnalysis` static methods.*
+
 
 ## Removed deprecated classes and methods
 The following deprecated classes have been removed:
