@@ -48,6 +48,11 @@ Users previously importing data with ODRE format have to swap to importing data 
 
 Geographical data for lines was previously divided between aerial lines and underground lines. It is now expected to be all in a single file for all lines.
 
+#### Filtering import and export extensions
+- Method `AbstractOptions.setExtensions(Set<String>)` was renamed `setIncludedExtensions(Set<String>)`
+- Method `AbstractOptions.addExtension(String)` was renamed `addIncludedExtension(String)`
+- Parameter **`iidm.import.xml.extensions`** was replaced by **`iidm.import.xml.included.extensions`**
+- Parameter **`iidm.export.xml.extensions`** was replaced by **`iidm.export.xml.included.extensions`**
 
 
 ### TCK
