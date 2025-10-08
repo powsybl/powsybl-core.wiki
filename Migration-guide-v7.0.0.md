@@ -51,9 +51,10 @@ Geographical data for lines was previously divided between aerial lines and unde
 #### Filtering import and export extensions
 - Method `AbstractOptions.setExtensions(Set<String>)` was renamed `setIncludedExtensions(Set<String>)`
 - Method `AbstractOptions.addExtension(String)` was renamed `addIncludedExtension(String)`
-- Parameter **`iidm.import.xml.extensions`** was replaced by **`iidm.import.xml.included.extensions`**
-- Parameter **`iidm.export.xml.extensions`** was replaced by **`iidm.export.xml.included.extensions`**
-
+- Property **`"iidm.import.xml.extensions"`** was replaced by **`"iidm.import.xml.included.extensions"`**
+  - As a consequence `AbstractTreeDataImporter.EXTENSIONS_LIST` was replaced by `AbstractTreeDataImporter.EXTENSIONS_INCLUDED_LIST`
+- Property **`"iidm.export.xml.extensions"`** was replaced by **`"iidm.export.xml.included.extensions"`**
+  - As a consequence `AbstractTreeDataExporter.EXTENSIONS_LIST` was replaced by `AbstractTreeDataExporter.EXTENSIONS_INCLUDED_LIST`
 
 ### TCK
 #### More defined ThreeWindingsTransformerAdder checks
