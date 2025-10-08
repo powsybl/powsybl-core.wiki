@@ -223,21 +223,8 @@ The `ContainersMapping#create(...)` method has an additional parameter: an integ
 
 ## Load flow
 ### Improve loadflow run parameters
-A new methods has been added to the loadflow provider API: `LoadFlowProvider.run(Network, String, LoadFlowRunParameters)`.
-
-Some methods have been deprecated in the loadflow API. Users should switch to the new API:
-| Deprecated method | New method |
-|----------------------------|------------------|
-|`runAsync(Network, String, ComputationManager, LoadFlowParameters, ReportNode)`|`runAsync(Network, String, LoadFlowRunParameters)`|
-|`runAsync(Network, String, ComputationManager, LoadFlowParameters)`|`runAsync(Network, String, LoadFlowRunParameters)`|
-|`runAsync(Network, ComputationManager, LoadFlowParameters)`|`runAsync(Network, LoadFlowRunParameters)`|
-|`run(Network, String, ComputationManager, LoadFlowParameters, ReportNode)`|`run(Network, String, LoadFlowRunParameters)`|
-|`run(Network, String, ComputationManager, LoadFlowParameters)`|`run(Network, String, LoadFlowRunParameters)`|
-|`run(Network, ComputationManager, LoadFlowParameters)`|`run(Network, LoadFlowRunParameters)`|
-
-*Nota: this change has to be done for the `LoadFlow.Runner` methods and for the `LoadFlow` static methods.*
-
-The `run` method of the the `LoadFlowProvider` has also been modified. The method `run(Network, ComputationManager, String, LoadFlowParameters, ReportNode)` has been deprecated in favor of `run(Network, String, LoadFlowRunParameters)`.
+A new method has been added to the loadflow provider API: `LoadFlowProvider.run(Network, String, LoadFlowRunParameters)`. You should implement it if you are maintaining a loadflow model.
+The new `LoadFlowRunParameters` class gathers all the values that were previously used as other parameters in the `run` method.
 
 
 ## Dynamic simulation
@@ -259,12 +246,8 @@ You can find details on the configuration of each of them in their documentation
 This is not really a breaking change, but users should be aware that previously, the sensitivity analysis was run by default on the initial variant. Now, it is run on the current variant. In most of the cases, this change has no impact as the sensitivity analysis is run on a network with a single variant.
 
 ### Sensitivity analysis run parameters
-A new method has been added to the sensitivity analysis provider API: `SensitivityAnalysisProvider.run(Network, String, SensitivityFactorReader, SensitivityResultWriter, SensitivityAnalysisRunParameters)`. The old method `run(Network, ComputationManager, String, SensitivityFactorReader, SensitivityResultWriter, List<Contingency>, List<SensitivityVariableSet>, SensitivityAnalysisParameters, ComputationManager, ReportNode)` has been deprecated.
-
-The `run` and `runAsync` methods in the sensitivity analysis API have been updated: methods with parameters  `List<Contingency>`, `List<SensitivityVariableSet>`, `SensitivityAnalysisParameters`, `ComputationManager` and/or `ReportNode` have been deprecated in favor of their equivalent using `SensitivityAnalysisRunParameters`.
-Users should switch to the new API:
-
-*Nota: this change has to be done for the `SensitivityAnalysis.Runner` methods and for the `SensitivityAnalysis` static methods.*
+A new method has been added to the sensitivity analysis provider API: `SensitivityAnalysisProvider.run(Network, String, SensitivityFactorReader, SensitivityResultWriter, SensitivityAnalysisRunParameters)`. You should implement it if you are maintaining a sensitivity analysis model.
+The new `SensitivityAnalysisRunParameters` class gathers all the values that were previously used as other parameters in the `run` method.
 
 
 ## Removed deprecated classes and methods
@@ -396,3 +379,31 @@ While it was possible before, checks on the 3WT legs now have to be done during 
 
 
 # ![Deprecated](https://img.shields.io/badge/-Deprecated-blue.svg) Deprecated methods
+
+## Loadflow
+### Loadflow API deprecated methods
+
+Some methods have been deprecated in the loadflow API. Users should switch to the new API:
+| Deprecated method | New method |
+|----------------------------|------------------|
+|`runAsync(Network, String, ComputationManager, LoadFlowParameters, ReportNode)`|`runAsync(Network, String, LoadFlowRunParameters)`|
+|`runAsync(Network, String, ComputationManager, LoadFlowParameters)`|`runAsync(Network, String, LoadFlowRunParameters)`|
+|`runAsync(Network, ComputationManager, LoadFlowParameters)`|`runAsync(Network, LoadFlowRunParameters)`|
+|`run(Network, String, ComputationManager, LoadFlowParameters, ReportNode)`|`run(Network, String, LoadFlowRunParameters)`|
+|`run(Network, String, ComputationManager, LoadFlowParameters)`|`run(Network, String, LoadFlowRunParameters)`|
+|`run(Network, ComputationManager, LoadFlowParameters)`|`run(Network, LoadFlowRunParameters)`|
+
+*Nota: this change has to be done for the `LoadFlow.Runner` methods and for the `LoadFlow` static methods.*
+
+The `run` method of the the `LoadFlowProvider` has also been modified. The method `run(Network, ComputationManager, String, LoadFlowParameters, ReportNode)` has been deprecated in favor of `run(Network, String, LoadFlowRunParameters)`.
+
+The new `LoadFlowRunParameters` class gathers all the values that were previously used as other parameters in the `run` methods.
+
+
+## Sensitivity analysis
+### Sensitivity analysis API deprecated methods
+
+The `run` and `runAsync` methods in the sensitivity analysis API have been updated: methods with parameters  `List<Contingency>`, `List<SensitivityVariableSet>`, `SensitivityAnalysisParameters`, `ComputationManager` and/or `ReportNode` have been deprecated in favor of their equivalent using `SensitivityAnalysisRunParameters` (this new class gathers all the values previously used as arguments of the `run` methods).
+Users should switch to the new API:
+
+*Nota: this change has to be done for the `SensitivityAnalysis.Runner` methods and for the `SensitivityAnalysis` static methods.*
