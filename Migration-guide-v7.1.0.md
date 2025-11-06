@@ -5,7 +5,7 @@
 #### Adaptations for IIDM 1.15
 Downstream projects should:
 
-- Check in their versionable extensions' serializers/deserializers (classes extending AbstractVersionableNetworkExtensionSerDe) that a `SerDeVersion` value support the new version (1.15) (usually, at least a `SerDeVersion` has its `maxIidmVersionExcluded` attribute set to `null`);
+- Check in their versionable extensions' serializers/deserializers (classes extending AbstractVersionableNetworkExtensionSerDe) that a `SerDeVersion` value supports the new version (1.15) (usually, at least a `SerDeVersion` has its `maxIidmVersionExcluded` attribute set to `null`. In this case, there is nothing to do the the SerDe.);
 
 - Upgrade the version in their XIIDM / JIIDM unit test files corresponding to the current version:
 
