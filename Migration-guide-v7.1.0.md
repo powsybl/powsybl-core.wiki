@@ -1,5 +1,21 @@
 # ![Breaking Change](https://img.shields.io/badge/-Breaking%20Change-red.svg) Breaking changes for all users 
 
+## IIDM
+### IIDM 1.15
+#### Adaptations for IIDM 1.15
+Downstream projects should:
+
+- Check in their versionable extensions' serializers/deserializers (classes extending AbstractVersionableNetworkExtensionSerDe) that a `SerDeVersion` value support the new version (1.15) (usually, at least a `SerDeVersion` has its `maxIidmVersionExcluded` attribute set to `null`);
+
+- Upgrade the version in their XIIDM / JIIDM unit test files corresponding to the current version:
+
+  - For ".xiidm" or ".xml" files: replace `xmlns:iidm="http://www.powsybl.org/schema/iidm/1_14"` with `xmlns:iidm="http://www.powsybl.org/schema/iidm/1_15"`;
+
+  - For ".json" or ".jiidm" files: replace `"version" : "1.14"` with `"version" : "1.15"`.
+
+
+
+
 ## CGMES
 ### Renaming CGMES shortcircuit package
 Package `com.powsybl.cgmes.shorcircuit` was renamed into `com.powsybl.cgmes.shortcircuit`. (Fixes "shor**t**" )
