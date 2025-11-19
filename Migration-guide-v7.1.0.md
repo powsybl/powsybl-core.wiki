@@ -34,6 +34,13 @@ Custom IIDM implementations should adapt to the updated AC/DC Converters validat
 - `com.powsybl.iidm.network.tck.AbstractAcDcConverterTest#testCreationError`
 - `com.powsybl.iidm.network.tck.AbstractAcDcConverterTest#testTwoAcTerminals`
 
+## Droop control mode for AC/DC converters
+
+If you defined your own IIDM implementation, you should:
+- Write your own implementations of `DroopCurve` and `DroopCurveAdder`
+- Implement the following methods in your `AcDcConverter` implementations:
+  - `DroopCurveAdder newDroopCurve()`
+  - `DroopCurve getDroopCurve()`
 
 
 <br/>
