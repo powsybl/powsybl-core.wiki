@@ -24,6 +24,26 @@ Package `com.powsybl.cgmes.shorcircuit` was renamed into `com.powsybl.cgmes.shor
 - `DCLinkUpdate.DefaultData` record has 2 new attributes `double poleLosses1` and `double poleLosses2`.
 - CGMES conversion's `com.powsybl.cgmes.conversion.elements.transformers.TapChanger` class has no more `setSolvedTapPosition(Integer)` and `Integer getSolvedTapPosition()` methods.
 
+## CGMES metadata models cleanup
+
+The CGMES profile IDs are no more stored as properties of the network at the import.
+They were previously stored twice: as properties and in the CgmesMetadataModels extension.
+
+If you relied on these properties, you can replace your usages:
+
+```java
+String id = network.getProperty(Conversion.CGMES_PREFIX_ALIAS_PROPERTIES + profile + "_ID");
+```
+
+by
+
+```java
+CgmesMetadataModels models = network.getExtension(CgmesMetadataModels.class);
+CgmesMetadataModel profileModel = models.getModelForSubset(CgmesSubset.valueOf(profile)).orElseThrow();
+String id = profileModel.getId();
+```
+
+
 
 <br/>
 
