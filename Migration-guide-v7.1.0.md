@@ -101,6 +101,9 @@ If you defined your own IIDM implementation, you should:
 
 <br/>
 
+## Contingency
+### List package renaming
+All classes from `com.powsybl.contingency.contingency.list` package have been moved to `com.powsybl.contingency.list`.
 
 # ![Deprecated](https://img.shields.io/badge/-Deprecated-blue.svg) Deprecated methods
 
