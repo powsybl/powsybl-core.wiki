@@ -43,6 +43,38 @@ CgmesMetadataModel profileModel = models.getModelForSubset(CgmesSubset.valueOf(p
 String id = profileModel.getId();
 ```
 
+### CIM characteristics cleanup
+
+The topology kind of the imported CGMES dataset is no more stored as properties of the network at the import.
+It was previously stored twice: as a property and in the CimCharacteristics extension.
+
+If you relied on this property, you can replace your usages:
+
+```java
+String topologyKind = network.getProperty(Conversion.NETWORK_PS_CGMES_MODEL_DETAIL);
+
+// Possible values:
+// - Conversion.NETWORK_PS_CGMES_MODEL_DETAIL_BUS_BRANCH (="bus-branch")
+// - Conversion.NETWORK_PS_CGMES_MODEL_DETAIL_NODE_BREAKER (="node-breaker")
+```
+
+by
+
+```java
+CimCharacteristics cimCharacteristics = network.getExtension(CimCharacteristics.class);
+CgmesTopologyKind topologyKind = cimCharacteristics.getTopologyKind();
+
+// Possible values:
+// - CgmesTopologyKind.NODE_BREAKER
+// - CgmesTopologyKind.BUS_BRANCH
+```
+
+As a consequence, the following constants (which are now useless) have been removed:
+- `Conversion.NETWORK_PS_CGMES_MODEL_DETAIL`;
+- `Conversion.NETWORK_PS_CGMES_MODEL_DETAIL_BUS_BRANCH`;
+- `Conversion.NETWORK_PS_CGMES_MODEL_DETAIL_NODE_BREAKER`.
+
+
 
 
 <br/>
