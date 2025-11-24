@@ -98,6 +98,11 @@ If you defined your own IIDM implementation, you should:
   - `DroopCurveAdder newDroopCurve()`
   - `DroopCurve getDroopCurve()`
 
+## Store the locale targetV of a generator
+IIDM implementations should now implement the following new methods:
+- `Generator.getEquivalentLocalTargetV()`
+- `Generator.setTargetV(double targetV, double equivalentLocalTargetV)`
+- `GeneratorAdder.setTargetV(double targetV, double equivalentLocalTargetV)`
 
 <br/>
 
