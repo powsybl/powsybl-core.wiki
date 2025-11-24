@@ -75,6 +75,27 @@ As a consequence, the following constants (which are now useless) have been remo
 - `Conversion.NETWORK_PS_CGMES_MODEL_DETAIL_NODE_BREAKER`.
 
 
+## Commons
+### Removal of ReportNode withMessageTemplate(String, String)
+The deprecated `ReportNodeAdderOrBuilder.withMessageTemplate(String key, String messageTemplate)` method was removed.  
+If you still use it, you have two options:
+
+#### Option 1: internationalize your application/library
+You can internationalize your application/library.  On this subject, see:
+  - the powsybl-core 6.7.0 migration guide, section "[Report node V3 for i18n](https://github.com/powsybl/powsybl-core/wiki/Migration-guide-v6.7.0)";
+  - the "[Internationalization](https://powsybl.readthedocs.io/projects/powsybl-core/en/v6.8.1/user/functional_logs/i18n.html)" page in ReadTheDocs.
+
+When creating a new root report node, you should now use `withMessageTemplate(templateKey)` to use a template defined in your i18n bundle.
+
+#### Option 2: use the loose mode
+If you don't want to internationalize your application/library, you can use the ReportNode loose mode. To do this:
+- at the root `ReportNode` creation, call `.withStrictMode(false)` on the builder.
+- every time `ReportNodeAdderOrBuilder.withMessageTemplate(String key, String messageTemplate)` is used, remove the first parameter (`String key`).
+
+When the loose mode is set on a ReportNode, the missing keys will be directly displayed (with the values replacement support) instead of being replaced by a "Missing key" message.
+
+
+
 
 ## Contingency
 ### List package renaming
