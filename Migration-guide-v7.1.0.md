@@ -76,6 +76,9 @@ As a consequence, the following constants (which are now useless) have been remo
 
 
 
+## Contingency
+### List package renaming
+All classes from `com.powsybl.contingency.contingency.list` package have been moved to `com.powsybl.contingency.list`.
 
 <br/>
 
@@ -106,9 +109,6 @@ IIDM implementations should now implement the following new methods:
 
 <br/>
 
-## Contingency
-### List package renaming
-All classes from `com.powsybl.contingency.contingency.list` package have been moved to `com.powsybl.contingency.list`.
 
 # ![Deprecated](https://img.shields.io/badge/-Deprecated-blue.svg) Deprecated methods
 
