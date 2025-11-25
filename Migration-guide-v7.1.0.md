@@ -17,12 +17,19 @@ Downstream projects should:
 
 
 ## CGMES
-### Renaming CGMES shortcircuit package
-Package `com.powsybl.cgmes.shorcircuit` was renamed into `com.powsybl.cgmes.shortcircuit`. (Fixes "shor**t**" )
+### Detailed DC model CGMES import/export
+The `CgmesModel` interface has been modified, a new method must now be implemented:
+```java
+PropertyBags dcNodes();
+```
 
 ### SV data at CGMES update
 - `DCLinkUpdate.DefaultData` record has 2 new attributes `double poleLosses1` and `double poleLosses2`.
 - CGMES conversion's `com.powsybl.cgmes.conversion.elements.transformers.TapChanger` class has no more `setSolvedTapPosition(Integer)` and `Integer getSolvedTapPosition()` methods.
+
+### Renaming CGMES shortcircuit package
+Package `com.powsybl.cgmes.shorcircuit` was renamed into `com.powsybl.cgmes.shortcircuit`. (Fixes "shor**t**" )
+
 
 ### CGMES metadata models cleanup
 
