@@ -108,6 +108,20 @@ When the loose mode is set on a ReportNode, the missing keys will be directly di
 ### List package renaming
 All classes from `com.powsybl.contingency.contingency.list` package have been moved to `com.powsybl.contingency.list`.
 
+
+## LoadFlow
+### Specific LoadFlow parameters
+
+`LoadFlowProvider`s should now implement `getRawSpecificParameters` (new method) instead of `getSpecificParameters`.
+
+`getSpecificParameters` is now meant to override values if a default loadflow parameter loader is available. The default implementation of the `LoadFlowProvider` interface honors the contract and is based on `getRawSpecificParameters`.
+
+`LoadFlowProvider` implementations can just rename their old method `getSpecificParameters` to `getRawSpecificParameters`.
+
+
+
+
+
 <br/>
 
 
