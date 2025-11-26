@@ -119,6 +119,33 @@ All classes from `com.powsybl.contingency.contingency.list` package have been mo
 `LoadFlowProvider` implementations can just rename their old method `getSpecificParameters` to `getRawSpecificParameters`.
 
 
+### Run a load flow only on the main synchronous component
+
+#### Enum Update
+The `ConnectedComponentMode` enum has been replaced by `ComponentMode`.
+The mapping between the 2 enums is the following:
+| Before | After |
+| --- | --- |
+| `ConnectedComponentMode.MAIN` | `ComponentMode.MAIN_CONNECTED` |
+| `ConnectedComponentMode.ALL` | `ComponentMode.ALL_CONNECTED` |
+
+A new value was also introduced: `ComponentMode.MAIN_SYNCHRONOUS`.
+
+#### Default component mode
+The default (connected) component mode was previously stored in `LoadFlowParameters.DEFAULT_CONNECTED_COMPONENT_MODE`. This constant was replaced by `LoadFlowParameters.DEFAULT_COMPONENT_MODE`. Its value ensure that **the default behavior is the same as before**.
+
+#### Updated Accessor Methods
+The corresponding accessor methods of `LoadFlowParameters` have been renamed and use the new enum now:
+- `setConnectedComponentMode(...)` becomes `public LoadFlowParameters setComponentMode(ComponentMode componentMode)`
+- `getConnectedComponentMode()` becomes `public ComponentMode getComponentMode()`
+
+#### Changes to do on your LoadFlow parameters configuration files
+In your LoadFlow parameters configuration files, you need to update the following parameters using this mapping:
+
+| Before | After |
+| --- | --- |
+| `connectedComponentMode: MAIN` | `componentMode: MAIN_CONNECTED` |
+| `connectedComponentMode: ALL` | `componentMode: ALL_CONNECTED`|
 
 
 
