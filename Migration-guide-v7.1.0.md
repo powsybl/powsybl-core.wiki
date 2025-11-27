@@ -112,6 +112,16 @@ When the loose mode is set on a ReportNode, the missing keys will be directly di
 ### List package renaming
 All classes from `com.powsybl.contingency.contingency.list` package have been moved to `com.powsybl.contingency.list`.
 
+### DC contingencies
+New contingency types have been added, users should now expect to get the following types of contingencies as well:
+
+| ContingencyElementType | Contingency |
+|-----------------------------------|-------------------|
+| VOLTAGE_SOURCE_CONVERTER | VoltageSourceConverterContingency |
+| DC_LINE | DcLineContingency |
+| DC_GROUND | DcGroundContingency |
+| DC_NODE | DcNodeContingency |
+
 
 ## LoadFlow
 ### Specific LoadFlow parameters
@@ -179,6 +189,13 @@ IIDM implementations should now implement the following new methods:
 - `Generator.getEquivalentLocalTargetV()`
 - `Generator.setTargetV(double targetV, double equivalentLocalTargetV)`
 - `GeneratorAdder.setTargetV(double targetV, double equivalentLocalTargetV)`
+
+## New DcTerminal methods
+The classes implementing `DcTerminal` now have to implement the following new methods:
+- `void traverse(TopologyTraverser traverser)`
+- `void traverse(DcTerminal.TopologyTraverser traverser, TraversalType traversalType)`
+- `boolean disconnect()`
+
 
 <br/>
 
