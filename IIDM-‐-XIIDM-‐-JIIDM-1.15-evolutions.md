@@ -24,3 +24,18 @@ You can find more examples, with the different DC elements, here:
 - [VoltageSourceConverter](https://github.com/powsybl/powsybl-core/blob/12b8e08fb4550a0a5f3ad2ae0be4a9ee552d2a26/iidm/iidm-serde/src/test/resources/V1_15/voltageSourceConverterRoundTripRef.xml)
 
 Note that these examples demonstrate only the IIDM serialization and are not suitable to perform computations.
+
+
+
+## Locale targetV of a generator
+Starting from this version, the generators have a new `equivalentLocalTargetV` attribute that is used to store the local voltage target consistent with the remote voltage target. This attribute is optional.
+
+When present, the value can be used by simulators that deactivate the remote voltage algorithms, or by dynamic simulators that use this voltage as a starting value.
+
+
+
+
+## Droop control mode for AC/DC converters
+It is now possible to set AC/DC converters in Droop control mode, with multiple segments droop.
+
+The droop control mode is use in post contingency loadflow, droop controlling converters introduce a linear relation between the steady-state deviation of DC voltage and the steady-state deviation of power setpoint. With multiple segments droop, the linear coefficient changes depending of the actual voltage of the converter.
