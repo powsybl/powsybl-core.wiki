@@ -22,3 +22,5 @@ You can find more examples, with the different DC elements, here:
 - [DcSwitch](https://github.com/powsybl/powsybl-core/blob/12b8e08fb4550a0a5f3ad2ae0be4a9ee552d2a26/iidm/iidm-serde/src/test/resources/V1_15/dcSwitchRoundTripRef.xml)
 - [LineCommutatedConverter](https://github.com/powsybl/powsybl-core/blob/12b8e08fb4550a0a5f3ad2ae0be4a9ee552d2a26/iidm/iidm-serde/src/test/resources/V1_15/lineCommutatedConverterRoundTripRef.xml)
 - [VoltageSourceConverter](https://github.com/powsybl/powsybl-core/blob/12b8e08fb4550a0a5f3ad2ae0be4a9ee552d2a26/iidm/iidm-serde/src/test/resources/V1_15/voltageSourceConverterRoundTripRef.xml)
+
+Note that these examples demonstrate only the IIDM serialization and are not suitable to perform computations.
