@@ -14,6 +14,10 @@ Downstream projects should:
   - For ".json" or ".jiidm" files: replace `"version" : "1.14"` with `"version" : "1.15"`.
 
 
+#### DC detailed model (de)serialization
+- `TerminalRefSerDe.resolve(String id, ThreeSides side, Network network)` takes an additional (nullable) `TerminalNumber` parameter, used to reference `AcDcConverter` **AC** terminals.
+  - It is now `TerminalRefSerDe.resolve(String id, ThreeSides side, TerminalNumber number, Network network)`.
+
 
 
 ## CGMES
