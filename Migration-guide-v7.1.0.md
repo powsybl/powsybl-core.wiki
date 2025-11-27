@@ -161,6 +161,12 @@ In your LoadFlow parameters configuration files, you need to update the followin
 | `connectedComponentMode: MAIN` | `componentMode: MAIN_CONNECTED` |
 | `connectedComponentMode: ALL` | `componentMode: ALL_CONNECTED`|
 
+## TimeSeries
+### (Un)compressed streams and iterators for compressed TimeSeries
+
+TimeSeries and DataChunk implementations now have to implement at least the methods `TimeSeries.uncompressedStream()` and `DataChunk.uncompressedStream(TimeSeriesIndex index)`.
+Since the default methods `stream()` and `iterator()` now defaults to there uncompressed version, users have to change to `compressedStream()` or `compressedIterator()` to get exactly the same behavior as before.
+
 
 
 <br/>
