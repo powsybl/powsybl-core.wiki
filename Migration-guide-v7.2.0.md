@@ -15,7 +15,10 @@ Downstream projects should:
 
 
 
+## Documentation
 
+### Building ReadTheDoc
+Building the ReadTheDoc now requires Python 3.12 or a more recent version instead of Python 3.9.
 
 
 <br/>
