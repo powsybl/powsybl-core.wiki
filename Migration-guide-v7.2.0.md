@@ -14,7 +14,6 @@ Downstream projects should:
   - For ".json" or ".jiidm" files: replace `"version" : "1.15"` with `"version" : "1.16"`.
 
 
-
 ## Documentation
 
 ### Building ReadTheDoc
@@ -28,6 +27,12 @@ Building the ReadTheDoc now requires Python 3.12 or a more recent version instea
 
 
 # ![Custom IIDM Impl](https://img.shields.io/badge/Custom%20IIDM%20Impl-8A2BE2.svg) Notice for custom IIDM implementations maintainers
+
+
+## IIDM
+### Add network case in `getIdentifiableStream`
+Custom IIDM implementations maintainers should handle the network case in `Network.getIdentifiableStream()`.
+In this case, it should return a stream with the current network and its subnetworks.
 
 
 <br/>
