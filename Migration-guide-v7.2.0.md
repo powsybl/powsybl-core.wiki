@@ -25,10 +25,10 @@ Starting from this version, the previously named "DanglingLine" equipment was re
 
 To adapt your code, you have basically to replace in your code the following strings of characters:
 
-| String to replace | Replacement |
-|---|---|
+| String to replace | Replacement | Comment |
+|---|---|---|
 | `"DanglingLine"` | `"BoundaryLine"` |
-| `"danglingLine"` | `"boundaryLine"` |
+| `"danglingLine"` | `"boundaryLine"` | Not in the IIDM files < v1.16 |
 | `"DANGLING_LINE"` | `"BOUNDARY_LINE"` |
 | `"dangling-line"` | `"boundary-line"` |
 
