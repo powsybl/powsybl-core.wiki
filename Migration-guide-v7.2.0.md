@@ -256,6 +256,189 @@ In the messages of the following ReportNode keys, some variables were renamed:
 </details>
 
 
+## Sensitivity analysis with operator strategies
+
+### Purpose
+With the previous PowSyBl versions, sensitivity analyses could be ran on N and post-contingency states.
+Now, these analyses can also be ran to calculate sensitivity values on post operator strategy states.
+
+### Refactoring
+#### Generalities
+In order to have access to the operator strategies related objects in the sensitivity analysis API, these objects were moved from the security analysis API to the contingency API.
+
+#### Package changes
+The following classes were moved:
+
+| Class | Old package | New package |
+|---|---|---|
+| `BusBreakerViolationLocation` | `com.powsybl.security` | `com.powsybl.contingency.violations` |
+| `LimitViolation` | `com.powsybl.security` | `com.powsybl.contingency.violations` |
+| `LimitViolationBuilder` | `com.powsybl.security` | `com.powsybl.contingency.violations` |
+| `LimitViolationFilter` | `com.powsybl.security` | `com.powsybl.contingency.violations` |
+| `LimitViolationHelper` | `com.powsybl.security` | `com.powsybl.contingency.violations` |
+| `LimitViolationType` | `com.powsybl.security` | `com.powsybl.contingency.violations` |
+| `LimitViolations` | `com.powsybl.security` | `com.powsybl.contingency.violations` |
+| `LoadingLimitType` | `com.powsybl.security.detectors` | `com.powsybl.contingency.violations` |
+| `NodeBreakerViolationLocation` | `com.powsybl.security` | `com.powsybl.contingency.violations` |
+| `ViolationLocation` | `com.powsybl.security` | `com.powsybl.contingency.violations` |
+
+
+The following packages were renamed:
+
+| Old name | New name |
+|---|---|
+| `com.powsybl.security.condition` | `com.powsybl.contingency.strategy.condition` |
+| `com.powsybl.security.json` | `com.powsybl.contingency.json` |
+| `com.powsybl.security.strategy` | `com.powsybl.contingency.strategy` |
+
+
+#### Maven artifacts
+All the classes whose package changed due to this refactoring were moved from the `powsybl-security-analysis-api` maven artifact to the `powsybl-contingency-api` one.
+Since this latter depends on the first one, this change is transparent for all users. But if you only use classes from the contingency API, you may consider replacing the security analysis API dependency by the contingency API one.
+
+Note also the following dependency changes:
+- `powsybl-shortcircuit-api` no longer depends on `powsybl-security-analysis-api`, but now depends on `powsybl-contingency-api`.
+- `powsybl-contingency-api` now depends on `powsybl-action-api`.
+
+
+#### Jackson databind modules
+The (de)serialization of the following classes is now handled by the `ContingencyJsonModule` Jackson module instead of the `SecurityAnalysisJsonModule` and `DynamicSecurityAnalysisJsonModule` ones.
+- `LimitViolation`
+- `ViolationLocation`
+- `OperatorStrategy`
+- `OperatorStrategyList`
+- `ConditionalActions`
+- `Condition`
+
+Since `SecurityAnalysisJsonModule` and `DynamicSecurityAnalysisJsonModule` both extend from `ContingencyJsonModule`, this change is transparent for all users. But if you only use classes from the contingency module, you may consider registering the contingency module instead of the security analysis one.
+
+### Impact on the sensitivity analysis parameters
+#### `SensitivityAnalysisParameters` changes
+There's no breaking change on this class since the additional data needed to run a sensitivity analysis on operator strategies are optional. By default, without any change in the parameters, the sensitivity analysis will operate as previously: on N and N-k states.
+But since the parameters can have more data than before, their serialization format changes.
+
+#### New version for sensitivity analysis parameters files
+
+For sensitivity analysis parameters files, a new version, the 1.2, was introduced. Differences with the previous version are:
+- a new field `"operator-strategies-calculation-mode"` was added:
+  - It represents the calculation mode used for operator strategies sensitivities.
+  - Its possible values are:
+    - "NONE" (default value): deactivate calculation of operator strategies sensitivities and only calculate N and N-K sensitivities;
+    - "ALL_CONTINGENCIES": calculate operator strategies for all contingencies in addition to N, N-K sensitivities;
+    - "ONLY_OPERATOR_STRATEGIES": only calculate operator strategies sensitivities and skip N and N-K sensitivities.
+
+
+### Impacts on the sensitivity analysis results
+#### Generalities
+Instead of having results by contingency id, the results are now associated with a `SensitivityStateStatus`, which describe the state (pre-contingency, post-contingency _n_, operatorStrategy _m_). This have impacts on the creation / consultation of this object, but also on its (de)serialization.
+
+#### `SensitivityAnalysisResult` changes
+##### Description
+In `SensitivityAnalysisResult`:
+- The `List<SensitivityContingencyStatus> contingencyStatuses` argument of the constructor was replaced by 3 arguments:
+  - `List<SensitivityStateStatus> stateStatuses`
+  - `List<String> contingencyIds`
+  - `List<String> operatorStrategyIds`
+- `getContingencyStatuses() ` was replaced by `getStateStatuses()`
+- The `String contingencyId` argument was replaced by a `SensitivityState state` argument in the following methods:
+  - `getSensitivityValue(...)`
+  - `getValues(...)`
+  - `getContingencyStatus(...)`
+  - `getFunctionReferenceValue(...)`
+
+##### Migration examples
+
+`SensitivityAnalysisResult` object creation:
+```patch
+- SensitivityValue value1 = new SensitivityValue(0, 0, 1d, 2d);
+- SensitivityValue value2 = new SensitivityValue(1, -1, 3d, 4d);
++ SensitivityValue value1 = new SensitivityValue(0, 0, -1, 1d, 2d);  // -1: no operator strategy
++ SensitivityValue value2 = new SensitivityValue(1, -1, -1, 3d, 4d);  // -1: no operator strategy
+
+
+- List<SensitivityAnalysisResult.SensitivityContingencyStatus> contingencyStatus = new ArrayList<>();
+- contingencyStatus.add(new SensitivityAnalysisResult.SensitivityContingencyStatus("NHV1_NHV2_2", SensitivityAnalysisResult.Status.SUCCESS));
+- contingencyStatus.add(new SensitivityAnalysisResult.SensitivityContingencyStatus("NHV2_NHV3", SensitivityAnalysisResult.Status.NO_IMPACT));
+
++ List<SensitivityAnalysisResult.SensitivityStateStatus> stateStatuses = new ArrayList<>();
++ stateStatuses.add(new SensitivityAnalysisResult.SensitivityStateStatus(SensitivityState.postContingency("NHV1_NHV2_2"), SensitivityAnalysisResult.Status.SUCCESS));
++ stateStatuses.add(new SensitivityAnalysisResult.SensitivityStateStatus(SensitivityState.postContingency("NHV2_NHV3"), SensitivityAnalysisResult.Status.NO_IMPACT));
++ List<String> contingencyIds = List.of("NHV1_NHV2_2", "NHV2_NHV3");
++ List<String> operatorStrategyIds = Collections.emptyList();
+
+
+List<SensitivityValue> values = List.of(value1, value2);
+- SensitivityAnalysisResult result = new SensitivityAnalysisResult(factors, contingencyStatus, values);
++ SensitivityAnalysisResult result = new SensitivityAnalysisResult(factors, stateStatuses, contingencyIds, operatorStrategyIds, values);
+```
+
+`SensitivityAnalysisResult` object usage:
+```patch
+- result.getValues("NHV1_NHV2_2")
++ result.getValues(SensitivityState.postContingency("NHV1_NHV2_2"))
+
+- result.getFunctionReferenceValue("NHV1_NHV2_2", "llll", SensitivityFunctionType.BRANCH_ACTIVE_POWER_1)
++ result.getFunctionReferenceValue(SensitivityState.postContingency("NHV1_NHV2_2"), "llll", SensitivityFunctionType.BRANCH_ACTIVE_POWER_1);
+
+- result.getSensitivityValue("NHV1_NHV2_2", "g", "l1", SensitivityFunctionType.BRANCH_ACTIVE_POWER_1, SensitivityVariableType.INJECTION_ACTIVE_POWER);
++ result.getSensitivityValue(SensitivityState.postContingency("NHV1_NHV2_2"), "g", "l1", SensitivityFunctionType.BRANCH_ACTIVE_POWER_1, SensitivityVariableType.INJECTION_ACTIVE_POWER);
+
+- result.getSensitivityValue(null, "g2", "l2", SensitivityFunctionType.BRANCH_ACTIVE_POWER_1, SensitivityVariableType.INJECTION_ACTIVE_POWER);
++ result.getSensitivityValue(SensitivityState.PRE_CONTINGENCY, "g2", "l2", SensitivityFunctionType.BRANCH_ACTIVE_POWER_1, SensitivityVariableType.INJECTION_ACTIVE_POWER)
+
+- if (result.getContingencyStatus("NHV1_NHV2_2") == SensitivityAnalysisResult.Status.SUCCESS)
++ if (result.getStateStatus(new SensitivityState("NHV1_NHV2_2", null)) == SensitivityAnalysisResult.Status.SUCCESS)
+```
+
+#### New version for sensitivity analysis result files
+A new version was introduced for the JSON format:
+- The version number is now "1.1"
+- It contains a `stateStatus` instead of the `contingencyStatus` one.
+- It contains the lists of the contingency ids (`contingencyIds`) and the operator strategy ids (`operatorStrategyIds`).
+
+##### Impact on the code
+The `SensitivityResultWriter` interface was slightly changed:
+- All its methods now take an additional `int operatorStrategyIndex` argument.
+  - Use `-1` when you don't have any operator strategy
+- The `writeContingencyStatus` method was replaced by a `writeStateStatus` one
+
+The following classes were renamed:
+
+| Old Name | New name |
+|---|---|
+| `SensitivityAnalysisResult.SensitivityContingencyStatus` | `SensitivityAnalysisResult.SensitivityStateStatus` |
+| `SensitivityContingencyStatusJsonSerializer` | `SensitivityStateStatusJsonSerializer` |
+| `SensitivityContingencyStatusJsonDeserializer` | `SensitivityStateStatusJsonDeserializer` |
+
+The following methods take additional parameters:
+- `SensitivityResultModelWriter`'s contructor now takes a new `List<OperatorStrategy>)` argument;
+- `SensitivityValue`'s contructor now takes a new `int operatorStrategyIndex` argument (= -1 when the value isn't related to an operator strategy);
+
+
+### "sensitivity-analysis" iTools command line
+
+- The `--output-contingency-file` option was replaced by a new `--output-state-status-file` option:
+  - This reflect the sensitivity analysis results content's change.
+- The command can take 2 new options:
+  - `--operator-strategies-file`: the operator strategies input file path
+  - `--actions-file`: the actions input file path
+
+- The result file formats changed:
+  - JSON:
+    - It is now a structured object containing the following fields:
+      - `sensitivityValues`: the list of the `SensitivityValue`s
+      - `stateStatus`: the list of the `SensitivityStateStatus`es
+      - `contingencyIds`: the list of the contigency ids
+      - `operatorStrategyIds`: the list op the operator strategy ids
+  - CSV:
+    - The `Sensitivity analysis result` table has a new `Operator strategy ID` column.
+    - The `Sensitivity analysis contingency status result` table:
+      - was renamed `Sensitivity analysis status result`;
+      - has a new `Status` column;
+      - and its `Contingency Status` column was renamed `Operator strategy ID`.
+
+
+
 
 ## Documentation
 
