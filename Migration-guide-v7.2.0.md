@@ -452,7 +452,7 @@ The API is done such that calls to methods that are supposed to work with a sing
 Code that does not use multiple operational limits group selected at the same is expected to still be working with the same result.
 
 
-### Code changes not releated to the security analysis API
+### Code changes not related to the security analysis API
 
 These changes may impact you if you have a special implementation of the limits detection.
 
