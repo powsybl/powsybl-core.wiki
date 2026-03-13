@@ -437,8 +437,60 @@ The following methods take additional parameters:
       - has a new `Status` column;
       - and its `Contingency Status` column was renamed `Operator strategy ID`.
 
+<br>
+
+## Multiple active operational limits groups
+### Overview / backward compatibility
+
+Starting from this PowSyBl release, several operational limits groups can be active on the same side of the same equipment.
+
+The API is done such that calls to methods that are supposed to work with a single selected operational limit groups per side still work as expected. This includes the following methods:
+-  `setSelectedOperationalLimitsGroup(String id)` will deselect all other selected groups and select the group corresponding to the provided ID. After this call, that group is the only selected group.
+- `cancelSelectedOperationalLimitsGroup()` would previously deselect the only selected group. It now deselects all the selected groups.
+- `getSelectedOperationalLimitsGroupId` and `getSelectedOperationalLimitsGroup` return the last selected group id / the group itself respectively. If this group is later unselected, another call of either of those methods should return the id / grouo that was the last selected before (if it is still selected), and so on...
+
+Code that does not use multiple operational limits group selected at the same is expected to still be working with the same result.
 
 
+### Code changes not releated to the security analysis API
+
+These changes may impact you if you have a special implementation of the limits detection.
+
+The constructors of the following classes take an additional `String operationalLimitsGroupId` parameter:
+- `AbstractDistinctLimitsContainer`
+- `IdenticalLimitsContainer`
+- `OverloadImpl`
+- `DefaultLimitsReducer`
+- `DefaultReducedLimitsContainer`
+- `LimitViolation`
+
+The constructor of `PermanentLimitCheckResult` takes 2 additional parameters:
+- double permanentLimitValue
+- String operationalLimitsGroupId
+
+The following interfaces have a new method `String getOperationalLimitsGroupId()` to implement:
+- LimitsContainer
+- Overload
+
+Methods returning a `Collection<LimitsContainer<L>>` instead of an `Optional<LimitsContainer<L>>` :
+- in `LimitsComputer` and its implementation classes:
+  - `computeLimits(...)`
+- in `AbstractLimitsComputerWithCache` and its subclasses:
+  - `computeUncachedLimits(...)`
+
+`BranchUtil.getOverloadDuration(Overload o1, Overload o2)` was removed
+
+
+The constructors of the following classes take an additional `String limitsGroupId` parameter:
+- `AbstractLimitsReducer`
+- `SimpleLimitsReducer`
+
+`AbstractLimitsReducerCreator.create` now takes an additional `String limitsGroupId` parameter.
+
+`OperationalLimitsGroupImpl` now takes a `Predicate<String>` in its constructor to check if the operationalLimitsGroup is selected, instead of the id of the selected group. `setSelectedGroupId(String)`, now useless, was removed.
+
+
+<br>
 
 ## Documentation
 
@@ -459,6 +511,46 @@ Building the ReadTheDoc now requires Python 3.12 or a more recent version instea
 ### Add network case in `getIdentifiableStream`
 Custom IIDM implementations maintainers should handle the network case in `Network.getIdentifiableStream()`.
 In this case, it should return a stream with the current network and its subnetworks.
+
+### Operational limits groups management
+
+Custom IIDM implementations' maintainers should:
+
+- In `FlowsLimitsHolder` implementations:
+  - implement the following methods:
+    - `Collection<String> getAllSelectedOperationalLimitsGroupIds()`
+    - `Collection<OperationalLimitsGroup> getAllSelectedOperationalLimitsGroups()`
+    - `void addSelectedOperationalLimitsGroups(String... ids)`
+    - `void deselectOperationalLimitsGroups(String... ids)`
+  - **change the behavior of the following methods**:
+    - `Optional<String> getSelectedOperationalLimitsGroupId()`
+      - It should now return the last selected group's id. If this group is later unselected, another call of this method should return the id of the group that was the last selected before (if it is still selected), and so on...
+    - `Optional<OperationalLimitsGroup> getSelectedOperationalLimitsGroup()`
+      - Same as the previous method, this one should return the last selected group, and handle a "history" of these.
+    - `void setSelectedOperationalLimitsGroup(String id)`
+      - Before setting `id` as selected, this method should unselect all the other groups.
+    - `void cancelSelectedOperationalLimitsGroup()`
+      - This method should unselect all the selected groups.
+    - `OperationalLimitsGroup getOrCreateSelectedOperationalLimitsGroup(...)`
+      - After calling this method, the returned group should be the only one selected (all other should be unselected).
+
+- In `Branch` implementations:
+  - implement the following methods:
+    - `Collection<OperationalLimitsGroup> getAllSelectedOperationalLimitsGroups(TwoSides side)`
+    - `Collection<String> getAllSelectedOperationalLimitsGroupIds(TwoSides side)`
+    - `void addSelectedOperationalLimitsGroups(TwoSides side, String... ids)`
+    - `void addSelectedOperationalLimitsGroupByPredicate(TwoSides side, Predicate<String> operationalLimitsGroupIdPredicate)`
+    - `void deselectOperationalLimitsGroups(TwoSides side, String... ids)`
+    - `Collection<Overload> checkAllTemporaryLimits(TwoSides side, double limitReductionValue, LimitType type)`
+      - A quick way could be to call the `LimitViolationUtils.checkAllTemporaryLimits(...)` method
+  - **remove the following methods:**
+    - `int getOverloadDuration()` (now a default method in `Branch`)
+
+- In `ThreeWindingsTransformer` implementations:
+  - **remove the following methods:**
+    - `int getOverloadDuration()` (now a default method in `ThreeWindingsTransformer`)
+
+
 
 
 <br/>
