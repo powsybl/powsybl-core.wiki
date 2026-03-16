@@ -526,6 +526,12 @@ Calls to it must be changed from `NamingStrategy.Identity()` to `IdentityNamingS
 Classes `FixedCgmesAliasNamingStrategy` and `SimpleCgmesAliasNamingStrategy` that were deriving `AbstractCgmesAliasNamingStrategy` have been removed.
 If you had your own CGMES naming strategy that was extending one of these, you must now derive the new `CgmesNamingStrategy` class.
 - `NamingStrategyFactory` doesn't contain `CGMES_FIX_ALL_INVALID_IDS` (equals to `cgmes-fix-all-invalid-ids`) anymore. `CGMES` (equals to `cgmes`) should be used instead. This is particularly the case in CGMES export, where property `iidm.export.cgmes.naming-strategy` cannot be equal to `cgmes-fix-all-invalid-ids` anymore: option value `cgmes` should be used instead.
+
+## Fix voltage limit import
+Public class `LoadingLimitsMapping` from `com.powsybl.cgmes.conversion` package has been renamed `LimitsMapping`.
+
+As a consequence, `Context.loadingLimitsMapping()` has been renamed `limitsMapping()`.
+
  
 <br>
 
