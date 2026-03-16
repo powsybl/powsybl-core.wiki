@@ -492,6 +492,36 @@ The constructors of the following classes take an additional `String limitsGroup
 
 <br>
 
+## CGMES
+### CGMES export doesn't alter the network
+Some constants names(`public static final String`) have been renamed in `Conversion` class of `com.powsybl.cgmes.conversion` package:
+- `PROPERTY_CGMES_GOVERNOR_SCD` is now `PROPERTY_GOVERNOR_SCD`
+- `PROPERTY_CGMES_SYNCHRONOUS_MACHINE_TYPE` is now `PROPERTY_SYNCHRONOUS_MACHINE_TYPE`
+- `PROPERTY_CGMES_REGULATION_CAPABILITY` is now `PROPERTY_REGULATION_CAPABILITY`
+- `PROPERTY_CGMES_DC_CONVERTER_UNIT` is now `PROPERTY_DC_CONVERTER_UNIT`
+
+The constant values remain identical.
+
+ The following public methods were removed:
+ - `CgmesExportContext.addIidmMappings(Network network)`
+ - `CgmesExportContext.getBaseVoltageByNominalVoltage(double nominalV)`
+ - `CgmesExportContext.getRegionsIds()`
+ - `CgmesExportContext.getRegionName(String regionId)`
+ - `CgmesExportContext.getSubRegionName(String subRegionId)`
+ - `CgmesExportUtil.cgmesTapChangerType(C eq, String tcId)`
+ - `CgmesExportUtil.setCgmesTapChangerType(C eq, String tapChangerId, String type)`
+ - `CgmesExportUtil.getTerminalId(Terminal t, CgmesExportContext context)`
+
+`RegulatingControlEq.writeRegulatingControlEq(...)` changed:
+- signature:
+  - its return type is now `void` instead of `String`
+  - its `Set<String> regulatingControlsWritten` was replaced by `String regulatingControlId`
+- behavior:
+  - the `regulatingControlId` is no more retrieved from the naming strategy but given as a parameter
+ 
+<br>
+
+
 ## Documentation
 
 ### Building ReadTheDoc
