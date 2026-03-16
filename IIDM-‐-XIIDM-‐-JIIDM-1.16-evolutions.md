@@ -1,8 +1,14 @@
-# Features
+# Renaming
 ## Dangling lines renaming
+Starting from this version, the previously named "DanglingLine" equipment are named "BoundaryLine".
 
-Starting from this version, the previously named "DanglingLine" equipment was renamed into "BoundaryLine".
+## Shunt compensator export name
+In the previous IIDM versions, shunt compensators were exported with the `shunt` tag in XIIDM and JIIDM.  
+Starting from this version, they are exported with the `shuntCompensator` tag.
 
+
+
+# Features
 
 ## Multiple active operational limits groups
 
@@ -15,7 +21,3 @@ The API is done such that calls to methods that are supposed to work with a sing
 
 Code that does not use multiple operational limits group selected at the same is expected to still be working with the same result.
 
-
-## Shunt compensator export name
-In the previous IIDM versions, shunt compensators were exported with the `shunt` tag in XIIDM and JIIDM.  
-Starting from this version, they are exported with the `shuntCompensator` tag.
