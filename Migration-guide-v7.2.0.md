@@ -595,6 +595,9 @@ Custom IIDM implementations' maintainers should:
     - `int getOverloadDuration()` (now a default method in `ThreeWindingsTransformer`)
 
 
+### Connectables disconnect behavior change
+Custom IIDM implementations' maintainers should modify their `Connectable.disconnect()` to only change the state of the **non-fictional** breakers, instead of all the breakers.
+
 
 
 <br/>
