@@ -518,6 +518,14 @@ The constant values remain identical.
   - its `Set<String> regulatingControlsWritten` was replaced by `String regulatingControlId`
 - behavior:
   - the `regulatingControlId` is no more retrieved from the naming strategy but given as a parameter
+
+### Refactor CGMES naming strategies
+- Nested class Identity inside of NamingStrategy interface has been moved out of the interface.
+Calls to it must be changed from `NamingStrategy.Identity()` to `IdentityNamingStrategy()`.
+- `AbstractCgmesAliasNamingStrategy` is no more abstract and has been renamed: `CgmesNamingStrategy`.
+Classes `FixedCgmesAliasNamingStrategy` and `SimpleCgmesAliasNamingStrategy` that were deriving `AbstractCgmesAliasNamingStrategy` have been removed.
+If you had your own CGMES naming strategy that was extending one of these, you must now derive the new `CgmesNamingStrategy` class.
+- `NamingStrategyFactory` doesn't contain `CGMES_FIX_ALL_INVALID_IDS` (equals to `cgmes-fix-all-invalid-ids`) anymore. `CGMES` (equals to `cgmes`) should be used instead. This is particularly the case in CGMES export, where property `iidm.export.cgmes.naming-strategy` cannot be equal to `cgmes-fix-all-invalid-ids` anymore: option value `cgmes` should be used instead.
  
 <br>
 
