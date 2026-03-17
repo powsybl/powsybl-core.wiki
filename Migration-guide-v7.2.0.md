@@ -527,10 +527,32 @@ Classes `FixedCgmesAliasNamingStrategy` and `SimpleCgmesAliasNamingStrategy` tha
 If you had your own CGMES naming strategy that was extending one of these, you must now derive the new `CgmesNamingStrategy` class.
 - `NamingStrategyFactory` doesn't contain `CGMES_FIX_ALL_INVALID_IDS` (equals to `cgmes-fix-all-invalid-ids`) anymore. `CGMES` (equals to `cgmes`) should be used instead. This is particularly the case in CGMES export, where property `iidm.export.cgmes.naming-strategy` cannot be equal to `cgmes-fix-all-invalid-ids` anymore: option value `cgmes` should be used instead.
 
-## Fix voltage limit import
+### Fix voltage limit import
 Public class `LoadingLimitsMapping` from `com.powsybl.cgmes.conversion` package has been renamed `LimitsMapping`.
 
 As a consequence, `Context.loadingLimitsMapping()` has been renamed `limitsMapping()`.
+
+### Don't store CgmesModelExtension by default at import
+
+In your `CgmesImportPostProcessor`-s implementations, the `process` method signature is changed from
+
+```java
+    @Override
+    public void process(Network network, TripleStore tripleStore) {
+         /* your implementation */
+    }
+```
+
+to
+
+```java
+    @Override
+    public void process(Network network, CgmesModel cgmesModel) {
+        // the triplestore can still be accessed with
+        TripleStore tripleStore = cgmesModel.tripleStore();
+         /* your implementation */
+    }
+```
 
  
 <br>
