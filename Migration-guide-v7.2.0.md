@@ -620,6 +620,40 @@ Custom IIDM implementations' maintainers should:
 ### Connectables disconnect behavior change
 Custom IIDM implementations' maintainers should modify their `Connectable.disconnect()` to only change the state of the **non-fictional** breakers, instead of all the breakers.
 
+### Properties on all objects
+
+Custom IIDM implementation maintainers should change the implementations of some interfaces.
+- The implementations of the following interfaces should also implement `PropertiesHolder`:
+  - `AreaBoundary`
+  - `LoadModel`
+  - `OperationalLimits`
+  - `OverloadManagementSystem.Tripping`
+  - `ReactiveCapabilityCurve.Point`
+  - `ReactiveLimits`
+  - `ShuntCompensatorModel`
+  - `ShuntCompensatorNonLinearModel.Section`
+  - `TapChanger`
+  - `TapChangerStep`
+  - `TemporaryLimit`
+
+- The implementations of the following interfaces should implement `BasePropertiesHolder`. If you don't already inherit from another class, you can just inherit from `AbstractBasePropertiesHolder` which already implement all the methods of the interface:
+  - `ExponentialLoadModelAdder`
+  - `OperationalLimitsAdder`
+  - `OverloadManagementSystemAdder.TrippingAdder`
+  - `ReactiveCapabilityCurveAdder`
+  - `ReactiveCapabilityCurveAdder.PointAdder`
+  - `ShuntCompensatorLinearModelAdder`
+  - `ShuntCompensatorNonLinearModelAdder`
+  - `ShuntCompensatorNonLinearModelAdder.SectionAdder`
+  - `TapChangerAdder`
+  - `TapChangerStepAdder`
+  - `TemporaryLimitAdder`
+  - `ZipLoadModelAdder`
+
+TemporaryLimitAdder
+> TemporaryLimitAdder<A> addProperty(String testProperty, String testTemporaryLimit);
+
+For your adders' implementations, you can use `this.copyPropertiesTo(objectCreatedByTheAdder);` to copy the limits from the adder to the object created by the adder.
 
 
 <br/>
