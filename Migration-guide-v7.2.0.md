@@ -594,6 +594,10 @@ to
     }
 ```
 
+### CGMES test case removal
+The method `microGridBaseCaseDuplicateRegion()` of `CgmesConformity1ModifiedCatalog` has been removed. It was used for unit testing, but it relied on big a CGMES file ; this slowed the tests execution. If you still need to use it you can retrieve the methods at [this URL](https://github.com/powsybl/powsybl-core/blob/v6.7.0/cgmes/cgmes-conformity/src/main/java/com/powsybl/cgmes/conformity/CgmesConformity1ModifiedCatalog.java) and the corresponding CGMES files in [this directory](https://github.com/powsybl/powsybl-core/tree/v6.8.1/cgmes/cgmes-conformity/src/main/resources/conformity-modified/cas-1.1.3-data-4.0.3/MicroGrid/BaseCase/BC_BE_v2_duplicate_region).
+
+
  
 <br>
 
