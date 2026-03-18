@@ -489,6 +489,46 @@ The constructors of the following classes take an additional `String limitsGroup
 
 `OperationalLimitsGroupImpl` now takes a `Predicate<String>` in its constructor to check if the operationalLimitsGroup is selected, instead of the id of the selected group. `setSelectedGroupId(String)`, now useless, was removed.
 
+<br>
+
+## Security analysis
+### distributedActivePower in security analysis results
+
+
+* For Pre Contingency, Post Contingency, and Operator Strategy Conditional Actions results, older constructors were removed to encourage implementations to migrate to the new API. The only constructors available are now:
+
+```java
+public PreContingencyResult(LoadFlowResult.ComponentResult.Status status,
+                            LimitViolationsResult limitViolationsResult,
+                            NetworkResult networkResult,
+                            double distributedActivePower)
+```
+
+```java
+public PostContingencyResult(Contingency contingency,
+                             PostContingencyComputationStatus status,
+                             LimitViolationsResult limitViolationsResult,
+                             NetworkResult networkResult,
+                             ConnectivityResult connectivityResult,
+                             double distributedActivePower)
+```
+
+```java
+public OperatorStrategyResult(OperatorStrategy operatorStrategy,
+                              List<ConditionalActionsResult> conditionalActionsResults)
+
+public ConditionalActionsResult(String conditionalActionsId,
+                                PostContingencyComputationStatus status,
+                                LimitViolationsResult limitViolationsResult,
+                                NetworkResult networkResult,
+                                double distributedActivePower)
+```
+
+* If your Security Analysis implementation does not support `NetworkResult` and/or `ConnectivityResult` feature, empty results may be obtained with the `NetworkResult.empty()` and `ConnectivityResult.empty()` convenience methods.
+
+* If your Security Analysis implementation does not support reporting `distributedActivePower`, then `Double.NaN` must be reported.
+
+* If you are using the `SecurityAnalysisResultBuilder` (instead of using the constructors directly), use the new `public B setDistributedActivePower(double distributedActivePower)` method of the fluent API.
 
 <br>
 
