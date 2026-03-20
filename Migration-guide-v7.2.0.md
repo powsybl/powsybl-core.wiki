@@ -374,6 +374,9 @@ List<SensitivityValue> values = List.of(value1, value2);
 
 `SensitivityAnalysisResult` object usage:
 ```patch
+- result.getValues(null)
++ result.getValues(SensitivityState.PRE_CONTINGENCY)
+
 - result.getValues("NHV1_NHV2_2")
 + result.getValues(SensitivityState.postContingency("NHV1_NHV2_2"))
 
