@@ -2,6 +2,8 @@
 ## Dangling lines renaming
 Starting from this version, the previously named "DanglingLine" equipment are named "BoundaryLine".
 
+As a consequence, in the XIIDM and JIIDM files, these elements are now exported with the `boundaryLine` tag.
+
 ## Shunt compensator export name
 In the previous IIDM versions, shunt compensators were exported with the `shunt` tag in XIIDM and JIIDM.  
 Starting from this version, they are exported with the `shuntCompensator` tag.
@@ -21,3 +23,21 @@ The API is done such that calls to methods that are supposed to work with a sing
 
 Code that does not use multiple operational limits group selected at the same is expected to still be working with the same result.
 
+In the XIIDM and JIIDM files, the simple String attributes `selectedOperationalLimitsGroupId...` are now replaced by new attributes `selectedOperationalLimitsGroupIds...` (note the final 's') containing a list of Strings. In the XIIDM case, this list is a CSV-like String were the different elements are comma-separated (if an element has commas, they are escaped).
+
+## Increased support of properties
+
+IIDM "inner" objects implementing the following interfaces can now have properties:
+- `AreaBoundary`
+- `ExponentialLoadModel`
+- `OperationalLimits`
+- `OverloadManagementSystem.Tripping`
+- `ReactiveCapabilityCurve`
+- `ReactiveCapabilityCurve.Point`
+- `ShuntCompensatorLinearModel`
+- `ShuntCompensatorNonLinearModel`
+- `ShuntCompensatorNonLinearModel.Section`
+- `TapChanger`
+- `TapChangerStep`
+- `TemporaryLimit`
+- `ZipLoadModel`
