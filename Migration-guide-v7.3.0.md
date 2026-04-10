@@ -81,6 +81,20 @@ In the messages of the following ReportNode keys, some variables were renamed:
 
 <br>
 
+## Contingency
+### LimitViolation constructors deprecation
+If you are using the following constructors:
+- `LimitViolation(String subjectId, @Nullable String subjectName, String operationalLimitsGroupId, LimitViolationType limitType, @Nullable String limitName, int acceptableDuration, double limit, double limitReduction, double value, @Nullable ThreeSides side, @Nullable ViolationLocation voltageLocation)`
+- `LimitViolation(String subjectId, LimitViolationType limitType, double limit, double limitReduction, double value, ViolationLocation voltageLocation)`
+
+Then no change is required.
+
+Otherwise you can:
+- use `LimitViolationBuilder`, either with `new LimitViolationBuilder()` or with `LimitViolation.builder()`, add the values and then use `.build()`
+- use the constructor of `LimitViolation` with all the variables (mentionned above), and provide null values for all the variables you do not have a value for
+
+Note that if you were using a constructor and were providing null values to it, you do not need to do that with the Builder. Also note that the default `limitReduction` is 1 and the default `acceptableDuration` is `Integer.MAX_VALUE`.
+
 ## Security analysis
 ### TBD
 N/A
