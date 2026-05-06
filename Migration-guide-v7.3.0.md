@@ -115,7 +115,7 @@ The following dependencies have been replaced:
 ## Other
 
 ### PSS/E
-A few classes were either moved to a new package or removed entirely. This should however not impact users as those are internal classes and are not expected to be used directly.
+A few classes were either moved to a new package or removed entirely in the package `com.powsybl.psse.model.pf`. This should however not impact users as those are internal classes and are not expected to be used directly.
 
 <details><summary>Moved classes</summary>
 
