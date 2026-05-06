@@ -104,11 +104,55 @@ N/A
 <br>
 
 
-## Documentation
+## Dependencies
 
-### TBD
-N/A
+The following dependencies have been replaced:
 
+| Old dependency | New dependency |
+|----------------|----------------|
+| TBD            | TBD            |
+
+## Other
+
+### PSS/E
+A few classes were either moved to a new package or removed entirely. This should however not impact users as those are internal classes and are not expected to be used directly.
+
+<details><summary>Moved classes</summary>
+
+| Old classes                                                                    | New classes                                                      |
+|--------------------------------------------------------------------------------|------------------------------------------------------------------|
+| `c.p.p.m.pf.PsseSubstation.PsseSubstationEquipmentTerminal`                    | `c.p.p.m.pf.internal.PsseSubstationEquipmentTerminal`            |
+| `c.p.p.m.pf.PsseSubstation.PsseSubstationEquipmentTerminalCommonStart`         | `c.p.p.m.pf.internal.PsseSubstationEquipmentTerminalCommonStart` |
+| `c.p.p.m.pf.PsseSubstation.PsseSubstationEquipmentTerminalx`                   | `c.p.p.m.pf.internal.PsseSubstationEquipmentTerminalx`           |
+| `c.p.p.m.pf.PsseSubstation.PsseSubstationNode`                                 | `c.p.p.m.pf.internal.PsseSubstationNode`                         |
+| `c.p.p.m.pf.PsseSubstation.PsseSubstationNodex`                                | `c.p.p.m.pf.internal.PsseSubstationNodex`                        |
+| `c.p.p.m.pf.PsseSubstation.PsseSubstationRecord`                               | `c.p.p.m.pf.internal.PsseSubstationRecord`                       |
+| `c.p.p.m.pf.PsseSubstation.PsseSubstationSwitchingDevice`                      | `c.p.p.m.pf.internal.PsseSubstationSwitchingDevice`              |
+| `c.p.p.m.pf.PsseSubstation.PsseSubstationSwitchingDevicex`                     | `c.p.p.m.pf.internal.PsseSubstationSwitchingDevicex`             |
+| `c.p.p.m.pf.PsseTransformer.TransformerImpedances`                             | `c.p.p.m.pf.internal.TransformerImpedances`                      |
+| `c.p.p.m.pf.PsseTransformer.TransformerWindingRecord`                          | `c.p.p.m.pf.internal.TransformerWindingRecord`                   |
+| `c.p.p.m.pf.PsseMultiTerminalDcTransmissionLine.PsseMultiTerminalDcBus`        | `c.p.p.m.pf.internal.PsseMultiTerminalDcBus`                     |
+| `c.p.p.m.pf.PsseMultiTerminalDcTransmissionLine.PsseMultiTerminalDcBusx`       | `c.p.p.m.pf.internal.PsseMultiTerminalDcBusx`                    |
+| `c.p.p.m.pf.PsseMultiTerminalDcTransmissionLine.PsseMultiTerminalDcConverter`  | `c.p.p.m.pf.internal.PsseMultiTerminalDcConverter`               |
+| `c.p.p.m.pf.PsseMultiTerminalDcTransmissionLine.PsseMultiTerminalDcConverterx` | `c.p.p.m.pf.internal.PsseMultiTerminalDcConverterx`              |
+| `c.p.p.m.pf.PsseMultiTerminalDcTransmissionLine.PsseMultiTerminalDcLink`       | `c.p.p.m.pf.internal.PsseMultiTerminalDcLink`                    |
+| `c.p.p.m.pf.PsseMultiTerminalDcTransmissionLine.PsseMultiTerminalDcLinkx`      | `c.p.p.m.pf.internal.PsseMultiTerminalDcLinkx`                   |
+| `c.p.p.m.pf.PsseMultiTerminalDcTransmissionLine.PsseMultiTerminalDcMain`       | `c.p.p.m.pf.internal.PsseMultiTerminalDcMain`                    |
+| `c.p.p.m.pf.io.TransformerImpedanceCorrectionTablesData.ZCorr33`               | `c.p.p.m.pf.internal.ZCorr33`                                    |
+| `c.p.p.m.pf.io.TransformerImpedanceCorrectionTablesData.ZCorr35First`          | `c.p.p.m.pf.internal.ZCorr35First`                               |
+| `c.p.p.m.pf.io.TransformerImpedanceCorrectionTablesData.ZCorr35Points`         | `c.p.p.m.pf.internal.ZCorr35Points`                              |
+| `c.p.p.m.pf.io.TransformerImpedanceCorrectionTablesData.ZCorr35X`              | `c.p.p.m.pf.internal.ZCorr35X`                                   |
+
+</details>
+
+<details><summary>Removed classes</summary>
+
+| Removed classes                               |
+|-----------------------------------------------|
+| `c.p.p.m.pf.io.WindingHeaderTransformer`      |
+| `c.p.p.m.pf.io.WindingRatesHeaderTransformer` |
+
+</details>
 
 <br/>
 
