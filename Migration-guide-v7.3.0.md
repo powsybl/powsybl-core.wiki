@@ -164,8 +164,15 @@ A few classes were either moved to a new package or removed entirely in the pack
 
 
 ## IIDM
-### TBD
-N/A
+### Add resistance to DC switch
+If you defined your own IIDM implementation, you should implement the following methods:
+
+- In  your `DcSwitch` implementation:
+  - `double getR()`
+  - `DcSwitch setR(double r)`
+- In your `DcSwitchAdder` implementation:
+  - `DcSwitchAdder setR(double r)`
+
 
 ### TBD
 N/A
