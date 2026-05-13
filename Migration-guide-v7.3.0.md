@@ -164,6 +164,16 @@ A few classes were either moved to a new package or removed entirely in the pack
 
 
 ## IIDM
+
+### Connect / disconnect on terminal, tie line, HVDC line
+Custom IIDM implementations' maintainers should modify:
+- `Terminal.disconnect()`
+- `TIeLine.disconnectBoundaryLines()`
+- `HvdcLine.disconnectConverterStations()`
+
+to only change the state of the **non-fictional** breakers, instead of all the breakers.
+
+
 ### Add resistance to DC switch
 If you defined your own IIDM implementation, you should implement the following methods:
 
