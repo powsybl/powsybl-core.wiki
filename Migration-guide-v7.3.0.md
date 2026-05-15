@@ -184,8 +184,18 @@ If you defined your own IIDM implementation, you should implement the following 
   - `DcSwitchAdder setR(double r)`
 
 
-### TBD
-N/A
+### More detailed error messages at temporary limits creation
+Custom IIDM implementations' maintainers should change the exception messages that may be encountered at the temporary limits creation:
+- When the value is `NaN`:
+  - `temporary limit value is not set for '<name>' within limit set '<operationalGroupId>'`
+- When the value is `< 0`:
+  - `temporary limit value must be >= 0 for '<name>' within limit set '<operationalGroupId>'`
+- When the acceptable duration is null:
+  - `acceptable duration is not set for '<name>' within limit set '<operationalGroupId>'`
+- When the acceptable duration is `< 0`:
+  - `acceptable duration must be >= 0 for '<name>' within limit set '<operationalGroupId'>`
+
+
 
 <br/>
 
