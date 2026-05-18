@@ -195,7 +195,10 @@ Custom IIDM implementations' maintainers should change the exception messages th
 - When the acceptable duration is `< 0`:
   - `acceptable duration must be >= 0 for '<name>' within limit set '<operationalGroupId'>`
 
-
+### Topology-specific error messages at equipment creation
+Custom IIDM implementations' maintainers should change the message of the validation exception that is thrown when an equipment is created in a `VoltageLevel` in node/breaker without specifying the node:
+- Before: `<equipment type> '<ID>': connectable bus is not set`
+- After: `<equipment type> '<ID>': node is not set`
 
 <br/>
 
