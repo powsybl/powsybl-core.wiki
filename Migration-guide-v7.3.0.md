@@ -105,12 +105,13 @@ N/A
 
 
 ## Dependencies
+- Univocity-parsers has been removed from the dependencies
 
-The following dependencies have been replaced:
+- The following dependencies have been replaced:
 
-| Old dependency | New dependency |
-|----------------|----------------|
-| TBD            | TBD            |
+  | Old dependency | New dependency |
+  |----------------|----------------|
+  | TBD            | TBD            |
 
 ## Other
 
@@ -156,6 +157,27 @@ A few classes were either moved to a new package or removed entirely in the pack
 
 <br/>
 
+### IEEE-CDF
+The following classes have been moved from `com.powsybl.ieeecdf.model` to `com.powsybl.ieeecdf.model.elements`:
+- `IeeeCdfBranch`
+- `IeeeCdfBus`
+- `IeeeCdfInterchangeData`
+- `IeeeCdfLossZone`
+- `IeeeCdfTieLine`
+- `IeeeCdfTitle`
+
+They now extend the new abstract class `AbstractIeeeElement`.
+
+The following classes have been moved from `com.powsybl.ieeecdf.model` to `com.powsybl.ieeecdf.model.conversion`:
+- `BranchSideConversion`
+- `BranchTypeConversion`
+- `BusTypeConversion`
+- `LocalDateConversion`
+- `SeasonConversion`
+
+They do not extend anymore the class `com.univocity.parsers.conversions.ObjectConversion`.
+
+`unused` attribute of `IeeeCdfBranch` and `IeeeCdfBus` were renamed `sequenceNumber`. Their setters and getters were renamed accordingly.
 
 
 
