@@ -100,6 +100,19 @@ N/A
 ### TBD
 N/A
 
+
+## Network modifications
+### Network modifications ReportNode messages
+The `voltageLevelRemovingEquipmentsLeftReport(...)` method of `ModificationReports` was replaced by the followings:
+- `voltageLevelNotRemovedWithRemainingBranches(...)`, that should be called when branches are still present on the voltage level to remove;
+- `voltageLevelNotRemovedWithNoBranch(...)`, that should be called when there are no remaining branches on the voltage level to remove.
+
+Also, in the report property files, the key `core.iidm.modification.voltageLevelRemovingEquipmentsLeft` was replaced by the followings:
+- `core.iidm.modification.voltageLevelNotRemovedWithRemainingBranches`, used when branches are still present;
+- `core.iidm.modification.voltageLevelNotRemovedWithNoBranch`, used when there are no remaining branches.
+
+
+
  
 <br>
 
