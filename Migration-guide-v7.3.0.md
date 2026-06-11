@@ -81,6 +81,27 @@ In the messages of the following ReportNode keys, some variables were renamed:
 
 <br>
 
+## Low loading limits
+In `iidm-api`, `ValidationUtil`, `checkLoadingLimits`and `checkPermanentLimit` now take an additional `DetectionKind` parameter.
+If you have the limit where this function is called, use `limit.getDetectionKind`.
+Otherwise, you can use a default value of `DetectionKind.HIGH` but this is not recommended, as any use of your code with a low limit might lead to a bug.
+
+The following methods of `ValidationUtil` take an additional `DetectionKind detectionKind` parameter:
+- `checkLoadingLimits(Validable validable, double permanentLimit, Collection<LoadingLimits.TemporaryLimit> temporaryLimits, ValidationLevel validationLevel, ReportNode reportNode)`
+- `checkPermanentLimit(Validable validable, double permanentLimit, Collection<LoadingLimits.TemporaryLimit> temporaryLimits, ValidationLevel validationLevel, ReportNode reportNode)`
+
+`getPermanentLimit()` and `setPermanentLimit(double)` of the following interfaces will throw an exception when called on an object with the detection kind `LOW`:
+- `CurrentLimits`
+- `ApparentPowerLimits`
+- `ActivePowerLimits`
+
+In addition, `getOriginalPermanentLimit()` and `getPermanentLimitReduction()` of the following classes will also throw an exception when called on an object with the detection kind `LOW`:
+- `AbstractReducedLoadingLimits`
+- `ReducedCurrentLimits`
+- `ReducedApparentPowerLimits`
+- `ReducedActivePowerLimits`
+
+
 ## Security analysis
 ### Limit Reductions
 The LimitReduction JSON format has been bump to version **1.2**. This is not a breaking change _per se_, but you should be aware of this if your project communicates with another one based on an older version of PowSyBl:
@@ -206,15 +227,6 @@ They do not extend anymore the class `com.univocity.parsers.conversions.ObjectCo
 
 ## IIDM
 
-### Connect / disconnect on terminal, tie line, HVDC line
-Custom IIDM implementations' maintainers should modify:
-- `Terminal.disconnect()`
-- `TIeLine.disconnectBoundaryLines()`
-- `HvdcLine.disconnectConverterStations()`
-
-to only change the state of the **non-fictional** breakers, instead of all the breakers.
-
-
 ### Add resistance to DC switch
 If you defined your own IIDM implementation, you should implement the following methods:
 
@@ -224,6 +236,23 @@ If you defined your own IIDM implementation, you should implement the following 
 - In your `DcSwitchAdder` implementation:
   - `DcSwitchAdder setR(double r)`
 
+### Loading limits detection kind
+
+Custom IIDM implementations' maintainers must implement the following methods:
+- in their `LoadingLimits` implementations:
+  - `DetectionKind getDetectionKind()`
+
+
+
+## Other
+
+### Connect / disconnect on terminal, tie line, HVDC line
+Custom IIDM implementations' maintainers should modify:
+- `Terminal.disconnect()`
+- `TIeLine.disconnectBoundaryLines()`
+- `HvdcLine.disconnectConverterStations()`
+
+to only change the state of the **non-fictional** breakers, instead of all the breakers.
 
 ### More detailed error messages at temporary limits creation
 Custom IIDM implementations' maintainers should change the exception messages that may be encountered at the temporary limits creation:
@@ -240,6 +269,8 @@ Custom IIDM implementations' maintainers should change the exception messages th
 Custom IIDM implementations' maintainers should change the message of the validation exception that is thrown when an equipment is created in a `VoltageLevel` in node/breaker without specifying the node:
 - Before: `<equipment type> '<ID>': connectable bus is not set`
 - After: `<equipment type> '<ID>': node is not set`
+
+
 
 <br/>
 
