@@ -118,6 +118,15 @@ A new version of security analysis parameters files, the 1.3, was introduced. Di
 ### Sensitivity factors reader
 The constructor of `SensitivityFactorJsonReader` now takes an additional `Network network` parameter. It is used to resolve busses from bus view ids, bus/breaker view ids and a busbar section ids.
 
+### Sensitivity analysis results format
+A new version of sensitivity analysis result files, the 1.2, was introduced.
+It allows to have factors with new sensitivity variable types:
+- `SHUNT_COMPENSATOR_SUSCEPTANCE`
+- `BRANCH_RESISTANCE`
+- `BRANCH_REACTANCE`
+- `BRANCH_ADMITTANCE`
+- `SVC_PILOT_POINT_TARGET_VOLTAGE`
+
 <br>
 
 ## CGMES
