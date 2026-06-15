@@ -286,6 +286,10 @@ Custom IIDM implementations' maintainers must implement the following methods:
   - `DetectionKind getDetectionKind()`
 
 
+### Only import/export active limits groups
+
+The `getAllSelectedOperationalLimitsGroups` methods of `Branch` and `FlowsLimitsHolder` now return a `List<OperationalLimitsGroup>` instead of a `Collection<OperationalLimitsGroup>`. A stable ordering when adding or deleting selected group is now required for these methods, and enforced by a TCK test.
+
 
 ## Other
 
