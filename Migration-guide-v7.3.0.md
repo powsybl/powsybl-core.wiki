@@ -129,6 +129,10 @@ It allows to have factors with new sensitivity variable types:
 
 <br>
 
+## AMPL
+### AMPL 1.3
+By default, the AMPL files are now generated with the new v1.3 format, adding new columns for batteries' voltage regulation.
+
 ## CGMES
 ### TBD
 N/A
