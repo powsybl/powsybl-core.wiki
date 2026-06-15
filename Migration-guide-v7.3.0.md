@@ -290,6 +290,12 @@ Custom IIDM implementations' maintainers must implement the following methods:
 
 The `getAllSelectedOperationalLimitsGroups` methods of `Branch` and `FlowsLimitsHolder` now return a `List<OperationalLimitsGroup>` instead of a `Collection<OperationalLimitsGroup>`. A stable ordering when adding or deleting selected group is now required for these methods, and enforced by a TCK test.
 
+### setConnectableBus with variants
+
+In the Bus/Breaker view, the connectable bus of the terminals is supposed to be managed by variant.  
+This wasn't the case for the IIDM in-memory implementation. This was fixed, and a unit tests was introduced in the TCK to cover this case.  
+Custom IIDM implementation maintainers may have adaptations to do in order to respect this new test.
+
 
 ## Other
 
