@@ -14,8 +14,35 @@ Downstream projects should:
   - For ".json" or ".jiidm" files: replace `"version" : "1.16"` with `"version" : "1.17"`.
 
 
-### TBD
-N/A
+### New setId method
+
+
+In the IIDM in-memory implementation (provided by `iidm-impl`), the `BoundaryLine#replaceId(String newId)` method was removed. You can use the new `Identifiable#setId(String id)` instead.
+
+The `DefaultNetworkListener` abstract class was removed; its empty implementation methods are now defined as default methods in the `NetworkListener` interface. If one of your classes extended `DefaultNetworkListener`, you just have to make it implement `NetworkListener` instead.
+
+Here are some examples of adaptations:
+```patch
+- public class MyListener extends DefaultNetworkListener {
++ public class MyListener implement NetworkListener {
+```
+
+```patch
+- NetworkListener listener = new DefaultNetworkListener() {
++ NetworkListener listener = new NetworkListener() {
+      @Override
+      public void onCreation(Identifiable identifiable) {
+          listenerCalled.setTrue();
+      }
+}
+```
+
+```patch
+- Mockito.mock(DefaultNetworkListener.class);
++ Mockito.mock(NetworkListener.class);
+```
+
+
 
 
 ### Detail of the renamed classes, methods, constants, ...
@@ -329,6 +356,14 @@ Custom IIDM implementations' maintainers should change the message of the valida
 - Before: `<equipment type> '<ID>': connectable bus is not set`
 - After: `<equipment type> '<ID>': node is not set`
 
+
+### setId method for Identifiables
+
+Custom IIDM implementations' maintainers should implement the following method:
+- `Identifiable#setId(String id)`
+
+They should also remove the following method:
+- `BoundaryLine#replaceId(String newId)`
 
 
 <br/>
