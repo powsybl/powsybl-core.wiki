@@ -307,6 +307,12 @@ Custom IIDM implementations' maintainers should modify:
 
 to only change the state of the **non-fictional** breakers, instead of all the breakers.
 
+### DC connectable connect and disconnect
+If you have your own implementation of `DcConnectable`, you must implement the following methods:
+- `boolean connectDc()`
+- `boolean disconnectDc()`
+
+
 ### More detailed error messages at temporary limits creation
 Custom IIDM implementations' maintainers should change the exception messages that may be encountered at the temporary limits creation:
 - When the value is `NaN`:
