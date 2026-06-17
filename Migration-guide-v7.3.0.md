@@ -324,7 +324,7 @@ This wasn't the case for the IIDM in-memory implementation. This was fixed, and 
 Custom IIDM implementation maintainers may have adaptations to do in order to respect this new test.
 
 
-## Extensions
+## Short-circuit
 ### Add homopolar conductance and susceptance to `LineFortescue`
 Custom IIDM implementation maintainers must implement the following methods:
 - in their `LineFortescue` implementations:
@@ -342,6 +342,18 @@ Custom IIDM implementation maintainers must implement the following methods:
   - `LineFortescueAdder withB1z(double b1z)`
   - `LineFortescueAdder withG2z(double g2z)`
   - `LineFortescueAdder withB2z(double b2z)`
+
+### Add magnetizing reactance to TwoWindingsTransformerFortescue
+
+Custom IIDM implementation maintainers must implement the following methods:
+
+- In their `TwoWindingsTransformerFortescue` implementations:
+  - `double getXm();`
+  - `void setXm(double xm);`
+  
+- In their `TwoWindingsTransformerFortescueAdder` implementations:
+  - `TwoWindingsTransformerFortescueAdder withXm(double xm);`
+
 
 ## Other
 
