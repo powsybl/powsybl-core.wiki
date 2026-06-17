@@ -324,6 +324,25 @@ This wasn't the case for the IIDM in-memory implementation. This was fixed, and 
 Custom IIDM implementation maintainers may have adaptations to do in order to respect this new test.
 
 
+## Extensions
+### Add homopolar conductance and susceptance to `LineFortescue`
+Custom IIDM implementation maintainers must implement the following methods:
+- in their `LineFortescue` implementations:
+  - `double getG1z()`
+  - `double getB1z()`
+  - `double getG2z()`
+  - `double getB2z()`
+  - `void setG1z(double g1z)`
+  - `void setB1z(double b1z)`
+  - `void setG2z(double g2z)`
+  - `void setB2z(double b2z)`
+  
+- in their `LineFortescueAdder` implementations:
+  - `LineFortescueAdder withG1z(double g1z)`
+  - `LineFortescueAdder withB1z(double b1z)`
+  - `LineFortescueAdder withG2z(double g2z)`
+  - `LineFortescueAdder withB2z(double b2z)`
+
 ## Other
 
 ### Connect / disconnect on terminal, tie line, HVDC line
