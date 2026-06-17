@@ -339,6 +339,12 @@ If you have your own implementation of `DcConnectable`, you must implement the f
 - `boolean connectDc()`
 - `boolean disconnectDc()`
 
+### Duplicates detected when merging networks
+The error message when elements with the same ID are found during network merge was changed to indicate which networks are concerned.
+- Before: `The following object(s) of type <type> exist(s) in both networks: [<duplicate_ids>]`
+- After: `The following object(s) of type <type> already exist in merged network when trying to merge network '<network_id_2>': [<duplicate_ids>]`
+
+Since some TCK unit tests check this message, custom IIDM implementation maintainers should adapt there merge method to have the same error message.
 
 ### More detailed error messages at temporary limits creation
 Custom IIDM implementations' maintainers should change the exception messages that may be encountered at the temporary limits creation:
