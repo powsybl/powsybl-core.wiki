@@ -323,6 +323,10 @@ In the Bus/Breaker view, the connectable bus of the terminals is supposed to be 
 This wasn't the case for the IIDM in-memory implementation. This was fixed, and a unit tests was introduced in the TCK to cover this case.  
 Custom IIDM implementation maintainers may have adaptations to do in order to respect this new test.
 
+### Active power limits for AC/DC converters
+- Implementations of `AcDcConverterAdder` will need to implement methods `setMinP` and `setMaxP` to set power limits of ACDC converters.
+- Implementations of `AcDcConverter` will need to implement methods `getMinP`, `setMinP`, `getMaxP` and `setMaxP`.
+- Default values are -Double.MAX_VALUE (resp. Double.MAX_VALUE) for minP (resp. maxP) so you only need to assign these bounds if you actually need them.
 
 ## Short-circuit
 ### Add homopolar conductance and susceptance to `LineFortescue`
