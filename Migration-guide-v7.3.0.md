@@ -340,6 +340,21 @@ Custom IIDM implementation maintainers may have adaptations to do in order to re
 - Implementations of `AcDcConverter` will need to implement methods `getMinP`, `setMinP`, `getMaxP` and `setMaxP`.
 - Default values are -Double.MAX_VALUE (resp. Double.MAX_VALUE) for minP (resp. maxP) so you only need to assign these bounds if you actually need them.
 
+### PQU diagram for reactive limits
+
+Custom IIDM implementation maintainers must implement the following interfaces:
+- `ReactiveCapabilityShape`
+- `ReactiveCapabilityShapeAdder`
+- `ReactiveCapabilityShapePlane`
+
+And the following method in their `ReactiveLimitsHolder` implementations
+ - `ReactiveCapabilityShapeAdder newReactiveCapabilityShape()`
+
+Note that:
+- this feature is in BETA for now. No TCK are available for now, since the format may change a little in the future.
+- these elements are not handled by the IIDM (de)serialization
+
+
 ## Short-circuit
 ### Add homopolar conductance and susceptance to `LineFortescue`
 Custom IIDM implementation maintainers must implement the following methods:
