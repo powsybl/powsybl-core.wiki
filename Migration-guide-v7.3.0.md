@@ -14,6 +14,18 @@ Downstream projects should:
   - For ".json" or ".jiidm" files: replace `"version" : "1.16"` with `"version" : "1.17"`.
 
 
+#### Permanent limit name
+
+In `iidm-api`:
+- `LimitViolationUtils.PERMANENT_LIMIT_NAME` has been removed. You can instead use `LoadingLimits.DEFAULT_PERMANENT_LIMIT_NAME`
+
+If you are using `iidm-impl`, the following changes might impact you:
+
+- `PermanentLimitInfo` now takes an additional name String, which corresponds to the name of the permanent limit.
+- `notifyPermanentLimitUpdate` now takes two new String arguments, `oldName` and `newName`.
+- `CurrentLimitsImpl`, `ApparentPowerLimitsImpl` and `ActivePowerLimitsImpl` constructors now take an additional `permanentLimitName` String argument.
+
+
 ### New setId method
 
 
