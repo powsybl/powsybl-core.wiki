@@ -5,8 +5,6 @@
 #### Adaptations for IIDM 1.17
 Downstream projects should:
 
-- TBD
-
 - Upgrade the version in their XIIDM / JIIDM unit test files corresponding to the current version:
 
   - For ".xiidm" or ".xml" files: replace `xmlns:iidm="http://www.powsybl.org/schema/iidm/1_16"` with `xmlns:iidm="http://www.powsybl.org/schema/iidm/1_17"`;
