@@ -15,7 +15,7 @@ Welcome to the powsybl-core wiki!
 
 | **XIIDM version**    | **supported since core version** |
 |:-------------------:|:------------------------:|
-|       *1.17 (next release)*       |          *7.3.0 (next release)*           |
+|       1.17       |          7.3.0           |
 |       1.16       |          7.2.0           |
 |       1.15       |          7.1.0           |
 |       1.14       |          6.8.0           |
