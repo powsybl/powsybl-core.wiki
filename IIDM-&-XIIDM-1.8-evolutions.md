@@ -11,7 +11,6 @@ Bus bus = voltageLevel.getBusBreakerView().getBus("B");
 bus.setFictitiousP0(10);
 ```
 
-Please note that these injections are not taken into account in open-loadflow yet.
 
 # Use targetP/targetQ instead of p0/q0 for IIDM Battery
 
