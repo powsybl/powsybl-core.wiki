@@ -26,6 +26,22 @@ If you have defined implementations of the `Matrix` interface, you must implemen
 - `void print(PrintStream out, List<String> rowNames, List<String> columnNames, PrintConfig config)`
 - `void print(PrintStream out, PrintConfig config)`
 
+## Load flow validation
+
+The following methods were renamed:
+
+| Class | Old name | New name |
+| --- | --- | --- |
+| `GeneratorsValidation` | `checkGenerators(Generator, ...)` | `checkGenerator(Generator, ...)` |
+| `GeneratorsValidation` | `checkGenerators(String, ...)` | `checkGenerator(String, ...)` |
+| `ShuntCompensatorsValidation` | `checkShunts(ShuntCompensator, ...)` | `checkShunt(ShuntCompensator, ...)` |
+| `ShuntCompensatorsValidation` | `checkShunts(String, ...)` | `checkShunt(String, ...)` |
+| `StaticVarCompensatorsValidation` | `checkSVCs(StaticVarCompensator, ...)` | `checkSVC(StaticVarCompensator, ...)` |
+| `StaticVarCompensatorsValidation` | `checkSVCs(String, ...)` | `checkSVC(String, ...)` |
+| `BusesValidation` | `checkBuses(Bus, ...)` | `checkBus(Bus, ...)` |
+| `BusesValidation` | `checkBuses(String, ...)` | `checkBus(String, ...)` |
+
+
 
 <br/>
 
