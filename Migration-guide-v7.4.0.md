@@ -20,6 +20,12 @@ The constructors of the following classes take an additional `permanentLimitName
 - `ReducedApparentPowerLimits`
 - `ReducedCurrentLimits`
 
+## Math
+### Matrix
+If you have defined implementations of the `Matrix` interface, you must implement the following methods:
+- `void print(PrintStream out, List<String> rowNames, List<String> columnNames, PrintConfig config)`
+- `void print(PrintStream out, PrintConfig config)`
+
 
 <br/>
 
