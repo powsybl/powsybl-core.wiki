@@ -11,6 +11,9 @@ Downstream projects should:
 
   - For ".json" or ".jiidm" files: replace `"version" : "1.17"` with `"version" : "1.18"`.
 
+### Other
+#### R on HVDC line
+Negative R values on HVDC lines are now forbidden.
 
 
 ## Reduced limits
@@ -59,7 +62,10 @@ The following methods were renamed:
 
 
 ## IIDM
-
+### R on HVDC line checks
+Custom IIDM implementations maintainers must:
+- ensure that all their implementations of `HvdcLineAdder` check that there is no negative r value (either check when setting r or when creating the HvdcLine with `add()`)
+- ensure that all their implementations of `HvdcLine` forbid negative r values in the `setR(...)` method.
 
 
 <br/>
