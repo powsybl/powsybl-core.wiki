@@ -5,11 +5,14 @@
 #### Adaptations for IIDM 1.18
 Downstream projects should:
 
+- Check in their versionable extensions' serializers/deserializers (classes extending `AbstractVersionableNetworkExtensionSerDe`) that a `SerDeVersion` value support the new version (1.18) (usually, at least a `SerDeVersion` has its `maxIidmVersionExcluded` attribute set to `null`);
+
 - Upgrade the version in their XIIDM / JIIDM unit test files corresponding to the current version:
+    - For ".xiidm" or ".xml" files: replace:
+        - `xmlns:iidm="http://www.powsybl.org/schema/iidm/1_17"` with `xmlns:iidm="http://www.powsybl.org/schema/iidm/1_18"`;
+        - `xmlns:iidm="http://www.powsybl.org/schema/iidm/equipment/1_17"` with `xmlns:iidm="http://www.powsybl.org/schema/iidm/equipment/1_18"`;
 
-  - For ".xiidm" or ".xml" files: replace `xmlns:iidm="http://www.powsybl.org/schema/iidm/1_17"` with `xmlns:iidm="http://www.powsybl.org/schema/iidm/1_18"`;
-
-  - For ".json" or ".jiidm" files: replace `"version" : "1.17"` with `"version" : "1.18"`.
+    - For ".json" or ".jiidm" files: replace `"version" : "1.17"` with `"version" : "1.18"`.
 
 ### Other
 #### R on HVDC line
