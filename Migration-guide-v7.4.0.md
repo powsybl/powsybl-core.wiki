@@ -53,6 +53,14 @@ The following methods were renamed:
 | `BusesValidation` | `checkBuses(String, ...)` | `checkBus(String, ...)` |
 
 
+## Refactor observability extensions
+
+In the InjectionObservability extension, the methods `getQualityP`, `getQualityQ` and `getQualityV` now return `Optional` values. It is either possible to adapt the code and use these `Optional`s or use the new methods `getNullableQualityP`, `getNullableQualityQ` and `getNullableQualityV` that return nullables. 
+
+In the BranchObservability extension, the methods `getQualityP1`, `getQualityP2`, `getQualityQ1` and `getQualityQ2` now return `Optional` values. It is either possible to adapt the code and use these `Optional`s or use the new methods `getNullableQualityP1`, `getNullableQualityP2`, `getNullableQualityQ1` and `getNullableQualityQ2` that return nullables. 
+
+
+
 
 <br/>
 
