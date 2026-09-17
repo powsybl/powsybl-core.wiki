@@ -15,8 +15,13 @@ Downstream projects should:
     - For ".json" or ".jiidm" files: replace `"version" : "1.17"` with `"version" : "1.18"`.
 
 ### Other
+
 #### R on HVDC line
 Negative R values on HVDC lines are now forbidden.
+
+#### Change P_PCC_DROOP control mode to DC_DROOP for AcDcConverter
+Existing uses of `AcDcConverter.ControlMode.P_PCC_DROOP` enum constant must be renamed to `AcDcConverter.ControlMode.DC_DROOP`. Where relevant, the load flow formula must be changed, as the definition of DC_DROOP and of the droop curve is modified.
+A validation of the droop curve is added to prevent its slope crossing zero, i.e. only all-positive or all-negative values of the slopes of the piecewise linear curve are allowed.
 
 
 ## Reduced limits
@@ -70,6 +75,9 @@ Custom IIDM implementations maintainers must:
 - ensure that all their implementations of `HvdcLineAdder` check that there is no negative r value (either check when setting r or when creating the HvdcLine with `add()`)
 - ensure that all their implementations of `HvdcLine` forbid negative r values in the `setR(...)` method.
 
+### Change P_PCC_DROOP control mode to DC_DROOP for AcDcConverter
+
+Custom IIDM implementations maintainers must ensure that all their implementations of `DroopCurveAdder` check that the droop curve has no zero droop value (on `endSegment())`) and that all droop values are of the same sign (on `add()`).
 
 <br/>
 
