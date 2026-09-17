@@ -77,7 +77,7 @@ Custom IIDM implementations maintainers must:
 
 ### Change P_PCC_DROOP control mode to DC_DROOP for AcDcConverter
 
-Custom IIDM implementations maintainers must ensure that all their implementations of `DroopCurveAdder` check that the droop curve has no zero droop value (on `endSegment())`) and that all droop values are of the same sign (on `add()`).
+Custom IIDM implementations maintainers must ensure that all their implementations of `DroopCurveAdder` check that the droop curve has no zero droop value (on `endSegment()`) and that all droop values are of the same sign (on `add()`).
 
 <br/>
 
