@@ -106,4 +106,8 @@ Custom IIDM implementations maintainers must ensure that all their implementatio
 
 # ![Deprecated](https://img.shields.io/badge/-Deprecated-blue.svg) Deprecated methods
 
+## IIDM
 
+### Country API:
+Change call to function Country::getName() to Country::getFullName() as Country::getName() is now deprecated and will later be removed.
+Both functions have the same behaviour, hence no more change is required.
