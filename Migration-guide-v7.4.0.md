@@ -38,12 +38,38 @@ Existing uses of `AcDcConverter.ControlMode.P_PCC_DROOP` enum constant must be r
 A validation of the droop curve is added to prevent its slope crossing zero, i.e. only all-positive or all-negative values of the slopes of the piecewise linear curve are allowed.
 
 
-## Reduced limits
+## Limit scaling
+### Limit reduction renamed to limit scaling
+
+This renaming impacts the following modules:
+- action-ial
+- contingency-api
+- dynamic-security-analysis
+- security-analysis
+- iidm-api
+- iidm-impl
+- iidm-tck
+
+You can batch rename the functions, variables and documentation in the following order:
+- reduction -> scaling 
+- Reduction -> Scaling (this will work for both `limitReduction` and `limitReductions`)
+- reduced -> scaled
+- reduce -> scale
+
+There are version changes for the following elements:
+- shortcircuit results, from 1.5 to 1.6, inside `limitViolations` `limitReduction` has been renamed to `limitScaling`
+- security analysis result, from 1.9 to 1.10, in both `PreContingencyResult` and `PostContingencyResult` `limitReduction` has been renamed to `limitScaling`
+- serialized limit reductions files (in JSON) have been renamed to limit scalings files, bumping version from 1.2 to 1.3
+
+In itools:
+The option `--limit-reductions-file` has been renamed to `--limit-scalings-file`
+
+### Permanent limit name in the scaled limits
 The constructors of the following classes take an additional `permanentLimitName` parameter:
-- `AbstractReducedLoadingLimits`
-- `ReducedActivePowerLimits`
-- `ReducedApparentPowerLimits`
-- `ReducedCurrentLimits`
+- `AbstractScaledLoadingLimits` (`AbstractReducedLoadingLimits` before the renaming)
+- `ScaledActivePowerLimits` (`ReducedActivePowerLimits` before the renaming)
+- `ScaledApparentPowerLimits` (`ReducedApparentPowerLimits` before the renaming)
+- `ScaledCurrentLimits` (`ReducedCurrentLimits` before the renaming)
 
 ## Math
 ### Matrix
