@@ -14,6 +14,20 @@ Downstream projects should:
 
     - For ".json" or ".jiidm" files: replace `"version" : "1.17"` with `"version" : "1.18"`.
 
+#### Low limits' serialization
+
+In the new IIDM 1.18 format, the detection kind is added for all the loading limits:  
+There's a new `detectionKind` attribute (which values are either `"LOW"` or `"HIGH"`) in the `activePowerLimits`, `apparentPowerLimits` and `currentLimits` elements.
+
+```java
+ValidationUtil.checkLoadingLimits(Validable, double, DetectionKind,
+    Collection<LoadingLimits.TemporaryLimit>, ValidationLevel, ReportNode)
+```
+takes an additional `String permanentLimitName` parameter (before the `DetectionKind detectionKind` parameter).
+It now also checks that when the detection kind is "LOW", the permanent limit name is empty (limits of this kind don't have a permanent limit).
+
+
+
 ### Other
 
 #### R on HVDC line
