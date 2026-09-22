@@ -44,6 +44,14 @@ A validation of the droop curve is added to prevent its slope crossing zero, i.e
   - When set to false, the connectables' creation order is preserved, but the copy takes slightly more time.
   - The `NetworkSerDe.copy(...)` methods that don't have this parameter keep the same behavior as before (the connectables' creation order is not preserved, but it is more performant).
 
+#### Enforce valid reactive capability curve minQ/maxQ ordering
+
+Reactive capability curve points with minQ > maxQ are now rejected by IIDM validation.
+
+Applications importing IIDM files containing reversed values should either fix the source data or enable the `iidm.import.repair-invalid-reactive-curve-limits` import option to automatically reorder minQ and maxQ during import.
+
+Applications importing from other formats (e.g. CGMES) with invalid values need to fix the data at the source, no option is provided to automatically repair in this case.
+
 
 ## Limit scaling
 ### Limit reduction renamed to limit scaling
@@ -133,6 +141,10 @@ Custom IIDM implementations maintainers must:
 ### Change P_PCC_DROOP control mode to DC_DROOP for AcDcConverter
 
 Custom IIDM implementations maintainers must ensure that all their implementations of `DroopCurveAdder` check that the droop curve has no zero droop value (on `endSegment()`) and that all droop values are of the same sign (on `add()`).
+
+### Reactive capability curve minQ/maxQ ordering
+Custom IIDM implementations maintainers must ensure that all their implementations of `ReactiveCapabilityCurveAdder` check that `minQ <= maxQ` (on `endPoint()`).
+
 
 <br/>
 
