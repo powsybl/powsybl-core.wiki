@@ -37,6 +37,13 @@ Negative R values on HVDC lines are now forbidden.
 Existing uses of `AcDcConverter.ControlMode.P_PCC_DROOP` enum constant must be renamed to `AcDcConverter.ControlMode.DC_DROOP`. Where relevant, the load flow formula must be changed, as the definition of DC_DROOP and of the droop curve is modified.
 A validation of the droop curve is added to prevent its slope crossing zero, i.e. only all-positive or all-negative values of the slopes of the piecewise linear curve are allowed.
 
+#### Connectable ordering at network copy
+- Both `sort(...)` methods of `IidmSerDeUtil` take an additional `Network network` parameter.
+- `NetworkSerDe.copy(Network, NetworkFactory, ExecutorService, TreeDataFormat`) takes an additional `boolean preserveConnectableCreationOrder` parameter.
+  - When set to true, the behavior is the same as before.
+  - When set to false, the connectables' creation order is preserved, but the copy takes slightly more time.
+  - The `NetworkSerDe.copy(...)` methods that don't have this parameter keep the same behavior as before (the connectables' creation order is not preserved, but it is more performant).
+
 
 ## Limit scaling
 ### Limit reduction renamed to limit scaling
