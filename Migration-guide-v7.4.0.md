@@ -156,3 +156,16 @@ Custom IIDM implementations maintainers must ensure that all their implementatio
 ### Country API
 Change call to function Country::getName() to Country::getFullName() as Country::getName() is now deprecated and will later be removed.
 Both functions have the same behaviour, hence no more change is required.
+
+
+## iTools
+
+### Security analysis preprocessor
+The following interfaces are deprecated:
+
+ContingenciesProviderPreprocessorFactory
+SecurityAnalysisPreprocessor
+SecurityAnalysisPreprocessorFactory
+SecurityAnalysisPreprocessors
+
+The preprocessor property in the SecurityAnalysis tool will not be replaced, the code should be adapted to stop using it.
