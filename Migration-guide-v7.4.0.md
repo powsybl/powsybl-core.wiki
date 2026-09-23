@@ -115,6 +115,17 @@ In the InjectionObservability extension, the methods `getQualityP`, `getQualityQ
 In the BranchObservability extension, the methods `getQualityP1`, `getQualityP2`, `getQualityQ1` and `getQualityQ2` now return `Optional` values. It is either possible to adapt the code and use these `Optional`s or use the new methods `getNullableQualityP1`, `getNullableQualityP2`, `getNullableQualityQ1` and `getNullableQualityQ2` that return nullables. 
 
 
+## Security analysis
+### Changed phase tap changers
+
+The `PostContingencyResult` constructor signature changed from 6 to 7 parameters, adding a required `changedPhaseTapChangers` list as the last parameter. All direct instantiations must pass this parameter; use `List.of()` when no changes are detected.
+
+The `PreContingencyResult` maintains backward compatibility via constructor overloading. Existing 4-parameter calls continue to work, but to pass phase tap changer data, you must use the new 5-parameter constructor.
+
+JSON deserialization of existing results remains compatible with the new `changedPhaseTapChangers` field, which is treated as optional and defaults to an empty list.
+
+Applications can now access phase tap changers changes through the new `getChangedPhaseTapChangers()`, `getChangedPhaseTapChanger(String transformerId)` and `getChangedPhaseTapChanger(String transformerId, ThreeSides side)` methods on both result classes.
+
 
 
 <br/>
