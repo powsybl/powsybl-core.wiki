@@ -100,6 +100,9 @@ If you have defined implementations of the `Matrix` interface, you must implemen
 - `void print(PrintStream out, List<String> rowNames, List<String> columnNames, PrintConfig config)`
 - `void print(PrintStream out, PrintConfig config)`
 
+### Traversal
+If you were manually implementing the traversal-and-partition pattern (iterating over vertices, tracking visited state, grouping results), you can now replace this logic with a call to `computeTraversalPartitions(Traverser)` or its generic overload `computeTraversalPartitions(Traverser, Supplier<C>, ObjIntConsumer<C>)`.
+
 ## Load flow validation
 
 The following methods were renamed:
@@ -217,3 +220,7 @@ In `DynamicSimulation` API
 |`runAsync(Network, DynamicModelsSupplier, EventModelsSupplier, DynamicSimulationParameters `|`runAsync(Network, DynamicModelsSupplier, DynamicSimulationRunParameters)`|
 |`runAsync(Network, DynamicModelsSupplier, OutputVariablesSupplier, DynamicSimulationParameters `|`runAsync(Network, DynamicModelsSupplier, DynamicSimulationRunParameters)`|
 |`runAsync(Network, DynamicModelsSupplier, EventModelsSupplier `|`runAsync(Network, DynamicModelsSupplier, DynamicSimulationRunParameters)`|
+
+## Math
+### Traversal
+If you were using the method `traverse(int, TraversalType, Traverser, boolean[])` to manually track visited vertices, switch to the standard `traverse(int, TraversalType, Traverser)` method. If needed, visited vertices can be captured directly inside your `Traverser` lambda.
