@@ -26,7 +26,15 @@ ValidationUtil.checkLoadingLimits(Validable, double, DetectionKind,
 takes an additional `String permanentLimitName` parameter (before the `DetectionKind detectionKind` parameter).
 It now also checks that when the detection kind is "LOW", the permanent limit name is empty (limits of this kind don't have a permanent limit).
 
+### In-memory implementation
+#### Memory improvements
 
+This is not a breaking change per se, but in order to limit memory usage when using the in-memory IIDM implementation, it is recommended:
+- to call `hasProperties()` before calling `getProperties()` on:
+  - the `PropertiesHolder` objects (and then the `Identifiable` objects)
+  - the `PropertiesContainer` objects.
+- to call `hasExtensions()` before calling `getExtensions()` on:
+  - the `Identifiable` objects.
 
 ### Other
 
