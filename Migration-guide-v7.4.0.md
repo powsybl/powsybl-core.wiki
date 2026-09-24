@@ -135,6 +135,9 @@ JSON deserialization of existing results remains compatible with the new `change
 Applications can now access phase tap changers changes through the new `getChangedPhaseTapChangers()`, `getChangedPhaseTapChanger(String transformerId)` and `getChangedPhaseTapChanger(String transformerId, ThreeSides side)` methods on both result classes.
 
 
+### Dynamic simulation run parameters
+
+A class that implement the `DynamicSimulationProvider` API has to implement the new method `CompletableFuture<DynamicSimulationResult> run(Network network, String workingVariantId, DynamicModelsSupplier dynamicModelsSupplier, DynamicSimulationRunParameters runParameters)` that replaces the deprecated method of the same name.
 
 <br/>
 
@@ -188,3 +191,29 @@ SecurityAnalysisPreprocessorFactory
 SecurityAnalysisPreprocessors
 
 The preprocessor property in the SecurityAnalysis tool will not be replaced, the code should be adapted to stop using it.
+
+## Security analysis
+### Dynamic simulation parameters deprecation
+
+In `DynamicSimulationProvider`
+| Deprecated method | New method |
+|----------------------------|------------------|
+|`run(Network, DynamicModelsSupplier, EventModelsSupplier, OutputVariablesSupplier, String, ComputationManager, DynamicSimulationParameters , ReportNode`|`run(Network, String, DynamicModelsSupplier, DynamicSimulationRunParameters)`|
+
+In `DynamicSimulation` API
+| Deprecated method | New method |
+|----------------------------|------------------|
+|`run(Network, DynamicModelsSupplier, EventModelsSupplier, OutputVariablesSupplier, String, ComputationManager, DynamicSimulationParameters , ReportNode`|`run(Network, String, DynamicModelsSupplier, DynamicSimulationRunParameters)`|
+|`run(Network, DynamicModelsSupplier, EventModelsSupplier, OutputVariablesSupplier, String, ComputationManager, DynamicSimulationParameters `|`run(Network, String, DynamicModelsSupplier, DynamicSimulationRunParameters)`|
+|`run(Network, DynamicModelsSupplier, EventModelsSupplier, OutputVariablesSupplier, String, DynamicSimulationParameters `|`run(Network, String, DynamicModelsSupplier, DynamicSimulationRunParameters)`|
+|`run(Network, DynamicModelsSupplier, EventModelsSupplier, OutputVariablesSupplier, DynamicSimulationParameters `|`run(Network, DynamicModelsSupplier, DynamicSimulationRunParameters)`|
+|`run(Network, DynamicModelsSupplier, EventModelsSupplier, DynamicSimulationParameters `|`run(Network, DynamicModelsSupplier, DynamicSimulationRunParameters)`|
+|`run(Network, DynamicModelsSupplier, OutputVariablesSupplier, DynamicSimulationParameters `|`run(Network, DynamicModelsSupplier, DynamicSimulationRunParameters)`|
+|`run(Network, DynamicModelsSupplier, EventModelsSupplier `|`run(Network, DynamicModelsSupplier, DynamicSimulationRunParameters)`|
+|`runAsync(Network, DynamicModelsSupplier, EventModelsSupplier, OutputVariablesSupplier, String, ComputationManager, DynamicSimulationParameters , ReportNode`|`runAsync(Network, String, DynamicModelsSupplier, DynamicSimulationRunParameters)`|
+|`runAsync(Network, DynamicModelsSupplier, EventModelsSupplier, OutputVariablesSupplier, String, ComputationManager, DynamicSimulationParameters `|`runAsync(Network, String, DynamicModelsSupplier, DynamicSimulationRunParameters)`|
+|`runAsync(Network, DynamicModelsSupplier, EventModelsSupplier, OutputVariablesSupplier, String, DynamicSimulationParameters `|`runAsync(Network, String, DynamicModelsSupplier, DynamicSimulationRunParameters)`|
+|`runAsync(Network, DynamicModelsSupplier, EventModelsSupplier, OutputVariablesSupplier, DynamicSimulationParameters `|`runAsync(Network, DynamicModelsSupplier, DynamicSimulationRunParameters)`|
+|`runAsync(Network, DynamicModelsSupplier, EventModelsSupplier, DynamicSimulationParameters `|`runAsync(Network, DynamicModelsSupplier, DynamicSimulationRunParameters)`|
+|`runAsync(Network, DynamicModelsSupplier, OutputVariablesSupplier, DynamicSimulationParameters `|`runAsync(Network, DynamicModelsSupplier, DynamicSimulationRunParameters)`|
+|`runAsync(Network, DynamicModelsSupplier, EventModelsSupplier `|`runAsync(Network, DynamicModelsSupplier, DynamicSimulationRunParameters)`|
