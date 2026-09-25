@@ -30,7 +30,7 @@ It now also checks that when the detection kind is "LOW", the permanent limit na
 #### Voltage regulation refactoring
 The voltage regulation was refactored to be consistent between the different network elements (generators, batteries, shunt compensators, ...).  
 A lot of the existing methods still exist for compatibility but are now deprecated.  
-You can find detailed informations on this refactoring: the breaking changes, the way to adapt your existing code to remove usage of the deprecated methods, ... in [this dedicated page](../Voltage-regulation-refactoring).
+You can find detailed informations on this refactoring: the breaking changes, the way to adapt your existing code to remove usage of the deprecated methods, ... in [this dedicated page](Voltage-regulation-refactoring).
 
 
 
