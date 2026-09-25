@@ -26,6 +26,14 @@ ValidationUtil.checkLoadingLimits(Validable, double, DetectionKind,
 takes an additional `String permanentLimitName` parameter (before the `DetectionKind detectionKind` parameter).
 It now also checks that when the detection kind is "LOW", the permanent limit name is empty (limits of this kind don't have a permanent limit).
 
+
+#### Voltage regulation refactoring
+The voltage regulation was refactored to be consistent between the different network elements (generators, batteries, shunt compensators, ...).  
+A lot of the existing methods still exist for compatibility but are now deprecated.  
+You can find detailed informations on this refactoring: the breaking changes, the way to adapt your existing code to remove usage of the deprecated methods, ... in this dedicated page.
+
+
+
 ### In-memory implementation
 #### Memory improvements
 
