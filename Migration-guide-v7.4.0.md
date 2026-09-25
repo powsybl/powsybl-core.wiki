@@ -36,6 +36,7 @@ This is not a breaking change per se, but in order to limit memory usage when us
 - to call `hasExtensions()` before calling `getExtensions()` on:
   - the `Identifiable` objects.
 
+
 ### Other
 
 #### R on HVDC line
@@ -169,6 +170,15 @@ Custom IIDM implementations maintainers must ensure that all their implementatio
 
 ### Reactive capability curve minQ/maxQ ordering
 Custom IIDM implementations maintainers must ensure that all their implementations of `ReactiveCapabilityCurveAdder` check that `minQ <= maxQ` (on `endPoint()`).
+
+
+### Equivalent attributes on Connectables
+
+Custom IIDM implementation maintainers must implement the following methods:
+- In their `Connectable` implementations: 
+    - `boolean isEquivalent()`
+    - `Connectable setEquivalent()`
+- In every `Adder` class of a `Connectable` (`InjectionAdder`, `BranchAdder`, `ThreeWindingsTransformerAdder`, `AcDcConverterAdder` and `BusbarSectionAdder`): `setEquivalent(boolean equivalent)`.
 
 
 <br/>
