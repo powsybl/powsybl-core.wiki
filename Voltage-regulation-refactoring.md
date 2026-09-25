@@ -1,14 +1,17 @@
 > [!NOTE]
 > **This page will be reformatted soon to be more user friendly.**
 
+The voltage regulation was refactored to be consistent between the different network elements (generators, batteries, shunt compensators, ...).  
+A lot of the existing methods still exist for compatibility but are now deprecated.  
 
-- VoltageRegulation, RemoteReactivePowerControl, and VoltagePerReactivePowerControl extension removed/extinct
-- StaticVarCompensator.RegulationMode and RatioTapChanger.RegulationMode replaced by RegulationMode
-- NotifyUpdate updated with localTargetV or Q
-- New notifyUpdate on voltageRegulation attributes
-- This PR introduces a generic mechanism to handle the backward-compatibility of the serialization of the "extinct" extensions. See #3777 
-- When a terminal (remote or local) is set the targetValue must also be set
+<br>
 
+<br>
+
+
+The two `StaticVarCompensator.RegulationMode` and `RatioTapChanger.RegulationMode` were replaced by `RegulationMode`.
+
+<br>
 
 The following extensions cannot be used anymore:
 - `VoltageRegulation`
