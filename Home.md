@@ -15,6 +15,7 @@ Welcome to the powsybl-core wiki!
 
 | **XIIDM version**    | **supported since core version** |
 |:-------------------:|:------------------------:|
+|       *1.18*       |          *7.4.0 (next release)*          |
 |       1.17       |          7.3.0           |
 |       1.16       |          7.2.0           |
 |       1.15       |          7.1.0           |
@@ -35,6 +36,7 @@ Welcome to the powsybl-core wiki!
 |       1.0        |          1.0.0           |
 
 - Latest migration guides
+  - *[powsybl-core 7.4.0](Migration-guide-v7.4.0) (next release)*
   - [powsybl-core 7.3.0](Migration-guide-v7.3.0)
   - [powsybl-core 7.2.0](Migration-guide-v7.2.0)
   - [powsybl-core 7.1.0](Migration-guide-v7.1.0)
