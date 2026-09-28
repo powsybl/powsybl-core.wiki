@@ -2,6 +2,8 @@
 > **This page will be reformatted soon to be more user friendly.**
 
 The voltage regulation was refactored to be consistent between the different network elements (generators, batteries, shunt compensators, ...).  
+Each one of these elements now have an inner `VoltageRegulation` object that holds its voltage regulation informations. The new modeling is describe [in this section](https://github.com/powsybl/powsybl-core/wiki/Migration-guide-v7.4.0).  
+
 A lot of the existing methods still exist for compatibility but are now deprecated.  
 
 <br>
