@@ -1,26 +1,217 @@
-> [!NOTE]
-> **This page will be reformatted soon to be more user friendly.**
+# Migration guide: voltage regulation refactoring
 
-The voltage regulation was refactored to be consistent between the different network elements (generators, batteries, shunt compensators, ...).  
-Each one of these elements now have an inner `VoltageRegulation` object that holds its voltage regulation informations. The new modeling is describe [in this section](https://github.com/powsybl/powsybl-core/wiki/Migration-guide-v7.4.0).  
+Starting from powsybl-core 7.4.0, voltage regulation is no longer modeled with different equipment-specific attributes or with dedicated extensions. Equipment able to regulate voltage now directly or indirectly owns a `com.powsybl.iidm.network.regulation.VoltageRegulation` object through the `VoltageRegulationHolder` API.
 
-A lot of the existing methods still exist for compatibility but are now deprecated.  
+This guide explains the new model and gives migration procedures and examples.
+The new model is also described in the [powsybl-core documentation](https://powsybl.readthedocs.io/projects/powsybl-core/en/v7.4.0-rc1/grid_model/additional.html#voltage-regulation).
 
-<br>
+## 1. Model overview
 
-<br>
+### 1.1 Before the refactoring
+
+Before the refactoring, voltage regulation data was spread across:
+
+- direct attributes on network elements;
+- equipment-specific regulation modes;
+- tap-changer-specific attributes;
+- IIDM extensions.
+
+The model was inconsistent between equipment types.
+
+| Equipment / feature | Previous modeling |
+|---|---|
+| `Generator` | `voltageRegulatorOn`, `targetV`, `targetQ`, `regulatingTerminal` |
+| `Battery` | `targetQ` and `VoltageRegulation` extension |
+| `StaticVarCompensator` | `regulationMode`, `voltageSetpoint`, `reactivePowerSetpoint`, `regulating`, `regulatingTerminal` |
+| `VscConverterStation` / `VoltageSourceConverter` | `voltageRegulatorOn`, `voltageSetpoint`, `reactivePowerSetpoint`, `regulatingTerminal` |
+| `ShuntCompensator` | `voltageRegulatorOn`, `targetV`, `targetDeadband`, `regulatingTerminal` |
+| `RatioTapChanger` | `regulationMode`, `regulationValue`, `targetV`, `targetDeadband`, `regulating`, `regulationTerminal` |
+| Remote reactive power regulation | `RemoteReactivePowerControl` extension |
+| Voltage per reactive power regulation | `VoltagePerReactivePowerControl` extension |
+| Battery voltage regulation | `VoltageRegulation` extension |
+
+Conceptually, the previous model was:
+
+Equipment:
+- local regulation attributes:
+  * targetV / voltageSetpoint
+  * targetQ / reactivePowerSetpoint
+  * voltageRegulatorOn / regulating
+  * regulatingTerminal
+- optional extensions:
+  * VoltageRegulation
+  * RemoteReactivePowerControl
+  * VoltagePerReactivePowerControl
+
+### 1.2 After the refactoring
+
+After the refactoring, voltage regulation is represented by:
+
+- a common `VoltageRegulation` object;
+- a common `RegulationMode` enum;
+- local target values stored on the regulated equipment;
+- optional remote regulation data stored in `VoltageRegulation`.
+
+The new model is:
+
+VoltageRegulationHolder:
+- localTargetV
+- localTargetQ
+- VoltageRegulation:
+   * mode
+   * regulating
+   * terminal
+   * targetValue
+   * targetDeadband
+   * slope
+
+The `VoltageRegulation` object is optional.
+
+The common API is available through:
+```java
+com.powsybl.iidm.network.regulation.VoltageRegulation;
+com.powsybl.iidm.network.regulation.VoltageRegulationHolder;
+com.powsybl.iidm.network.regulation.VoltageRegulationHolderAdder;
+com.powsybl.iidm.network.regulation.RegulationMode;
+```
+### 1.3 Equipment affected by the new model
+
+The following equipment can directly or indirectly contain a `VoltageRegulation` object:
+
+| Equipment | How regulation is now modeled |
+|---|---|
+| `Battery` | Implements the common voltage regulation holder API |
+| `Generator` | Implements the common voltage regulation holder API |
+| `StaticVarCompensator` | Implements the common voltage regulation holder API |
+| `VscConverterStation` | Implements the common voltage regulation holder API |
+| `ShuntCompensator` | Implements the common voltage regulation holder API |
+| `RatioTapChanger` | Uses the common `VoltageRegulation` model for tap-changer voltage/reactive regulation |
+
+In addition, `RatioTapChanger` objects may be contained in:
+
+| Parent equipment | Impact |
+|---|---|
+| `TwoWindingsTransformer` | Its `RatioTapChanger`, if present, uses `VoltageRegulation` |
+| `ThreeWindingsTransformer.Leg` | Each leg ratio tap changer, if present, uses `VoltageRegulation` |
+
+`PhaseTapChanger` is not migrated to the new `VoltageRegulation` model. It keeps its own phase regulation API.
+
+## 2. New `VoltageRegulation` attributes
+
+The `VoltageRegulation` object contains the regulation state and the target used when regulation is explicitly associated with a terminal.
+
+| Attribute | Type | Variant-dependent | Meaning |
+|---|---:|---:|---|
+| `mode` | `RegulationMode` | Yes | Regulation mode |
+| `regulating` | `boolean` | Yes | Whether regulation is enabled |
+| `terminal` | `Terminal` | No | Regulated terminal. Can be local or remote |
+| `targetValue` | `double` | Yes | Target value for the selected mode when a terminal is explicitly set |
+| `targetDeadband` | `double` | Yes | Deadband, mainly for discrete regulation such as ratio tap changers and shunt compensators |
+| `slope` | `double` | Yes | Slope for `VOLTAGE_PER_REACTIVE_POWER` |
+
+The common regulation modes are:
+
+| New mode | Meaning |
+|---|---|
+| `RegulationMode.VOLTAGE` | Voltage regulation |
+| `RegulationMode.REACTIVE_POWER` | Reactive power regulation |
+| `RegulationMode.VOLTAGE_PER_REACTIVE_POWER` | Voltage per reactive power regulation |
+
+The previous equipment-specific regulation mode enums have been replaced by this common enum.
+
+<br/>
+Here is the table of the authorized modes by equipment:
+
+| Equipment                                        | Voltage | Reactive Power | Voltage per reactive power |
+|--------------------------------------------------|---------|----------------|----------------------------|
+| `Battery`                                        | X       | X (*)          |                            |
+| `Generator`                                      | X       | X (*)          |                            |
+| `RatioTapChanger`                                | X (*)   | X (*)          |                            |
+| `ShuntCompensator`                               | X       |                |                            |
+| `StaticVarCompensator`                           | X       | X              | X                          |
+| `VscConverterStation` / `VoltageSourceConverter` | X       | X (*)          |                            |
+
+(*) The terminal is required
 
 
-The two `StaticVarCompensator.RegulationMode` and `RatioTapChanger.RegulationMode` were replaced by `RegulationMode`.
+## 3. Local and remote regulation
 
-<br>
+### 3.1 Local regulation
 
-The following extensions cannot be used anymore:
-- `VoltageRegulation`
-- `RemoteReactivePowerControl`
-- `VoltagePerReactivePowerControl`
+For local regulation, no explicit `VoltageRegulation.terminal` is required.
 
-As a consequence, the following class were removed:
+The target is stored on the regulated equipment:
+
+| Mode | Local target attribute |
+|---|---|
+| `RegulationMode.VOLTAGE` | `localTargetV` |
+| `RegulationMode.VOLTAGE_PER_REACTIVE_POWER` | `localTargetV` and `slope` |
+| `RegulationMode.REACTIVE_POWER` | `localTargetQ` |
+
+Example:
+```java
+generator.setLocalTargetV(225.0)
+    .newVoltageRegulation()
+        .withMode(RegulationMode.VOLTAGE)
+        .withRegulating(true)
+        .build();
+```
+### 3.2 Remote regulation
+
+For remote regulation, set an explicit terminal on `VoltageRegulation`.
+
+The remote target is stored in `VoltageRegulation.targetValue`.
+
+Example:
+```java
+generator.setLocalTargetV(225.0)
+    .newVoltageRegulation()
+        .withMode(RegulationMode.VOLTAGE)
+        .withRegulating(true)
+        .withTerminal(remoteTerminal)
+        .withTargetValue(400.0)
+        .build();
+```
+The local target may still be useful, for instance as an equivalent local target or fallback value.
+
+### 3.3 Reading target values
+
+Use the common helper methods on voltage-regulation holders:
+
+| Need | Method |
+|---|---|
+| Check whether regulation is enabled | `isRegulating()` |
+| Check whether an equipment regulates in a mode | `isRegulatingWithMode(RegulationMode)` |
+| Get the effective regulating terminal | `getRegulatingTerminal()` |
+| Check whether an explicit regulating terminal exists | `hasRegulatingTerminal()` |
+| Get the effective voltage target | `getRegulatingTargetV()` |
+| Get the effective reactive power target | `getRegulatingTargetQ()` |
+| Get local voltage target | `getLocalTargetV()` |
+| Get local reactive power target | `getLocalTargetQ()` |
+| Get the raw regulation object | `getVoltageRegulation()` |
+
+## 4. Removed and moved extensions
+
+The former voltage-regulation extensions are no longer part of the active public extension model.
+
+They have been moved to:
+```java
+com.powsybl.iidm.network.extensions.removed
+```
+Moved extensions:
+
+| Previous extension | New status |
+|---|---|
+| `VoltageRegulation` | Moved to `com.powsybl.iidm.network.extensions.removed.VoltageRegulationExtension` |
+| `RemoteReactivePowerControl` | Moved to `com.powsybl.iidm.network.extensions.removed.RemoteReactivePowerControl` |
+| `VoltagePerReactivePowerControl` | Moved to `com.powsybl.iidm.network.extensions.removed.VoltagePerReactivePowerControl` |
+
+These classes exist for backward compatibility during serialization/deserialization. New application code must not create or rely on these extensions.
+
+### 4.1 Removed extension implementation classes
+
+The following implementation and adder classes are removed from the active extension API:
+
 - `VoltageRegulationImpl`
 - `VoltageRegulationAdder`
 - `VoltageRegulationAdderImpl`
@@ -33,865 +224,793 @@ As a consequence, the following class were removed:
 - `VoltagePerReactivePowerControlAdder`
 - `VoltagePerReactivePowerControlAdderImpl`
 - `VoltagePerReactivePowerControlAdderImplProvider`
-- `AbstractVoltagePerReactivePowerControlTest` (part of the TCK)
+- `AbstractVoltagePerReactivePowerControlTest`
 
-Here are some generic examples to set the voltageRegulation:
-Remote voltage regulation
-```java
-voltageRegulationHolderAdder
-    .newVoltageRegulation()
-        .withMode(RegulationMode.VOLTAGE)
-        .withRegulating(true)
-        .withTerminal(remoteTerminal)
-        .withTargetValue(200)
-        .add()
-    .add();
-```
-Remote voltage regulation with local target V and Q
-```java
-voltageRegulationHolderAdder
-    .setLocalTargetV(20)
-    .setLocalTargetQ(10)
-    .newVoltageRegulation()
-        .withMode(RegulationMode.VOLTAGE)
-        .withRegulating(true)
-        .withTerminal(remoteTerminal)
-        .withTargetValue(200)
-        .add()
-    .add();
-```
+## 5. Serialization compatibility
 
-The new way to set a battery in voltage regulation is:
+IIDM serialization remains backward compatible.
+
+### 5.1 Importing older IIDM files
+
+When importing IIDM files using versions before the refactoring, old attributes and extensions are converted into the new `VoltageRegulation` object.
+
+Examples:
+
+| Old data | Imported as |
+|---|---|
+| Battery `VoltageRegulation` extension | `Battery.getVoltageRegulation()` |
+| Generator `RemoteReactivePowerControl` extension | `Generator.getVoltageRegulation()` with `RegulationMode.REACTIVE_POWER` |
+| SVC `VoltagePerReactivePowerControl` extension | `StaticVarCompensator.getVoltageRegulation()` with `RegulationMode.VOLTAGE_PER_REACTIVE_POWER` |
+| `voltageRegulatorOn` / `voltageSetpoint` / `reactivePowerSetpoint` | `VoltageRegulation` plus `localTargetV` / `localTargetQ` |
+
+### 5.2 Exporting to older IIDM versions
+
+When exporting to older IIDM versions, the new model is converted back when possible:
+
+| New model | Exported as in older versions |
+|---|---|
+| Battery voltage regulation | Former battery `VoltageRegulation` extension |
+| Generator remote reactive power regulation | `RemoteReactivePowerControl` extension |
+| SVC voltage per reactive power regulation | `VoltagePerReactivePowerControl` extension |
+| VSC voltage regulation attributes | Former VSC attributes and regulating terminal representation |
+
+## 6. Migration procedure
+
+### Step 1: Replace imports
+
+Replace equipment-specific regulation mode imports with the common enum.
+
+Before:
 ```java
-battery.newVoltageRegulation()
+import com.powsybl.iidm.network.StaticVarCompensator;
+```
+After:
+```java
+import com.powsybl.iidm.network.regulation.RegulationMode;
+```
+Then replace:
+```java
+StaticVarCompensator.RegulationMode.VOLTAGE
+```
+with:
+```java
+RegulationMode.VOLTAGE
+```
+### Step 2: Replace old regulation flags
+
+Replace old boolean regulation flags with `VoltageRegulation.isRegulating()` or holder helper methods.
+
+| Before | After |
+|---|---|
+| `isVoltageRegulatorOn()` | `isRegulating()` |
+| `setVoltageRegulatorOn(boolean)` | `getVoltageRegulation().setRegulating(boolean)` or `newVoltageRegulation().withRegulating(boolean)` |
+| `isRegulating()` on older equipment-specific APIs | `isRegulating()` from `VoltageRegulationHolder` |
+
+### Step 3: Replace old target getters and setters
+
+Use local targets for local regulation, and `VoltageRegulation.targetValue` for explicit-terminal regulation.
+
+| Previous concept | New concept |
+|---|---|
+| Local voltage setpoint | `setLocalTargetV(double)` / `getLocalTargetV()` |
+| Local reactive power setpoint | `setLocalTargetQ(double)` / `getLocalTargetQ()` |
+| Remote voltage target | `getVoltageRegulation().setTargetValue(double)` |
+| Remote reactive power target | `getVoltageRegulation().setTargetValue(double)` |
+| Generic effective voltage target | `getRegulatingTargetV()` |
+| Generic effective reactive power target | `getRegulatingTargetQ()` |
+
+### Step 4: Replace old regulating terminal API
+
+| Before | After |
+|---|---|
+| `getRegulatingTerminal()` | `getRegulatingTerminal()` still available as common helper |
+| `setRegulatingTerminal(Terminal)` | `getVoltageRegulation().setTerminal(terminal, targetValue)` or builder `.withTerminal(terminal).withTargetValue(value)` |
+| `getRegulationTerminal()` on `RatioTapChanger` | `getVoltageRegulation().getTerminal()` or `getRegulatingTerminal()` |
+| `setRegulationTerminal(Terminal)` on `RatioTapChanger` | `newVoltageRegulation().withTerminal(terminal)` |
+
+### Step 5: Create regulation with the new API
+
+For an existing object:
+```java
+equipment.newVoltageRegulation()
     .withMode(RegulationMode.VOLTAGE)
     .withRegulating(true)
-    .withTerminal(remoteTerminal)
-    .withTargetValue(200)
     .build();
 ```
-
-The new way to set a generator in remote reactive power regulation is:
+For an equipment adder:
 ```java
-generator.newVoltageRegulation()
-    .withMode(RegulationMode.REACTIVE_POWER)
-    .withRegulating(true)
-    .withTerminal(remoteTerminal)
-    .withTargetValue(100)
-    .build();
+voltageLevel.newGenerator()
+    .setId("GEN")
+    .setLocalTargetV(225.0)
+    .newVoltageRegulation()
+        .withMode(RegulationMode.VOLTAGE)
+        .withRegulating(true)
+        .add()
+    .add();
 ```
+Use:
 
-The new way to set a static var compensator `vsc` in voltage per reactive power regulation is:
+- `.build()` when configuring regulation on an existing equipment;
+- `.add()` when configuring regulation through an equipment adder.
+
+## 7. Generic migration patterns
+
+### 7.1 Local voltage regulation
+
+Before:
+```java
+generator.setTargetV(225.0)
+    .setVoltageRegulatorOn(true);
+```
+After:
+```java
+generator.setLocalTargetV(225.0)
+    .newVoltageRegulation()
+        .withMode(RegulationMode.VOLTAGE)
+        .withRegulating(true)
+        .build();
+```
+### 7.2 Remote voltage regulation
+
+Before:
+```java
+generator.setTargetV(400.0, 225.0)
+    .setRegulatingTerminal(remoteTerminal)
+    .setVoltageRegulatorOn(true);
+```
+After:
+```java
+generator.setLocalTargetV(225.0)
+    .newVoltageRegulation()
+        .withMode(RegulationMode.VOLTAGE)
+        .withRegulating(true)
+        .withTerminal(remoteTerminal)
+        .withTargetValue(400.0)
+        .build();
+```
+### 7.3 Local reactive power regulation
+
+Before:
+```java
+svc.setReactivePowerSetpoint(50.0)
+    .setRegulationMode(StaticVarCompensator.RegulationMode.REACTIVE_POWER)
+    .setRegulating(true);
+```
+After:
+```java
+svc.setLocalTargetQ(50.0)
+    .newVoltageRegulation()
+        .withMode(RegulationMode.REACTIVE_POWER)
+        .withRegulating(true)
+        .build();
+```
+### 7.4 Remote reactive power regulation
+
+Before (generators):
+```java
+generator.newExtension(RemoteReactivePowerControlAdder.class)
+    .withTargetQ(100.0)
+    .withRegulatingTerminal(remoteTerminal)
+    .withEnabled(true)
+    .add();
+```
+After:
+```java
+generator.setLocalTargetQ(25.0)
+    .newVoltageRegulation()
+        .withMode(RegulationMode.REACTIVE_POWER)
+        .withRegulating(true)
+        .withTerminal(remoteTerminal)
+        .withTargetValue(100.0)
+        .build();
+```
+### 7.5 Voltage per reactive power regulation (Static var compensator)
+
+Before:
+```java
+svc.newExtension(VoltagePerReactivePowerControlAdder.class)
+    .withSlope(0.3)
+    .add();
+```
+After:
 ```java
 svc.newVoltageRegulation()
     .withMode(RegulationMode.VOLTAGE_PER_REACTIVE_POWER)
+    .withRegulating(true)
     .withSlope(0.3)
     .build();
 ```
+## 8. Equipment-specific migration
 
-Note that it is still possible:
-- to import an IIDM v1.17 or less network file having `VoltageRegulation`, `RemoteReactivePowerControl` or `VoltagePerReactivePowerControl`. In that case, the data inside this old extension will be loaded in the voltage regulation object of the battery, the generator or the static var compensators.
-- to export a network having battery in voltage regulation, generator in remote reactive power regulation or static var compensators in voltage per reactive power regulation in IIDM v1.17 or less. In that case, the resulting file will contain `VoltageRegulation`, `RemoteReactivePowerControl` or `VoltagePerReactivePowerControl` extensions.
+## 8.1 Battery
 
-**Load flow validation**
-The format of the load flow validation result file containing the generators has been changed in verbose mode:
- - the `voltageRegulatorOn` column was replaced by 2 new columns: `regulationMode` and `regulating`
- - the `voltageRegulatorOn_postComp` column was replaced by 2 new columns: `regulationMode_postComp` and `regulating_postComp`
+### Model changes
 
-**Moved classes**
-`VoltageRegulationUtils` was moved from `com.powsybl.iidm.modification.util` to `com.powsybl.iidm.network.util`.
+| Before | After |
+|---|---|
+| `targetQ` | `localTargetQ` |
+| Battery `VoltageRegulation` extension | `Battery.getVoltageRegulation()` |
+| Extension `voltageRegulatorOn` | `VoltageRegulation.isRegulating()` |
+| Extension `targetV` | `localTargetV` for local regulation, `targetValue` for explicit-terminal regulation |
+| Extension `regulatingTerminal` | `VoltageRegulation.terminal` |
 
-<details>
-<summary>Breaking changes on TapChanger</summary>
+### API mapping
 
-The following methods have been removed from the TapChanger interface and moved to the PhaseTapChanger interface and moved with the deprecated tag to the RatioTapChanger interface:
-- setRegulating(boolean)
-- getRegulationTerminal()
-- setRegulationTerminal(Terminal)
+| Deprecated / removed API | New API |
+|---|---|
+| `Battery.getTargetQ()` | `Battery.getRegulatingTargetQ()` or `getLocalTargetQ()` |
+| `Battery.setTargetQ(double)` | `Battery.setLocalTargetQ(double)` |
+| `BatteryAdder.setTargetQ(double)` | `BatteryAdder.setLocalTargetQ(double)` |
+| `VoltageRegulationExtension.isVoltageRegulatorOn()` | `Battery.isRegulating()` or `VoltageRegulation.isRegulating()` |
+| `VoltageRegulationExtension.setVoltageRegulatorOn(boolean)` | `VoltageRegulation.setRegulating(boolean)` |
+| `VoltageRegulationExtension.getTargetV()` | `Battery.getRegulatingTargetV()` |
+| `VoltageRegulationExtension.setTargetV(double)` | `Battery.setLocalTargetV(double)` or `VoltageRegulation.setTargetValue(double)` |
+| `VoltageRegulationExtension.getRegulatingTerminal()` | `Battery.getRegulatingTerminal()` |
+| `VoltageRegulationExtension.setRegulatingTerminal(Terminal)` | `VoltageRegulation.setTerminal(Terminal, double)` |
 
-See the deprecated methods section for more details.
-
-</details>
-
-<details>
-<summary>Breaking changes on Voltage Regulation extension (Battery)</summary>
-
-The extension `com.powsybl.iidm.network.extensions.VoltageRegulation` was removed and replaced by the voltageRegulation object
-
-Users should switch to the new VoltageRegulation API:
-
-| Removed method from VoltageRegulation extension | New method                                                                                                                           |
-|-------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------|
-| `isVoltageRegulatorOn()`                        | `Battery.isRegulating()`                                                                                                                     |
-| `setVoltageRegulatorOn(boolean)`                | `VoltageRegulation.setRegulating(boolean)`                                                                                           |
-| `getTargetV()`                                  | `Battery.getRegulatingTargetV()`                                                                                                             |
-| `setTargetV(double)`                            | If the `VoltageRegulation.Terminal` is present<br/>`VoltageRegulation.setTargetValue(double)`<br/>else<br/>`Battery.setLocalTargetV(double)` |
-| `getRegulatingTerminal()`                       | `Battery.getRegulatingTerminal()`                                                                                                            |
-| `setRegulatingTerminal(Terminal)`               | `VoltageRegulation.setTerminal(Terminal, double)`                                                                                    |
-
-<details>
-<summary>Examples</summary>
-<h4>Local voltage regulation</h4>
-Before
-
+### Creating a battery before
 ```java
-battery.setTargetQ(10);
-battery.getExtension(VoltageRegulation.class)
-    .setVoltageRegulatorOn(true)
-    .setTargetV(50);
-```
-Now
+Battery battery = voltageLevel.newBattery()
+    .setId("BAT")
+    .setBus("B1")
+    .setConnectableBus("B1")
+    .setTargetP(10.0)
+    .setTargetQ(5.0)
+    .setMinP(-20.0)
+    .setMaxP(20.0)
+    .add();
 
-```java
-battery.setLocalTargetQ(10)
-    .setLocalTargetV(50)
-    .newVoltageRegulation()
-        .withMode(RegulationMode.VOLTAGE)
-        .withRegulating(true)
-        .build();
-```
-<h4>Remote voltage regulation</h4>
-Before
-
-```java
-battery.setTargetQ(10);
 battery.newExtension(VoltageRegulationAdder.class)
     .withVoltageRegulatorOn(true)
-    .withTargetV(50)
-    .withRegulatingTerminal(remoteTerminal)
+    .withTargetV(225.0)
     .add();
 ```
-Now
-
+### Creating a battery after
 ```java
-battery.setLocalTargetQ(10)
+Battery battery = voltageLevel.newBattery()
+    .setId("BAT")
+    .setBus("B1")
+    .setConnectableBus("B1")
+    .setTargetP(10.0)
+    .setLocalTargetQ(5.0)
+    .setLocalTargetV(225.0)
+    .setMinP(-20.0)
+    .setMaxP(20.0)
     .newVoltageRegulation()
         .withMode(RegulationMode.VOLTAGE)
         .withRegulating(true)
-        .withTargetValue(50)
+        .add()
+    .add();
+```
+### Remote voltage regulation after
+```java
+Battery battery = voltageLevel.newBattery()
+    .setId("BAT")
+    .setBus("B1")
+    .setConnectableBus("B1")
+    .setTargetP(10.0)
+    .setLocalTargetQ(5.0)
+    .setLocalTargetV(225.0)
+    .setMinP(-20.0)
+    .setMaxP(20.0)
+    .newVoltageRegulation()
+        .withMode(RegulationMode.VOLTAGE)
+        .withRegulating(true)
         .withTerminal(remoteTerminal)
-        .add();
-```
-
-</details>
-
-| Removed method from VoltageRegulationAdder extension | New method                                                            |
-|------------------------------------------------------|-----------------------------------------------------------------------|
-| `withVoltageRegulatorOn(boolean)`                    | `newVoltageRegulation().withRegulating(boolean).withMode(Regulation)` |
-| `withTargetV(double)`                                | `newVoltageRegulation().withTargetValue(double)`                      |
-| `withRegulatingTerminal(Terminal)`                   | `newVoltageRegulation().withTerminal(Terminal)`                       |
-
-<details>
-<summary>Examples</summary>
-<h4>Local voltage regulation</h4>
-Before
-
-```java
-battery.setTargetQ(10);
-battery.newExtension(VoltageRegulationAdder.class)
-    .withVoltageRegulatorOn(true)
-    .withTargetV(50)
+        .withTargetValue(400.0)
+        .add()
     .add();
 ```
-Now
+## 8.2 Generator
 
-```java
-battery.setLocalTargetQ(10)
-    .setLocalTargetV(50)
-    .newVoltageRegulation()
-        .withMode(RegulationMode.VOLTAGE)
-        .withRegulating(true)
-        .add();
-```
-<h4>Remote voltage regulation</h4>
-Before
+### Model changes
 
-```java
-battery.setTargetQ(10);
-battery.newExtension(VoltageRegulationAdder.class)
-    .withVoltageRegulatorOn(true)
-    .withTargetV(50)
-    .withRegulatingTerminal(remoteTerminal)
-    .add();
-```
-Now
+| Before | After |
+|---|---|
+| `voltageRegulatorOn` | `VoltageRegulation.regulating` |
+| `targetV` | `localTargetV` or `VoltageRegulation.targetValue` |
+| `targetQ` | `localTargetQ` or `VoltageRegulation.targetValue` in `REACTIVE_POWER` mode |
+| `regulatingTerminal` | `VoltageRegulation.terminal` |
+| `RemoteReactivePowerControl` extension | `VoltageRegulation` with `RegulationMode.REACTIVE_POWER` |
 
-```java
-battery.setLocalTargetQ(10)
-    .newVoltageRegulation()
-        .withMode(RegulationMode.VOLTAGE)
-        .withRegulating(true)
-        .withTargetValue(50)
-        .withTerminal(remoteTerminal)
-        .add();
-```
-</details>
+### API mapping
 
-</details>
-
-<details>
-<summary>Deprecated methods</summary>
-
-## Refactoring of the voltage regulation
-### Battery API deprecated methods
-
-Users should switch to the new API:
-
-| Deprecated method    | New method                |
-|----------------------|---------------------------|
-| `getTargetQ()`       | `getRegulatingTargetQ()`  |
+| Deprecated API | New API |
+|---|---|
+| `isVoltageRegulatorOn()` | `isRegulating()` |
+| `setVoltageRegulatorOn(boolean)` | `VoltageRegulation.setRegulating(boolean)` |
+| `getTargetV()` | `getRegulatingTargetV()` |
+| `setTargetV(double)` | `setLocalTargetV(double)` for local regulation |
+| `setTargetV(double, double)` | `VoltageRegulation.setTargetValue(double)` and `setLocalTargetV(double)` |
+| `getTargetQ()` | `getRegulatingTargetQ()` |
 | `setTargetQ(double)` | `setLocalTargetQ(double)` |
+| `setRegulatingTerminal(Terminal)` | `VoltageRegulation.setTerminal(Terminal, double)` |
 
-
-### BatteryAdder API deprecated methods
-
-Users should switch to the new API:
-
-| Deprecated method    | New method                |
-|----------------------|---------------------------|
-| `setTargetQ(double)` | `setLocalTargetQ(double)` |
-
-### Generator API deprecated methods
-
-Users should switch to the new API:
-
-| Deprecated method                 | New method                                                                                                                            |
-|-----------------------------------|---------------------------------------------------------------------------------------------------------------------------------------|
-| `isVoltageRegulatorOn()`          | `VoltageRegulation.isRegulating()`                                                                                                    |
-| `setVoltageRegulatorOn(boolean)`  | `VoltageRegulation.setRegulating(double)`                                                                                             |
-| `setRegulatingTerminal(Terminal)` | `VoltageRegulation.setTerminal(Terminal, double)`                                                                                     |
-| `getTargetV()`                    | `getRegulatingTargetV()`                                                                                                              |
-| `setTargetV(double)`              | If the `VoltageRegulation.Terminal` is present<br/>`VoltageRegulation.setTargetValue(double)`<br/> else<br/>`setLocalTargetV(double)` |
-| `setTargetV(double, double)`      | `VoltageRegulation.setTargetValue(double)` for the first argument<br/>`setLocalTargetV(double)` for the second one                    |
-| `getEquivalentLocalTargetV()`     | `getLocalTargetV()`                                                                                                                   |
-| `getTargetQ()`                    | `getRegulatingTargetQ()`                                                                                                              |
-| `setTargetQ(double)`              | `setLocalTargetQ(double)`                                                                                                             |
-
-<details>
-<summary>Examples</summary>
-<h4>Local voltage regulation</h4>
-Before
-
+### Creating a generator before
 ```java
-generator.setTargetV(20)
-    .setVoltageRegulatorOn(true);
-```
-Now
-
-```java
-generator.setLocalTargetV(20)
-    .newVoltageRegulation()
-        .withMode(RegulationMode.VOLTAGE)
-        .withRegulating(true)
-        .build();
-```
-<h4>Remote voltage regulation</h4>
-Before
-
-```java
-generator.setTargetV(100, 20)
-    .setRegulatingTerminal(remoteTerminal)
-    .setVoltageRegulatorOn(true);
-```
-Now
-
-```java
-generator.setLocalTargetV(20)
-    .newVoltageRegulation()
-        .withMode(RegulationMode.VOLTAGE)
-        .withRegulating(true)
-        .withTargetValue(100)
-        .withTerminal(remoteTerminal)
-        .build();
-```
-</details>
-
-### GeneratorAdder API deprecated methods
-
-Users should switch to the new API:
-
-| Deprecated method                 | New method                                                                                                                          |
-|-----------------------------------|-------------------------------------------------------------------------------------------------------------------------------------|
-| `setVoltageRegulatorOn(boolean)`  | `newVoltageRegulation().withRegulating(double)`                                                                                     |
-| `setRegulatingTerminal(Terminal)` | `newVoltageRegulation().withTerminal(Terminal)`                                                                                     |
-| `setTargetV(double)`              | If VoltagRegulation.Terminal is present<br/>`newVoltageRegulation().withTargetValue(double)`<br/>else<br/>`setLocalTargetV(double)` |
-| `setTargetV(double, double)`      | `newVoltageRegulation().withTargetValue(double)` for the first argument<br/>`setLocalTargetV(double)` for the second one            |
-| `setTargetQ(double)`              | `setLocalTargetQ(double)`                                                                                                           |
-
-<details>
-<summary>Examples</summary>
-<h4>Local voltage regulation</h4>
-Before
-
-```java
-voltageLevel.newGenerator()
-    .setTargetV(20)
-    .setVoltageRegulatorOn(true);
-```
-Now
-
-```java
-voltageLevel.newGenerator()
-    .setLocalTargetV(20)
-    .newVoltageRegulation()
-        .withMode(RegulationMode.VOLTAGE)
-        .withRegulating(true)
-        .add();
-```
-<h4>Remote voltage regulation</h4>
-Before
-
-```java
-voltageLevel.newGenerator()
-    .setTargetV(100, 20)
-    .setRegulatingTerminal(remoteTerminal)
-    .setVoltageRegulatorOn(true);
-```
-Now
-
-```java
-voltageLevel.newGenerator()
-    .setLocalTargetV(20)
-    .newVoltageRegulation()
-        .withMode(RegulationMode.VOLTAGE)
-        .withRegulating(true)
-        .withTargetValue(100)
-        .withTerminal(remoteTerminal)
-        .add();
-```
-</details>
-
-### RatioTapChanger API deprecated methods
-
-Users should switch to the new API:
-
-| Deprecated method                   | New method                                                     |
-|-------------------------------------|----------------------------------------------------------------|
-| `getRegulationMode()`               | `VoltageRegulation.getMode()`                                  |
-| `setRegulationMode(RegulationMode)` | `VoltageRegulation.setMode(RegulationMode)`                    |
-| `getRegulationValue()`              | `VoltageRegulation.getTargetValue()`                           |
-| `setRegulationValue(double)`        | `VoltageRegulation.setTargetValue(double)`                     |
-| `getTargetV()`                      | `getRegulatingTargetV()`                                       |
-| `setTargetV(double)`                | `VoltageRegulation.setTargetValue(double)`                     |
-| `getTargetDeadband()`               | `VoltageRegulation.getTargetDeadband()`                        |
-| `setTargetDeadband(double)`         | `VoltageRegulation.setTargetDeadband(double)`                  |
-| `setRegulating(double)`             | `VoltageRegulation.setRegulating(boolean)`                     |
-| `getRegulationTerminal()`           | `VoltageRegulation.getTerminal()` or `getRegulatingTerminal()` |
-| `setRegulationTerminal(Terminal)`   | `VoltageRegulation.setRegulationTerminal(Terminal, double)`    |
-
-<details>
-<summary>Examples</summary>
-<h4>Voltage regulation</h4>
-Before
-
-```java
-ratioTapChanger.setTargetV(20)
-    .setRegulating(true)
-    .setRegulationTerminal(regulationTerminal);
-    .setTargetDeadband(0.1)
-```
-Now
-
-```java
-ratioTapChanger.newVoltageRegulation()
-    .withMode(RegulationMode.VOLTAGE)
-    .withTargetValue(20)
-    .withRegulating(true)
-    .withTerminal(regulationTerminal)
-    .withTargetDeadband(0.1)
-    .build();
-```
-
-<h4>Reactive power regulation</h4>
-
-Before
-
-```java
-ratioTapChanger.setRegulationMode(RegulationMode.REACTIVE_POWER)
-    .setRegulating(true)
-    .setRegulationValue(20)
-    .setRegulationTerminal(regulationTerminal)
-    .setTargetDeadband(0.1);
-```
-Now
-
-```java
-ratioTapChanger.newVoltageRegulation()
-    .withRegulating(true)
-    .withMode(RegulationMode.REACTIVE_POWER)
-    .withTargetValue(20)
-    .withTerminal(regulationTerminal)
-    .withTargetDeadband(0.1)
-    .build();
-```
-</details>
-
-### RatioTapChangerAdder API deprecated methods
-
-Users should switch to the new API:
-
-| Deprecated method                   | New method                                                                                                         |
-|-------------------------------------|--------------------------------------------------------------------------------------------------------------------|
-| `setRegulationMode(RegulationMode)` | `newVoltageRegulation().withMode(RegulationMode)`                                                                  |
-| `setRegulationValue(double)`        | `newVoltageRegulation().withTargetValue(double)`                                                                   |
-| `setTargetV(double)`                | `newVoltageRegulation().withTargetValue(double)`<br/>and `newVoltageRegulation().withMode(RegulationMode.VOLTAGE)` |
-| `setRegulating(boolean)`            | `newVoltageRegulation().withRegulating(boolean)`                                                                   |
-| `setRegulationTerminal(Terminal)`   | `newVoltageRegulation().withTerminal(Terminal)`                                                                    |
-| `setTargetDeadband(double)`         | `newVoltageRegulation().withTargetDeadband(double)`                                                                |
-
-<details>
-<summary>Examples</summary>
-<h4>Voltage regulation</h4>
-Before
-
-```java
-leg.newRatioTapChanger()
-    .setTargetV(20)
-    .setRegulating(true)
-    .setRegulationTerminal(regulationTerminal);
-    .setTargetDeadband(0.1);
-```
-Now
-
-```java
-leg.newRatioTapChanger()
-    .newVoltageRegulation()
-    .withMode(RegulationMode.VOLTAGE)
-    .withTargetValue(20)
-    .withRegulating(true)
-    .withTerminal(regulationTerminal)
-    .withTargetDeadband(0.1)
-    .build();
-```
-
-<h4>Reactive power regulation</h4>
-
-Before
-
-```java
-ratioTapChanger.setRegulationMode(RegulationMode.REACTIVE_POWER)
-    .setRegulating(true)
-    .setRegulationValue(20)
-    .setRegulationTerminal(regulationTerminal)
-    .setTargetDeadband(0.1);
-```
-Now
-
-```java
-ratioTapChanger.newVoltageRegulation()
-    .withRegulating(true)
-    .withMode(RegulationMode.REACTIVE_POWER)
-    .withTargetValue(20)
-    .withTerminal(regulationTerminal)
-    .withTargetDeadband(0.1)
-    .build();
-```
-</details>
-
-### ShuntCompensator API deprecated methods
-
-Users should switch to the new API:
-
-| Deprecated method                 | New method                                                                                                                           |
-|-----------------------------------|--------------------------------------------------------------------------------------------------------------------------------------|
-| `setRegulatingTerminal(Terminal)` | `VoltageRegulation.setTerminal(Terminal, double)`                                                                                    |
-| `isVoltageRegulatorOn()`          | `isRegulating()`                                                                                                                     |
-| `setVoltageRegulatorOn(boolean)`  | `VoltageRegulation.setRegulating(boolean)`                                                                                           |
-| `getTargetV()`                    | `getRegulatingTargetV()`                                                                                                             |
-| `setTargetV(double)`              | If the `VoltageRegulation.Terminal` is present<br/>`VoltageRegulation.setTargetValue(double)`<br/>else<br/>`setLocalTargetV(double)` |
-| `getTargetDeadband()`             | `VoltageRegulation.getTargetDeadband()`                                                                                              |
-| `setTargetDeadband(double)`       | `VoltageRegulation.setTargetDeadband(double)`                                                                                        |
-
-<details>
-<summary>Examples</summary>
-<h4>Local voltage regulation</h4>
-Before
-
-```java
-shuntCompensator.setTargetV(20)
+Generator generator = voltageLevel.newGenerator()
+    .setId("GEN")
+    .setBus("B1")
+    .setConnectableBus("B1")
+    .setEnergySource(EnergySource.THERMAL)
+    .setMinP(0.0)
+    .setMaxP(100.0)
+    .setTargetP(80.0)
+    .setTargetQ(10.0)
+    .setTargetV(225.0)
     .setVoltageRegulatorOn(true)
-    .setTargetDeadband(0.1);
+    .add();
 ```
-Now
-
+### Creating a generator after
 ```java
-shuntCompensator.setLocalTargetV(20)
+Generator generator = voltageLevel.newGenerator()
+    .setId("GEN")
+    .setBus("B1")
+    .setConnectableBus("B1")
+    .setEnergySource(EnergySource.THERMAL)
+    .setMinP(0.0)
+    .setMaxP(100.0)
+    .setTargetP(80.0)
+    .setLocalTargetQ(10.0)
+    .setLocalTargetV(225.0)
+    .newVoltageRegulation()
+        .withMode(RegulationMode.VOLTAGE)
+        .withRegulating(true)
+        .add()
+    .add();
+```
+### Remote reactive power regulation after
+```java
+generator.setLocalTargetQ(10.0)
+    .newVoltageRegulation()
+        .withMode(RegulationMode.REACTIVE_POWER)
+        .withRegulating(true)
+        .withTerminal(remoteTerminal)
+        .withTargetValue(100.0)
+        .build();
+```
+## 8.3 StaticVarCompensator
+
+### Model changes
+
+| Before | After |
+|---|---|
+| `StaticVarCompensator.RegulationMode` | `RegulationMode` |
+| `voltageSetpoint` | `localTargetV` or `VoltageRegulation.targetValue` |
+| `reactivePowerSetpoint` | `localTargetQ` or `VoltageRegulation.targetValue` |
+| `regulating` | `VoltageRegulation.regulating` |
+| `regulatingTerminal` | `VoltageRegulation.terminal` |
+| `VoltagePerReactivePowerControl` extension | `VoltageRegulation` with `RegulationMode.VOLTAGE_PER_REACTIVE_POWER` |
+
+### API mapping
+
+| Deprecated API | New API |
+|---|---|
+| `getVoltageSetpoint()` | `getRegulatingTargetV()` |
+| `setVoltageSetpoint(double)` | `setLocalTargetV(double)` or `VoltageRegulation.setTargetValue(double)` |
+| `getReactivePowerSetpoint()` | `getRegulatingTargetQ()` |
+| `setReactivePowerSetpoint(double)` | `setLocalTargetQ(double)` or `VoltageRegulation.setTargetValue(double)` |
+| `getRegulationMode()` | `VoltageRegulation.getMode()` |
+| `setRegulationMode(RegulationMode)` | `VoltageRegulation.setMode(RegulationMode)` |
+| `setRegulating(boolean)` | `VoltageRegulation.setRegulating(boolean)` |
+| `setRegulatingTerminal(Terminal)` | `VoltageRegulation.setTerminal(Terminal, double)` |
+
+### Creating an SVC before
+```java
+StaticVarCompensator svc = voltageLevel.newStaticVarCompensator()
+    .setId("SVC")
+    .setBus("B1")
+    .setConnectableBus("B1")
+    .setBmin(-0.01)
+    .setBmax(0.01)
+    .setVoltageSetpoint(225.0)
+    .setReactivePowerSetpoint(20.0)
+    .setRegulationMode(StaticVarCompensator.RegulationMode.VOLTAGE)
+    .setRegulating(true)
+    .add();
+```
+### Creating an SVC after
+```java
+StaticVarCompensator svc = voltageLevel.newStaticVarCompensator()
+    .setId("SVC")
+    .setBus("B1")
+    .setConnectableBus("B1")
+    .setBmin(-0.01)
+    .setBmax(0.01)
+    .setLocalTargetV(225.0)
+    .setLocalTargetQ(20.0)
+    .newVoltageRegulation()
+        .withMode(RegulationMode.VOLTAGE)
+        .withRegulating(true)
+        .add()
+    .add();
+```
+### Voltage per reactive power regulation after
+```java
+svc.newVoltageRegulation()
+    .withMode(RegulationMode.VOLTAGE_PER_REACTIVE_POWER)
+    .withRegulating(true)
+    .withSlope(0.3)
+    .build();
+```
+## 8.4 VscConverterStation
+
+### Model changes
+
+| Before | After |
+|---|---|
+| `voltageRegulatorOn` | `VoltageRegulation.regulating` |
+| `voltageSetpoint` | `localTargetV` or `VoltageRegulation.targetValue` |
+| `reactivePowerSetpoint` | `localTargetQ` or `VoltageRegulation.targetValue` |
+| `regulatingTerminal` | `VoltageRegulation.terminal` |
+
+### API mapping
+
+| Deprecated API | New API |
+|---|---|
+| `isVoltageRegulatorOn()` | `isRegulating()` |
+| `setVoltageRegulatorOn(boolean)` | `VoltageRegulation.setRegulating(boolean)` |
+| `getVoltageSetpoint()` | `getRegulatingTargetV()` |
+| `setVoltageSetpoint(double)` | `setLocalTargetV(double)` or `VoltageRegulation.setTargetValue(double)` |
+| `getReactivePowerSetpoint()` | `getRegulatingTargetQ()` |
+| `setReactivePowerSetpoint(double)` | `setLocalTargetQ(double)` or `VoltageRegulation.setTargetValue(double)` |
+| `setRegulatingTerminal(Terminal)` | `VoltageRegulation.setTerminal(Terminal, double)` |
+
+### Creating a VSC converter station before
+```java
+VscConverterStation vsc = voltageLevel.newVscConverterStation()
+    .setId("VSC")
+    .setBus("B1")
+    .setConnectableBus("B1")
+    .setLossFactor(1.0f)
+    .setVoltageSetpoint(225.0)
+    .setReactivePowerSetpoint(20.0)
+    .setVoltageRegulatorOn(true)
+    .add();
+```
+### Creating a VSC converter station after
+```java
+VscConverterStation vsc = voltageLevel.newVscConverterStation()
+    .setId("VSC")
+    .setBus("B1")
+    .setConnectableBus("B1")
+    .setLossFactor(1.0f)
+    .setLocalTargetV(225.0)
+    .setLocalTargetQ(20.0)
+    .newVoltageRegulation()
+        .withMode(RegulationMode.VOLTAGE)
+        .withRegulating(true)
+        .add()
+    .add();
+```
+### Remote voltage regulation after
+```java
+vsc.setLocalTargetQ(20.0)
+    .setLocalTargetV(225.0)
+    .newVoltageRegulation()
+        .withMode(RegulationMode.VOLTAGE)
+        .withRegulating(true)
+        .withTerminal(remoteTerminal)
+        .withTargetValue(400.0)
+        .build();
+```
+## 8.5 ShuntCompensator
+
+### Model changes
+
+| Before | After |
+|---|---|
+| `voltageRegulatorOn` | `VoltageRegulation.regulating` |
+| `targetV` | `localTargetV` or `VoltageRegulation.targetValue` |
+| `targetDeadband` | `VoltageRegulation.targetDeadband` |
+| `regulatingTerminal` | `VoltageRegulation.terminal` |
+
+### API mapping
+
+| Deprecated API | New API |
+|---|---|
+| `isVoltageRegulatorOn()` | `isRegulating()` |
+| `setVoltageRegulatorOn(boolean)` | `VoltageRegulation.setRegulating(boolean)` |
+| `getTargetV()` | `getRegulatingTargetV()` |
+| `setTargetV(double)` | `setLocalTargetV(double)` or `VoltageRegulation.setTargetValue(double)` |
+| `getTargetDeadband()` | `VoltageRegulation.getTargetDeadband()` |
+| `setTargetDeadband(double)` | `VoltageRegulation.setTargetDeadband(double)` |
+| `setRegulatingTerminal(Terminal)` | `VoltageRegulation.setTerminal(Terminal, double)` |
+
+### Local voltage regulation after
+```java
+shuntCompensator.setLocalTargetV(225.0)
     .newVoltageRegulation()
         .withMode(RegulationMode.VOLTAGE)
         .withRegulating(true)
         .withTargetDeadband(0.1)
         .build();
 ```
-
-<h4>Remote voltage regulation</h4>
-
-Before
-
-```java
-shuntCompensator.setTargetV(20)
-    .setVoltageRegulatorOn(true)
-    .setRegulationTerminal(regulationTerminal)
-    .setTargetDeadband(0.1);
-```
-Now
-
+### Remote voltage regulation after
 ```java
 shuntCompensator.newVoltageRegulation()
-    .withRegulating(true)
     .withMode(RegulationMode.VOLTAGE)
-    .withTargetValue(20)
-    .withTerminal(regulationTerminal)
+    .withRegulating(true)
+    .withTerminal(remoteTerminal)
+    .withTargetValue(400.0)
     .withTargetDeadband(0.1)
     .build();
 ```
-</details>
+## 8.6 RatioTapChanger
 
-### ShuntCompensatorAdder API deprecated methods
+### Model changes
 
-Users should switch to the new API:
+| Before | After |
+|---|---|
+| `RatioTapChanger.RegulationMode` | `RegulationMode` |
+| `regulationMode` | `VoltageRegulation.mode` |
+| `regulationValue` | `VoltageRegulation.targetValue` |
+| `targetV` | `VoltageRegulation.targetValue` with `RegulationMode.VOLTAGE` |
+| `targetDeadband` | `VoltageRegulation.targetDeadband` |
+| `regulating` | `VoltageRegulation.regulating` |
+| `regulationTerminal` | `VoltageRegulation.terminal` |
 
-| Deprecated method                 | New method                                                                                                                          |
-|-----------------------------------|-------------------------------------------------------------------------------------------------------------------------------------|
-| `setRegulatingTerminal(Terminal)` | `newVoltageRegulation().withTerminal(Terminal)`                                                                                     |
-| `setVoltageRegulatorOn(double)`   | `newVoltageRegulation().withRegulating(double)`                                                                                     |
-| `setTargetV(double)`              | If VoltagRegulation.Terminal is present<br/>`newVoltageRegulation().withTargetValue(double)`<br/>else<br/>`setLocalTargetV(double)` |
-| `setTargetDeadband(double)`       | `newVoltageRegulation().withTargetDeadband(double)`                                                                                 |
+### API mapping
 
-<details>
-<summary>Examples</summary>
-<h4>Local voltage regulation</h4>
-Before
+| Deprecated API | New API |
+|---|---|
+| `getRegulationMode()` | `VoltageRegulation.getMode()` |
+| `setRegulationMode(RegulationMode)` | `VoltageRegulation.setMode(RegulationMode)` |
+| `getRegulationValue()` | `VoltageRegulation.getTargetValue()` |
+| `setRegulationValue(double)` | `VoltageRegulation.setTargetValue(double)` |
+| `getTargetV()` | `getRegulatingTargetV()` |
+| `setTargetV(double)` | `VoltageRegulation.setTargetValue(double)` |
+| `getTargetDeadband()` | `VoltageRegulation.getTargetDeadband()` |
+| `setTargetDeadband(double)` | `VoltageRegulation.setTargetDeadband(double)` |
+| `setRegulating(boolean)` | `VoltageRegulation.setRegulating(boolean)` |
+| `getRegulationTerminal()` | `VoltageRegulation.getTerminal()` or `getRegulatingTerminal()` |
+| `setRegulationTerminal(Terminal)` | `VoltageRegulation.setTerminal(Terminal, double)` |
 
+### Ratio tap changer voltage regulation before
 ```java
-voltageLevel.newShuntCompenator()
-    .setTargetV(20)
-    .setVoltageRegulatorOn(true)
-    .setTargetDeadband(0.1);
-```
-Now
-
-```java
-voltageLevel.newShuntCompenator()
-    .setLocalTargetV(20)
-    .newVoltageRegulation()
-        .withMode(RegulationMode.VOLTAGE)
-        .withRegulating(true)
-        .withTargetDeadband(0.1)
-        .add();
-```
-
-<h4>Remote voltage regulation</h4>
-
-Before
-
-```java
-voltageLevel.newShuntCompenator()
-    .setTargetV(20)
-    .setVoltageRegulatorOn(true)
+ratioTapChanger.setTargetV(225.0)
+    .setRegulating(true)
     .setRegulationTerminal(regulationTerminal)
     .setTargetDeadband(0.1);
 ```
-Now
-
+### Ratio tap changer voltage regulation after
 ```java
-voltageLevel.newShuntCompenator()
-    .newVoltageRegulation()
-        .withRegulating(true)
-        .withMode(RegulationMode.VOLTAGE)
-        .withTargetValue(20)
-        .withTerminal(regulationTerminal)
-        .withTargetDeadband(0.1)
-        .add();
+ratioTapChanger.newVoltageRegulation()
+    .withMode(RegulationMode.VOLTAGE)
+    .withRegulating(true)
+    .withTerminal(regulationTerminal)
+    .withTargetValue(225.0)
+    .withTargetDeadband(0.1)
+    .build();
 ```
-</details>
-
-### StaticVarCompensator API deprecated methods
-
-Users should switch to the new API:
-
-| Deprecated method                   | New method                                                                                                                           |
-|-------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------|
-| `getVoltageSetpoint()`              | `getRegulatingTargetV()`                                                                                                             |
-| `setVoltageSetpoint(double)`        | If the `VoltageRegulation.Terminal` is present<br/>`VoltageRegulation.setTargetValue(double)`<br/>else<br/>`setLocalTargetV(double)` |
-| `getReactivePowerSetpoint()`        | `getRegulatingTargetQ()`                                                                                                             |
-| `setReactivePowerSetpoint(double)`  | If the `VoltageRegulation.Terminal` is present<br/>`VoltageRegulation.setTargetValue(double)`<br/>else<br/>`setLocalTargetQ(double)` |
-| `getRegulationMode()`               | `VoltageRegulation.getMode()`                                                                                                        |
-| `setRegulationMode(RegulationMode)` | `VoltageRegulation.setMode(RegulationMode)`                                                                                          |
-| `setRegulating(boolean)`            | `VoltageRegulation.setRegulating(boolean)`                                                                                           |
-| `setRegulatingTerminal(Terminal)`   | `VoltageRegulation.setTerminal(Terminal, double)`                                                                                    |
-
-<details>
-<summary>Examples</summary>
-<h4>Local voltage regulation</h4>
-Before
-
+### Ratio tap changer reactive power regulation after
 ```java
-staticVarCompensator.setVoltageSetpoint(20)
-    .setReactivePowerSetpoint(10)
-    .setRegulationMode(RegulationMode.VOLTAGE)
-    .setRegulating(true);
+ratioTapChanger.newVoltageRegulation()
+    .withMode(RegulationMode.REACTIVE_POWER)
+    .withRegulating(true)
+    .withTerminal(regulationTerminal)
+    .withTargetValue(50.0)
+    .withTargetDeadband(0.1)
+    .build();
 ```
-Now
+## 9. Validation changes
 
-```java
-staticVarCompensator.setLocalTargetV(20)
-    .setLocalTargetQ(10)
-    .newVoltageRegulation()
-        .withMode(RegulationMode.VOLTAGE)
-        .withRegulating(true)
-        .build();
-```
+Voltage regulation validation is now centralized.
 
-<h4>Remote voltage regulation</h4>
+Important validation rules include:
 
-Before
+| Rule | Consequence |
+|---|---|
+| If `regulating` is `true`, `mode` must be defined | Otherwise the network is invalid |
+| If a remote or explicit terminal is used, `targetValue` must be defined | Otherwise the network is invalid |
+| If no terminal is set for local voltage or local reactive regulation, `targetValue` is expected to be `NaN` | Use `localTargetV` or `localTargetQ` instead |
+| `targetDeadband` must be defined for regulating `ShuntCompensator` and `RatioTapChanger` | Otherwise the network is invalid |
+| `targetDeadband` must not be negative | Otherwise the network is invalid |
+| `slope` must be defined for `VOLTAGE_PER_REACTIVE_POWER` when regulating | Otherwise the network is invalid |
+| `VoltageRegulation.terminal` must belong to the same network | Otherwise the network is invalid |
+| A regulating `RatioTapChanger` must have a regulation terminal | Otherwise the network is invalid |
+| A regulating `RatioTapChanger` must have load tap changing capabilities | Otherwise the network is invalid |
 
-```java
-staticVarCompensator.setVoltageSetpoint(20)
-    .setReactivePowerSetpoint(10)
-    .setVoltageRegulatorOn(true)
-    .setRegulatingTerminal(regulationTerminal);
-```
-Now
+## 10. Load-flow validation output
 
-```java
-staticVarCompensator.setLocalTargetQ(10)
-    .newVoltageRegulation()
-        .withRegulating(true)
-        .withMode(RegulationMode.VOLTAGE)
-        .withTargetValue(20)
-        .withTerminal(regulationTerminal)
-        .build();
-```
-</details>
+The verbose generator load-flow validation result format has changed.
 
-### StaticVarCompensatorAdder API deprecated methods
+| Previous column | New columns |
+|---|---|
+| `voltageRegulatorOn` | `regulationMode`, `regulating` |
+| `voltageRegulatorOn_postComp` | `regulationMode_postComp`, `regulating_postComp` |
 
-Users should switch to the new API:
+Update parsers and tests that read verbose load-flow validation files.
 
-| Deprecated method                   | New method                                                                                                                          |
-|-------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------|
-| `setVoltageSetpoint(double)`        | If VoltagRegulation.Terminal is present<br/>`newVoltageRegulation().withTargetValue(double)`<br/>else<br/>`setLocalTargetV(double)` |
-| `setReactivePowerSetpoint(double)`  | If VoltagRegulation.Terminal is present<br/>`newVoltageRegulation().withTargetValue(double)`<br/>else<br/>`setLocalTargetQ(double)` |
-| `setRegulationMode(RegulationMode)` | `newVoltageRegulation().withMode(ReguationMode)`                                                                                    |
-| `setRegulating(boolean)`            | `newVoltageRegulation().withRegulating(boolean)`                                                                                    |
-| `setRegulatingTerminal(Terminal)`   | `newVoltageRegulation().withTerminal(Terminal)`                                                                                     |
+## 11. Moved utility class
 
-<details>
-<summary>Examples</summary>
-<h4>Local voltage regulation</h4>
-Before
+`VoltageRegulationUtils` has moved.
 
-```java
-voltageLevel.newStaticVarCompensator()
-    .setVoltageSetpoint(20)
-    .setReactivePowerSetpoint(10)
-    .setRegulationMode(RegulationMode.VOLTAGE)
-    .setRegulating(true);
-```
-Now
+| Before | After |
+|---|---|
+| `com.powsybl.iidm.modification.util.VoltageRegulationUtils` | `com.powsybl.iidm.network.util.VoltageRegulationUtils` |
 
-```java
-voltageLevel.newStaticVarCompensator()
-    .setLocalTargetV(20)
-    .setLocalTargetQ(10)
-    .newVoltageRegulation()
-        .withMode(RegulationMode.VOLTAGE)
-        .withRegulating(true)
-        .build();
-```
+## 12. TapChanger breaking changes
 
-<h4>Remote voltage regulation</h4>
+The following methods have been removed from the generic `TapChanger` interface:
 
-Before
+- `setRegulating(boolean)`
+- `getRegulationTerminal()`
+- `setRegulationTerminal(Terminal)`
 
-```java
-voltageLevel.newStaticVarCompensator()
-    .setVoltageSetpoint(20)
-    .setReactivePowerSetpoint(10)
-    .setRegulating(true)
-    .setRegulatingTerminal(regulationTerminal);
-```
-Now
+They are now specific to the appropriate tap changer APIs:
 
-```java
-voltageLevel.newStaticVarCompensator()
-    .setLocalTargetQ(10)
-    .newVoltageRegulation()
-        .withRegulating(true)
-        .withMode(RegulationMode.VOLTAGE)
-        .withTargetValue(20)
-        .withTerminal(regulationTerminal)
-        .build();
-```
-</details>
+- `PhaseTapChanger` keeps its own phase regulation API;
+- `RatioTapChanger` uses the new `VoltageRegulation` model, with deprecated compatibility methods where available.
 
-### VoltageSourceConverter API deprecated methods
+## 13. Generator modification API
 
-Users should switch to the new API:
+Generator modifications now distinguish the regulation mode from the regulation status.
 
-| Deprecated method                  | New method                                                                                                                           |
-|------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------|
-| `isVoltageRegulatorOn()`           | `isRegulating(MSA)`                                                                                                                  |
-| `setVoltageRegulatorOn(boolean)`   | `VoltageRegulation.setRegulating(boolean)`                                                                                           |
-| `getVoltageSetpoint()`             | `getRegulatingTargetV()`                                                                                                             |
-| `setVoltageSetpoint(double)`       | If the `VoltageRegulation.Terminal` is present<br/>`VoltageRegulation.setTargetValue(double)`<br/>else<br/>`setLocalTargetV(double)` |
-| `getReactivePowerSetpoint()`       | `getRegulatingTargetQ()`                                                                                                             |
-| `setReactivePowerSetpoint(double)` | If the `VoltageRegulation.Terminal` is present<br/>`VoltageRegulation.setTargetValue(double)`<br/>else<br/>`setLocalTargetQ(double)` |
-
-### VoltageSourceConverterAdder API deprecated methods
-
-Users should switch to the new API:
-
-| Deprecated method                  | New method                                                                                                                          |
-|------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------|
-| `setVoltageRegulatorOn(boolean)`   | `newVoltageRegulation().withRegulating(boolean)`                                                                                    |
-| `setVoltageSetpoint(double)`       | If VoltagRegulation.Terminal is present<br/>`newVoltageRegulation().withTargetValue(double)`<br/>else<br/>`setLocalTargetV(double)` |
-| `setReactivePowerSetpoint(double)` | If VoltagRegulation.Terminal is present<br/>`newVoltageRegulation().withTargetValue(double)`<br/>else<br/>`setLocalTargetQ(double)` |
-
-### VscConverterStation API deprecated methods
-
-Users should switch to the new API:
-
-| Deprecated method                  | New method                                                                                                                           |
-|------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------|
-| `isVoltageRegulatorOn()`           | `isRegulating()`                                                                                                                     |
-| `setVoltageRegulatorOn(boolean)`   | `VoltageRegulation.setRegulating(boolean)`                                                                                           |
-| `getVoltageSetpoint()`             | `getRegulatingTargetV()`                                                                                                             |
-| `setVoltageSetpoint(double)`       | If the `VoltageRegulation.Terminal` is present<br/>`VoltageRegulation.setTargetValue(double)`<br/>else<br/>`setLocalTargetV(double)` |
-| `getReactivePowerSetpoint()`       | `getRegulatingTargetQ()`                                                                                                             |
-| `setReactivePowerSetpoint(double)` | If the `VoltageRegulation.Terminal` is present<br/>`VoltageRegulation.setTargetValue(double)`<br/>else<br/>`setLocalTargetQ(double)` |
-| `setRegulatingTerminal(Terminal)`  | `VoltageRegulation.setTerminal(Terminal, double)`                                                                                    |
-
-<details>
-<summary>Examples</summary>
-<h4>Local voltage regulation</h4>
-Before
-
-```java
-vscConverterStation.setVoltageSetpoint(20)
-    .setReactivePowerSetpoint(10)
-    .setRegulationMode(RegulationMode.VOLTAGE)
-    .setVoltageRegulatorOn(true);
-```
-Now
-
-```java
-vscConverterStation.setLocalTargetV(20)
-    .setLocalTargetQ(10)
-    .newVoltageRegulation()
-        .withMode(RegulationMode.VOLTAGE)
-        .withRegulating(true)
-        .build();
-```
-
-<h4>Remote voltage regulation</h4>
-
-Before
-
-```java
-vscConverterStation.setVoltageSetpoint(20)
-    .setReactivePowerSetpoint(10)
-    .setVoltageRegulatorOn(true)
-    .setRegulatingTerminal(regulationTerminal);
-```
-Now
-
-```java
-vscConverterStation.setLocalTargetQ(10)
-    .newVoltageRegulation()
-        .withRegulating(true)
-        .withMode(RegulationMode.VOLTAGE)
-        .withTargetValue(20)
-        .withTerminal(regulationTerminal)
-        .build();
-```
-</details>
-
-### VscConverterStationAdder API deprecated methods
-
-Users should switch to the new API:
-
-| Deprecated method                  | New method                                                                                                                          |
-|------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------|
-| `setVoltageRegulatorOn(boolean)`   | `newVoltageRegulation().withRegulating(boolean)`                                                                                    |
-| `setVoltageSetpoint(double)`       | If VoltagRegulation.Terminal is present<br/>`newVoltageRegulation().withTargetValue(double)`<br/>else<br/>`setLocalTargetV(double)` |
-| `setReactivePowerSetpoint(double)` | If VoltagRegulation.Terminal is present<br/>`newVoltageRegulation().withTargetValue(double)`<br/>else<br/>`setLocalTargetQ(double)` |
-| `setRegulatingTerminal(Terminal)`  | `newVoltageRegulation().withTerminal(Terminal)`                                                                                     |
-
-<details>
-<summary>Examples</summary>
-<h4>Local voltage regulation</h4>
-Before
-
-```java
-voltageLevel.newVscConverterStation()
-    .setVoltageSetpoint(20)
-    .setReactivePowerSetpoint(10)
-    .setVoltageRegulatorOn(true);
-```
-Now
-
-```java
-voltageLevel.newVscConverterStation()
-    .setLocalTargetV(20)
-    .setLocalTargetQ(10)
-    .newVoltageRegulation()
-        .withMode(RegulationMode.VOLTAGE)
-        .withRegulating(true)
-        .build();
-```
-
-<h4>Remote voltage regulation</h4>
-
-Before
-
-```java
-voltageLevel.newVscConverterStation()
-    .setVoltageSetpoint(20)
-    .setReactivePowerSetpoint(10)
-    .setVoltageRegulatorOn(true)
-    .setRegulatingTerminal(regulationTerminal);
-```
-Now
-
-```java
-voltageLevel.newVscConverterStation()
-    .setLocalTargetQ(10)
-    .newVoltageRegulation()
-        .withRegulating(true)
-        .withMode(RegulationMode.VOLTAGE)
-        .withTargetValue(20)
-        .withTerminal(regulationTerminal)
-        .build();
-```
-</details>
-
-### EurostagTutorialExample1Factory API deprecated methods
-
-Users should switch to the new API:
-
-| Deprecated method                                | New method                                                                                         |
-|--------------------------------------------------|----------------------------------------------------------------------------------------------------|
-| `createWithRemoteReactiveAndVoltageGenerators()` | the new voltage regulation object can't define a Reactive and Voltage regulation, only one allowed |
-| `createWithLocalReactiveAndVoltageGenerator()`   | the new voltage regulation object can't define a Reactive and Voltage regulation, only one allowed |
-
-### GeneratorModification API deprecated methods
-
-Users should switch to the new API:
-
-| Deprecated method                | New method                                   |
-|----------------------------------|----------------------------------------------|
-| `getVoltageRegulatorOn()`        | `VoltageRegulation.isRegulating()`           |
-| `setVoltageRegulatorOn(boolean)` | `VoltageRegulation.setIsRegulating(boolean)` |
-
-### GeneratorModificationSpec deprecated methods
-
-Users should switch to the new API:
-
-| Deprecated attributes        | New attribute                                                   |
-|------------------------------|-----------------------------------------------------------------|
+| Deprecated attribute / method | Replacement |
+|---|---|
 | `Boolean voltageRegulatorOn` | `RegulationMode voltageRegulationMode` and `Boolean regulating` |
+| `getVoltageRegulatorOn()` | `VoltageRegulation.isRegulating()` |
+| `setVoltageRegulatorOn(boolean)` | Set `regulating` and, if needed, `voltageRegulationMode` |
+
+Example:
+```java
+generator.newVoltageRegulation()
+    .withMode(RegulationMode.VOLTAGE)
+    .withRegulating(true)
+    .build();
+```
+## 14. Deprecated methods summary
+
+### Battery
+
+| Deprecated method | New method |
+|---|---|
+| `getTargetQ()` | `getRegulatingTargetQ()` or `getLocalTargetQ()` |
+| `setTargetQ(double)` | `setLocalTargetQ(double)` |
+
+### BatteryAdder
+
+| Deprecated method | New method |
+|---|---|
+| `setTargetQ(double)` | `setLocalTargetQ(double)` |
+
+### Generator
+
+| Deprecated method | New method |
+|---|---|
+| `isVoltageRegulatorOn()` | `isRegulating()` |
+| `setVoltageRegulatorOn(boolean)` | `VoltageRegulation.setRegulating(boolean)` |
+| `setRegulatingTerminal(Terminal)` | `VoltageRegulation.setTerminal(Terminal, double)` |
+| `getTargetV()` | `getRegulatingTargetV()` |
+| `setTargetV(double)` | `setLocalTargetV(double)` or `VoltageRegulation.setTargetValue(double)` |
+| `setTargetV(double, double)` | `setLocalTargetV(double)` and `VoltageRegulation.setTargetValue(double)` |
+| `getEquivalentLocalTargetV()` | `getLocalTargetV()` |
+| `getTargetQ()` | `getRegulatingTargetQ()` |
+| `setTargetQ(double)` | `setLocalTargetQ(double)` |
+
+### GeneratorAdder
+
+| Deprecated method | New method |
+|---|---|
+| `setVoltageRegulatorOn(boolean)` | `newVoltageRegulation().withRegulating(boolean)` |
+| `setRegulatingTerminal(Terminal)` | `newVoltageRegulation().withTerminal(Terminal)` |
+| `setTargetV(double)` | `setLocalTargetV(double)` or `newVoltageRegulation().withTargetValue(double)` |
+| `setTargetV(double, double)` | `setLocalTargetV(double)` and `newVoltageRegulation().withTargetValue(double)` |
+| `setTargetQ(double)` | `setLocalTargetQ(double)` |
+
+### StaticVarCompensator
+
+| Deprecated method | New method |
+|---|---|
+| `getVoltageSetpoint()` | `getRegulatingTargetV()` |
+| `setVoltageSetpoint(double)` | `setLocalTargetV(double)` or `VoltageRegulation.setTargetValue(double)` |
+| `getReactivePowerSetpoint()` | `getRegulatingTargetQ()` |
+| `setReactivePowerSetpoint(double)` | `setLocalTargetQ(double)` or `VoltageRegulation.setTargetValue(double)` |
+| `getRegulationMode()` | `VoltageRegulation.getMode()` |
+| `setRegulationMode(RegulationMode)` | `VoltageRegulation.setMode(RegulationMode)` |
+| `setRegulating(boolean)` | `VoltageRegulation.setRegulating(boolean)` |
+| `setRegulatingTerminal(Terminal)` | `VoltageRegulation.setTerminal(Terminal, double)` |
+
+### StaticVarCompensatorAdder
+
+| Deprecated method | New method |
+|---|---|
+| `setVoltageSetpoint(double)` | `setLocalTargetV(double)` or `newVoltageRegulation().withTargetValue(double)` |
+| `setReactivePowerSetpoint(double)` | `setLocalTargetQ(double)` or `newVoltageRegulation().withTargetValue(double)` |
+| `setRegulationMode(RegulationMode)` | `newVoltageRegulation().withMode(RegulationMode)` |
+| `setRegulating(boolean)` | `newVoltageRegulation().withRegulating(boolean)` |
+| `setRegulatingTerminal(Terminal)` | `newVoltageRegulation().withTerminal(Terminal)` |
+
+### VscConverterStation
+
+| Deprecated method | New method |
+|---|---|
+| `isVoltageRegulatorOn()` | `isRegulating()` |
+| `setVoltageRegulatorOn(boolean)` | `VoltageRegulation.setRegulating(boolean)` |
+| `getVoltageSetpoint()` | `getRegulatingTargetV()` |
+| `setVoltageSetpoint(double)` | `setLocalTargetV(double)` or `VoltageRegulation.setTargetValue(double)` |
+| `getReactivePowerSetpoint()` | `getRegulatingTargetQ()` |
+| `setReactivePowerSetpoint(double)` | `setLocalTargetQ(double)` or `VoltageRegulation.setTargetValue(double)` |
+| `setRegulatingTerminal(Terminal)` | `VoltageRegulation.setTerminal(Terminal, double)` |
+
+### VscConverterStationAdder
+
+| Deprecated method | New method |
+|---|---|
+| `setVoltageRegulatorOn(boolean)` | `newVoltageRegulation().withRegulating(boolean)` |
+| `setVoltageSetpoint(double)` | `setLocalTargetV(double)` or `newVoltageRegulation().withTargetValue(double)` |
+| `setReactivePowerSetpoint(double)` | `setLocalTargetQ(double)` or `newVoltageRegulation().withTargetValue(double)` |
+| `setRegulatingTerminal(Terminal)` | `newVoltageRegulation().withTerminal(Terminal)` |
+
+### ShuntCompensator
+
+| Deprecated method | New method |
+|---|---|
+| `setRegulatingTerminal(Terminal)` | `VoltageRegulation.setTerminal(Terminal, double)` |
+| `isVoltageRegulatorOn()` | `isRegulating()` |
+| `setVoltageRegulatorOn(boolean)` | `VoltageRegulation.setRegulating(boolean)` |
+| `getTargetV()` | `getRegulatingTargetV()` |
+| `setTargetV(double)` | `setLocalTargetV(double)` or `VoltageRegulation.setTargetValue(double)` |
+| `getTargetDeadband()` | `VoltageRegulation.getTargetDeadband()` |
+| `setTargetDeadband(double)` | `VoltageRegulation.setTargetDeadband(double)` |
+
+### ShuntCompensatorAdder
+
+| Deprecated method | New method |
+|---|---|
+| `setRegulatingTerminal(Terminal)` | `newVoltageRegulation().withTerminal(Terminal)` |
+| `setVoltageRegulatorOn(boolean)` | `newVoltageRegulation().withRegulating(boolean)` |
+| `setTargetV(double)` | `setLocalTargetV(double)` or `newVoltageRegulation().withTargetValue(double)` |
+| `setTargetDeadband(double)` | `newVoltageRegulation().withTargetDeadband(double)` |
+
+### RatioTapChanger
+
+| Deprecated method | New method |
+|---|---|
+| `getRegulationMode()` | `VoltageRegulation.getMode()` |
+| `setRegulationMode(RegulationMode)` | `VoltageRegulation.setMode(RegulationMode)` |
+| `getRegulationValue()` | `VoltageRegulation.getTargetValue()` |
+| `setRegulationValue(double)` | `VoltageRegulation.setTargetValue(double)` |
+| `getTargetV()` | `getRegulatingTargetV()` |
+| `setTargetV(double)` | `VoltageRegulation.setTargetValue(double)` |
+| `getTargetDeadband()` | `VoltageRegulation.getTargetDeadband()` |
+| `setTargetDeadband(double)` | `VoltageRegulation.setTargetDeadband(double)` |
+| `setRegulating(boolean)` | `VoltageRegulation.setRegulating(boolean)` |
+| `getRegulationTerminal()` | `VoltageRegulation.getTerminal()` or `getRegulatingTerminal()` |
+| `setRegulationTerminal(Terminal)` | `VoltageRegulation.setTerminal(Terminal, double)` |
+
+### RatioTapChangerAdder
+
+| Deprecated method | New method |
+|---|---|
+| `setRegulationMode(RegulationMode)` | `newVoltageRegulation().withMode(RegulationMode)` |
+| `setRegulationValue(double)` | `newVoltageRegulation().withTargetValue(double)` |
+| `setTargetV(double)` | `newVoltageRegulation().withMode(RegulationMode.VOLTAGE).withTargetValue(double)` |
+| `setRegulating(boolean)` | `newVoltageRegulation().withRegulating(boolean)` |
+| `setRegulationTerminal(Terminal)` | `newVoltageRegulation().withTerminal(Terminal)` |
+| `setTargetDeadband(double)` | `newVoltageRegulation().withTargetDeadband(double)` |
+
+## 15. Migration checklist
+
+Use the following checklist when migrating an application:
+
+1. Replace equipment-specific regulation mode enums with `com.powsybl.iidm.network.regulation.RegulationMode`.
+2. Replace old regulation extensions with `newVoltageRegulation()`.
+3. Replace `targetV` / `voltageSetpoint` with:
+    - `localTargetV` for local voltage targets;
+    - `VoltageRegulation.targetValue` for explicit-terminal voltage targets.
+4. Replace `targetQ` / `reactivePowerSetpoint` with:
+    - `localTargetQ` for local reactive power targets;
+    - `VoltageRegulation.targetValue` for explicit-terminal reactive power targets.
+5. Replace `voltageRegulatorOn` with `VoltageRegulation.regulating`.
+6. Replace `regulatingTerminal` / `regulationTerminal` setters with `VoltageRegulation.terminal`.
+7. For `ShuntCompensator` and `RatioTapChanger`, move `targetDeadband` to `VoltageRegulation.targetDeadband`.
+8. For voltage-per-reactive-power regulation, set:
+    - `mode = RegulationMode.VOLTAGE_PER_REACTIVE_POWER`;
+    - `slope`;
+    - `regulating = true`.
+9. Update imports of `VoltageRegulationUtils`.
+10. Update load-flow validation result parsers if they read verbose generator validation files.
 
 
-</details>
