@@ -182,8 +182,8 @@ Use the common helper methods on voltage-regulation holders:
 |---|---|
 | Check whether regulation is enabled | `isRegulating()` |
 | Check whether an equipment regulates in a mode | `isRegulatingWithMode(RegulationMode)` |
-| Get the effective regulating terminal | `getRegulatingTerminal()` |
-| Check whether an explicit regulating terminal exists | `hasRegulatingTerminal()` |
+| Get the effective regulating terminal, the explicitly configured regulating terminal when one exists, otherwise the holder’s own local terminal | `getRegulatingTerminal()` |
+| Returns whether a regulating terminal has been explicitly configured. This does not take the implicit local-terminal fallback into account, so it can return false even though `getRegulatingTerminal()` returns the local terminal | `hasRegulatingTerminal()` |
 | Get the effective voltage target | `getRegulatingTargetV()` |
 | Get the effective reactive power target | `getRegulatingTargetQ()` |
 | Get local voltage target | `getLocalTargetV()` |
