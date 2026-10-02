@@ -389,7 +389,7 @@ svc.setLocalTargetQ(50.0)
 Before (generators):
 ```java
 generator.newExtension(RemoteReactivePowerControlAdder.class)
-    .withTargetQ(100.0)
+    .withTargetQ(-100.0)
     .withRegulatingTerminal(remoteTerminal)
     .withEnabled(true)
     .add();
@@ -401,7 +401,7 @@ generator.setLocalTargetQ(25.0)
         .withMode(RegulationMode.REACTIVE_POWER)
         .withRegulating(true)
         .withTerminal(remoteTerminal)
-        .withTargetValue(100.0)
+        .withTargetValue(-100.0)
         .build();
 ```
 ### 7.5 Voltage per reactive power regulation (Static var compensator)
@@ -566,7 +566,7 @@ generator.setLocalTargetQ(10.0)
         .withMode(RegulationMode.REACTIVE_POWER)
         .withRegulating(true)
         .withTerminal(remoteTerminal)
-        .withTargetValue(100.0)
+        .withTargetValue(-100.0)
         .build();
 ```
 ## 8.3 StaticVarCompensator
