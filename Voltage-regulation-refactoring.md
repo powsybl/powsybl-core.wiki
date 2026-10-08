@@ -991,7 +991,170 @@ generator.newVoltageRegulation()
 | `setRegulationTerminal(Terminal)` | `newVoltageRegulation().withTerminal(Terminal)` |
 | `setTargetDeadband(double)` | `newVoltageRegulation().withTargetDeadband(double)` |
 
-## 15. Migration checklist
+
+### 15. Removed public constants
+
+The following public constants have been removed from `VoltageSourceConverterImpl`:
+
+- `VOLTAGE_REGULATOR_ON_ATTRIBUTE`
+- `VOLTAGE_SETPOINT_ATTRIBUTE`
+- `REACTIVE_POWER_SETPOINT_ATTRIBUTE`
+
+If your application references these constants directly, replace the related logic with the corresponding `VoltageRegulation` attributes or local target attributes:
+
+- `VoltageRegulation.Regulating`
+- `VoltageRegulation.TargetValue`
+- `localTargetV`
+- `localTargetQ`
+
+### 16. Notification changes
+
+Applications listening to IIDM network update notifications may need to update the attribute names they handle.
+
+The old notifications listed below are no longer emitted. They are replaced by either:
+
+- `VoltageRegulation.*` notifications when the value belongs to a voltage-regulation object, especially for remote regulation.
+- `localTargetV` or `localTargetQ` notifications when the value is a local target on the equipment itself.
+
+#### Battery
+
+| Removed notification | Replacement    |
+|----------------------|----------------|
+| `targetQ`            | `localTargetQ` |
+
+> **Note:** Depending on how the migration path creates or removes the underlying `VoltageRegulation` object, listeners may also receive `VoltageRegulation.created` or `VoltageRegulation.removed` notifications, including when using deprecated backward-compatible APIs. See [VoltageRegulation lifecycle notifications](#voltageregulation-lifecycle-notifications) for details.
+
+#### Generator
+
+| Removed notification     | Replacement                                                                                        |
+|--------------------------|----------------------------------------------------------------------------------------------------|
+| `voltageRegulatorOn`     | `VoltageRegulation.Regulating`                                                                     |
+| `regulatingTerminal`     | `VoltageRegulation.Terminal` and `VoltageRegulation.TargetValue`                                   |
+| `targetQ`                | `localTargetQ`                                                                                     |
+| `targetV`                | `VoltageRegulation.TargetValue` for remote voltage regulation, `localTargetV` for local regulation |
+| `equivalentLocalTargetV` | `localTargetV`                                                                                     |
+
+> **Note:** Depending on how the migration path creates or removes the underlying `VoltageRegulation` object, listeners may also receive `VoltageRegulation.created` or `VoltageRegulation.removed` notifications, including when using deprecated backward-compatible APIs. See [VoltageRegulation lifecycle notifications](#voltageregulation-lifecycle-notifications) for details.
+
+> **Note:** Replacement notifications differ for local and remote regulation targets. See [Important distinction between remote and local targets](#important-distinction-between-remote-and-local-targets).
+
+#### RatioTapChanger
+
+For ratio tap changer notifications, `%d` represents the tap changer index.
+ - It is "" (empty string) in the case of a two-winding transformer's ratio tap changer
+ - It is equal to the number of the leg ("1", "2" or "3") where the ratio tap changer is located in the case of the three-winding transformer's ratio tap changer
+
+| Removed notification                   | Replacement                        |
+|----------------------------------------|------------------------------------|
+| `ratioTapChanger%d.regulating`         | `VoltageRegulation.Regulating`     |
+| `ratioTapChanger%d.regulationMode`     | `VoltageRegulation.RegulationMode` |
+| `ratioTapChanger%d.regulationValue`    | `VoltageRegulation.TargetValue`    |
+| `ratioTapChanger%d.regulationTerminal` | `VoltageRegulation.Terminal`       |
+| `ratioTapChanger%d.targetDeadband`     | `VoltageRegulation.TargetDeadband` |
+
+> **Note:** Depending on how the migration path creates or removes the underlying `VoltageRegulation` object, listeners may also receive `VoltageRegulation.created` or `VoltageRegulation.removed` notifications, including when using deprecated backward-compatible APIs. See [VoltageRegulation lifecycle notifications](#voltageregulation-lifecycle-notifications) for details.
+
+> **Note:** Replacement notifications differ for local and remote regulation targets. See [Important distinction between remote and local targets](#important-distinction-between-remote-and-local-targets).
+
+#### ShuntCompensator
+
+| Removed notification | Replacement                                                                                        |
+|----------------------|----------------------------------------------------------------------------------------------------|
+| `regulatingTerminal` | `VoltageRegulation.Terminal`                                                                       |
+| `voltageRegulatorOn` | `VoltageRegulation.Regulating`                                                                     |
+| `targetV`            | `VoltageRegulation.TargetValue` for remote voltage regulation, `localTargetV` for local regulation |
+| `targetDeadband`     | `VoltageRegulation.TargetDeadband`                                                                 |
+
+> **Note:** Depending on how the migration path creates or removes the underlying `VoltageRegulation` object, listeners may also receive `VoltageRegulation.created` or `VoltageRegulation.removed` notifications, including when using deprecated backward-compatible APIs. See [VoltageRegulation lifecycle notifications](#voltageregulation-lifecycle-notifications) for details.
+
+> **Note:** Replacement notifications differ for local and remote regulation targets. See [Important distinction between remote and local targets](#important-distinction-between-remote-and-local-targets).
+
+#### StaticVarCompensator
+
+| Removed notification    | Replacement                                                                                               |
+|-------------------------|-----------------------------------------------------------------------------------------------------------|
+| `voltageSetpoint`       | `VoltageRegulation.TargetValue` for remote voltage regulation, `localTargetV` for local regulation        |
+| `reactivePowerSetpoint` | `VoltageRegulation.TargetValue` for remote reactive-power regulation, `localTargetQ` for local regulation |
+| `regulationMode`        | `VoltageRegulation.RegulationMode`                                                                        |
+| `regulatingTerminal`    | `VoltageRegulation.Terminal`                                                                              |
+| `regulating`            | `VoltageRegulation.Regulating`                                                                            |
+
+> **Note:** Depending on how the migration path creates or removes the underlying `VoltageRegulation` object, listeners may also receive `VoltageRegulation.created` or `VoltageRegulation.removed` notifications, including when using deprecated backward-compatible APIs. See [VoltageRegulation lifecycle notifications](#voltageregulation-lifecycle-notifications) for details.
+
+> **Note:** Replacement notifications differ for local and remote regulation targets. See [Important distinction between remote and local targets](#important-distinction-between-remote-and-local-targets).
+
+#### VoltageSourceConverter
+
+| Removed notification    | Replacement                                                                                               |
+|-------------------------|-----------------------------------------------------------------------------------------------------------|
+| `voltageRegulatorOn`    | `VoltageRegulation.Regulating`                                                                            |
+| `voltageSetpoint`       | `VoltageRegulation.TargetValue` for remote voltage regulation, `localTargetV` for local regulation        |
+| `reactivePowerSetpoint` | `VoltageRegulation.TargetValue` for remote reactive-power regulation, `localTargetQ` for local regulation |
+
+> **Note:** Depending on how the migration path creates or removes the underlying `VoltageRegulation` object, listeners may also receive `VoltageRegulation.created` or `VoltageRegulation.removed` notifications, including when using deprecated backward-compatible APIs. See [VoltageRegulation lifecycle notifications](#voltageregulation-lifecycle-notifications) for details.
+
+> **Note:** Replacement notifications differ for local and remote regulation targets. See [Important distinction between remote and local targets](#important-distinction-between-remote-and-local-targets).
+
+#### VscConverterStation
+
+| Removed notification    | Replacement                                                                                               |
+|-------------------------|-----------------------------------------------------------------------------------------------------------|
+| `voltageRegulatorOn`    | `VoltageRegulation.Regulating`                                                                            |
+| `voltageSetpoint`       | `VoltageRegulation.TargetValue` for remote voltage regulation, `localTargetV` for local regulation        |
+| `reactivePowerSetpoint` | `VoltageRegulation.TargetValue` for remote reactive-power regulation, `localTargetQ` for local regulation |
+| `regulatingTerminal`    | `VoltageRegulation.Terminal`                                                                              |
+
+> **Note:** Depending on how the migration path creates or removes the underlying `VoltageRegulation` object, listeners may also receive `VoltageRegulation.created` or `VoltageRegulation.removed` notifications, including when using deprecated backward-compatible APIs. See [VoltageRegulation lifecycle notifications](#voltageregulation-lifecycle-notifications) for details.
+
+> **Note:** Replacement notifications differ for local and remote regulation targets. See [Important distinction between remote and local targets](#important-distinction-between-remote-and-local-targets).
+
+### How to adapt application code
+
+If your application reacts to equipment updates by checking legacy attribute names, update the mapping to the new attributes.
+
+For example, code that previously handled local voltage or reactive-power setpoint changes should now listen to `localTargetV` or `localTargetQ`.
+
+Code that previously handled regulation state, regulation terminal, regulation mode, regulation value, or target deadband should now listen to the corresponding `VoltageRegulation` notifications.
+
+In particular:
+
+- Use `VoltageRegulation.Regulating` instead of equipment-specific regulation flags such as `voltageRegulatorOn` or `regulating`.
+- Use `VoltageRegulation.Terminal` instead of equipment-specific `regulatingTerminal` notifications.
+- Use `VoltageRegulation.RegulationMode` instead of equipment-specific `regulationMode` notifications.
+- Use `VoltageRegulation.TargetValue` for regulated remote target values.
+- Use `VoltageRegulation.TargetDeadband` instead of equipment-specific `targetDeadband` notifications.
+- Use `localTargetV` and `localTargetQ` for local voltage and reactive-power targets.
+
+### Important distinction between remote and local targets
+
+When migrating setpoint-related logic, distinguish between remote regulation and local targets:
+
+- For **remote regulation**, the target is carried by the `VoltageRegulation` object and changes are notified through `VoltageRegulation.TargetValue`.
+- For **local regulation or local fallback targets**, the target remains on the equipment and changes are notified through `localTargetV` or `localTargetQ`.
+
+This distinction replaces several legacy equipment-specific notifications such as `targetV`, `voltageSetpoint`, and `reactivePowerSetpoint`.
+
+### VoltageRegulation lifecycle notifications
+
+In addition to attribute update notifications, applications may now receive lifecycle notifications for the `VoltageRegulation` object itself:
+
+| Notification                | Meaning                                                             |
+|-----------------------------|---------------------------------------------------------------------|
+| `VoltageRegulation.created` | A `VoltageRegulation` object has been created on the equipment.     |
+| `VoltageRegulation.removed` | The `VoltageRegulation` object has been removed from the equipment. |
+
+These notifications are emitted when the `VoltageRegulation` object is created or removed, not when one of its attributes is simply updated.
+
+Be aware that using deprecated voltage-regulation APIs can also trigger these lifecycle notifications. For example, a deprecated setter that previously updated an equipment-specific regulation attribute may now create a `VoltageRegulation` object internally for backward compatibility, resulting in a `VoltageRegulation.created` notification. Similarly, removing or replacing legacy regulation state may result in a `VoltageRegulation.removed` notification.
+
+Migration impact:
+
+- If your listener previously expected only equipment-specific update notifications, it may now also need to handle `VoltageRegulation.created` and `VoltageRegulation.removed`.
+- Do not treat `VoltageRegulation.created` as a direct replacement for a single legacy attribute update. It indicates that the regulation object now exists.
+- After receiving `VoltageRegulation.created`, inspect the `VoltageRegulation` attributes if you need the regulation mode, target value, terminal, regulating status, slope, or target deadband.
+- After receiving `VoltageRegulation.removed`, fall back to the equipment local targets, such as `localTargetV` and `localTargetQ`, when applicable.
+
+## 17. Migration checklist
 
 Use the following checklist when migrating an application:
 
@@ -1012,5 +1175,5 @@ Use the following checklist when migrating an application:
     - `regulating = true`.
 9. Update imports of `VoltageRegulationUtils`.
 10. Update load-flow validation result parsers if they read verbose generator validation files.
-
+11. Replace old notification by new one as described in [16. Notification changes](#16.-Notification-changes)
 
