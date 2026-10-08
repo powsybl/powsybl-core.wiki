@@ -1175,5 +1175,5 @@ Use the following checklist when migrating an application:
     - `regulating = true`.
 9. Update imports of `VoltageRegulationUtils`.
 10. Update load-flow validation result parsers if they read verbose generator validation files.
-11. Replace old notification by new one as described in [16. Notification changes](#16-Notification-changes)
+11. Replace old notifications by new ones as described in [16. Notification changes](#16-Notification-changes)
 
