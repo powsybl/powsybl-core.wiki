@@ -34,14 +34,14 @@ Conceptually, the previous model was:
 
 Equipment:
 - local regulation attributes:
-  * targetV / voltageSetpoint
-  * targetQ / reactivePowerSetpoint
-  * voltageRegulatorOn / regulating
-  * regulatingTerminal
+    * targetV / voltageSetpoint
+    * targetQ / reactivePowerSetpoint
+    * voltageRegulatorOn / regulating
+    * regulatingTerminal
 - optional extensions:
-  * VoltageRegulation
-  * RemoteReactivePowerControl
-  * VoltagePerReactivePowerControl
+    * VoltageRegulation
+    * RemoteReactivePowerControl
+    * VoltagePerReactivePowerControl
 
 ### 1.2 After the refactoring
 
@@ -58,12 +58,12 @@ VoltageRegulationHolder:
 - localTargetV
 - localTargetQ
 - VoltageRegulation:
-   * mode
-   * regulating
-   * terminal
-   * targetValue
-   * targetDeadband
-   * slope
+    * mode
+    * regulating
+    * terminal
+    * targetValue
+    * targetDeadband
+    * slope
 
 The `VoltageRegulation` object is optional.
 
@@ -422,9 +422,9 @@ svc.newVoltageRegulation()
 ```
 ## 8. Equipment-specific migration
 
-## 8.1 Battery
+### 8.1 Battery
 
-### Model changes
+#### Model changes
 
 | Before | After |
 |---|---|
@@ -434,7 +434,7 @@ svc.newVoltageRegulation()
 | Extension `targetV` | `localTargetV` for local regulation, `targetValue` for explicit-terminal regulation |
 | Extension `regulatingTerminal` | `VoltageRegulation.terminal` |
 
-### API mapping
+#### API mapping
 
 | Deprecated / removed API | New API |
 |---|---|
@@ -448,7 +448,7 @@ svc.newVoltageRegulation()
 | `VoltageRegulationExtension.getRegulatingTerminal()` | `Battery.getRegulatingTerminal()` |
 | `VoltageRegulationExtension.setRegulatingTerminal(Terminal)` | `VoltageRegulation.setTerminal(Terminal, double)` |
 
-### Creating a battery before
+#### Creating a battery before
 ```java
 Battery battery = voltageLevel.newBattery()
     .setId("BAT")
@@ -465,7 +465,7 @@ battery.newExtension(VoltageRegulationAdder.class)
     .withTargetV(225.0)
     .add();
 ```
-### Creating a battery after
+#### Creating a battery after
 ```java
 Battery battery = voltageLevel.newBattery()
     .setId("BAT")
@@ -482,7 +482,7 @@ Battery battery = voltageLevel.newBattery()
         .add()
     .add();
 ```
-### Remote voltage regulation after
+#### Remote voltage regulation after
 ```java
 Battery battery = voltageLevel.newBattery()
     .setId("BAT")
@@ -501,9 +501,9 @@ Battery battery = voltageLevel.newBattery()
         .add()
     .add();
 ```
-## 8.2 Generator
+### 8.2 Generator
 
-### Model changes
+#### Model changes
 
 | Before | After |
 |---|---|
@@ -513,7 +513,7 @@ Battery battery = voltageLevel.newBattery()
 | `regulatingTerminal` | `VoltageRegulation.terminal` |
 | `RemoteReactivePowerControl` extension | `VoltageRegulation` with `RegulationMode.REACTIVE_POWER` |
 
-### API mapping
+#### API mapping
 
 | Deprecated API | New API |
 |---|---|
@@ -526,7 +526,7 @@ Battery battery = voltageLevel.newBattery()
 | `setTargetQ(double)` | `setLocalTargetQ(double)` |
 | `setRegulatingTerminal(Terminal)` | `VoltageRegulation.setTerminal(Terminal, double)` |
 
-### Creating a generator before
+#### Creating a generator before
 ```java
 Generator generator = voltageLevel.newGenerator()
     .setId("GEN")
@@ -541,7 +541,7 @@ Generator generator = voltageLevel.newGenerator()
     .setVoltageRegulatorOn(true)
     .add();
 ```
-### Creating a generator after
+#### Creating a generator after
 ```java
 Generator generator = voltageLevel.newGenerator()
     .setId("GEN")
@@ -559,7 +559,7 @@ Generator generator = voltageLevel.newGenerator()
         .add()
     .add();
 ```
-### Remote reactive power regulation after
+#### Remote reactive power regulation after
 ```java
 generator.setLocalTargetQ(10.0)
     .newVoltageRegulation()
@@ -569,9 +569,9 @@ generator.setLocalTargetQ(10.0)
         .withTargetValue(-100.0)
         .build();
 ```
-## 8.3 StaticVarCompensator
+### 8.3 StaticVarCompensator
 
-### Model changes
+#### Model changes
 
 | Before | After |
 |---|---|
@@ -582,7 +582,7 @@ generator.setLocalTargetQ(10.0)
 | `regulatingTerminal` | `VoltageRegulation.terminal` |
 | `VoltagePerReactivePowerControl` extension | `VoltageRegulation` with `RegulationMode.VOLTAGE_PER_REACTIVE_POWER` |
 
-### API mapping
+#### API mapping
 
 | Deprecated API | New API |
 |---|---|
@@ -595,7 +595,7 @@ generator.setLocalTargetQ(10.0)
 | `setRegulating(boolean)` | `VoltageRegulation.setRegulating(boolean)` |
 | `setRegulatingTerminal(Terminal)` | `VoltageRegulation.setTerminal(Terminal, double)` |
 
-### Creating an SVC before
+#### Creating an SVC before
 ```java
 StaticVarCompensator svc = voltageLevel.newStaticVarCompensator()
     .setId("SVC")
@@ -609,7 +609,7 @@ StaticVarCompensator svc = voltageLevel.newStaticVarCompensator()
     .setRegulating(true)
     .add();
 ```
-### Creating an SVC after
+#### Creating an SVC after
 ```java
 StaticVarCompensator svc = voltageLevel.newStaticVarCompensator()
     .setId("SVC")
@@ -625,7 +625,7 @@ StaticVarCompensator svc = voltageLevel.newStaticVarCompensator()
         .add()
     .add();
 ```
-### Voltage per reactive power regulation after
+#### Voltage per reactive power regulation after
 ```java
 svc.newVoltageRegulation()
     .withMode(RegulationMode.VOLTAGE_PER_REACTIVE_POWER)
@@ -633,9 +633,9 @@ svc.newVoltageRegulation()
     .withSlope(0.3)
     .build();
 ```
-## 8.4 VscConverterStation
+### 8.4 VscConverterStation
 
-### Model changes
+#### Model changes
 
 | Before | After |
 |---|---|
@@ -644,7 +644,7 @@ svc.newVoltageRegulation()
 | `reactivePowerSetpoint` | `localTargetQ` or `VoltageRegulation.targetValue` |
 | `regulatingTerminal` | `VoltageRegulation.terminal` |
 
-### API mapping
+#### API mapping
 
 | Deprecated API | New API |
 |---|---|
@@ -656,7 +656,7 @@ svc.newVoltageRegulation()
 | `setReactivePowerSetpoint(double)` | `setLocalTargetQ(double)` or `VoltageRegulation.setTargetValue(double)` |
 | `setRegulatingTerminal(Terminal)` | `VoltageRegulation.setTerminal(Terminal, double)` |
 
-### Creating a VSC converter station before
+#### Creating a VSC converter station before
 ```java
 VscConverterStation vsc = voltageLevel.newVscConverterStation()
     .setId("VSC")
@@ -668,7 +668,7 @@ VscConverterStation vsc = voltageLevel.newVscConverterStation()
     .setVoltageRegulatorOn(true)
     .add();
 ```
-### Creating a VSC converter station after
+#### Creating a VSC converter station after
 ```java
 VscConverterStation vsc = voltageLevel.newVscConverterStation()
     .setId("VSC")
@@ -683,7 +683,7 @@ VscConverterStation vsc = voltageLevel.newVscConverterStation()
         .add()
     .add();
 ```
-### Remote voltage regulation after
+#### Remote voltage regulation after
 ```java
 vsc.setLocalTargetQ(20.0)
     .setLocalTargetV(225.0)
@@ -694,9 +694,9 @@ vsc.setLocalTargetQ(20.0)
         .withTargetValue(400.0)
         .build();
 ```
-## 8.5 ShuntCompensator
+### 8.5 ShuntCompensator
 
-### Model changes
+#### Model changes
 
 | Before | After |
 |---|---|
@@ -705,7 +705,7 @@ vsc.setLocalTargetQ(20.0)
 | `targetDeadband` | `VoltageRegulation.targetDeadband` |
 | `regulatingTerminal` | `VoltageRegulation.terminal` |
 
-### API mapping
+#### API mapping
 
 | Deprecated API | New API |
 |---|---|
@@ -717,7 +717,7 @@ vsc.setLocalTargetQ(20.0)
 | `setTargetDeadband(double)` | `VoltageRegulation.setTargetDeadband(double)` |
 | `setRegulatingTerminal(Terminal)` | `VoltageRegulation.setTerminal(Terminal, double)` |
 
-### Local voltage regulation after
+#### Local voltage regulation after
 ```java
 shuntCompensator.setLocalTargetV(225.0)
     .newVoltageRegulation()
@@ -726,7 +726,7 @@ shuntCompensator.setLocalTargetV(225.0)
         .withTargetDeadband(0.1)
         .build();
 ```
-### Remote voltage regulation after
+#### Remote voltage regulation after
 ```java
 shuntCompensator.newVoltageRegulation()
     .withMode(RegulationMode.VOLTAGE)
@@ -736,9 +736,9 @@ shuntCompensator.newVoltageRegulation()
     .withTargetDeadband(0.1)
     .build();
 ```
-## 8.6 RatioTapChanger
+### 8.6 RatioTapChanger
 
-### Model changes
+#### Model changes
 
 | Before | After |
 |---|---|
@@ -750,7 +750,7 @@ shuntCompensator.newVoltageRegulation()
 | `regulating` | `VoltageRegulation.regulating` |
 | `regulationTerminal` | `VoltageRegulation.terminal` |
 
-### API mapping
+#### API mapping
 
 | Deprecated API | New API |
 |---|---|
@@ -766,14 +766,14 @@ shuntCompensator.newVoltageRegulation()
 | `getRegulationTerminal()` | `VoltageRegulation.getTerminal()` or `getRegulatingTerminal()` |
 | `setRegulationTerminal(Terminal)` | `VoltageRegulation.setTerminal(Terminal, double)` |
 
-### Ratio tap changer voltage regulation before
+#### Ratio tap changer voltage regulation before
 ```java
 ratioTapChanger.setTargetV(225.0)
     .setRegulating(true)
     .setRegulationTerminal(regulationTerminal)
     .setTargetDeadband(0.1);
 ```
-### Ratio tap changer voltage regulation after
+#### Ratio tap changer voltage regulation after
 ```java
 ratioTapChanger.newVoltageRegulation()
     .withMode(RegulationMode.VOLTAGE)
@@ -783,7 +783,7 @@ ratioTapChanger.newVoltageRegulation()
     .withTargetDeadband(0.1)
     .build();
 ```
-### Ratio tap changer reactive power regulation after
+#### Ratio tap changer reactive power regulation after
 ```java
 ratioTapChanger.newVoltageRegulation()
     .withMode(RegulationMode.REACTIVE_POWER)
@@ -992,7 +992,7 @@ generator.newVoltageRegulation()
 | `setTargetDeadband(double)` | `newVoltageRegulation().withTargetDeadband(double)` |
 
 
-### 15. Removed public constants
+## 15. Removed public constants
 
 The following public constants have been removed from `VoltageSourceConverterImpl`:
 
@@ -1007,7 +1007,7 @@ If your application references these constants directly, replace the related log
 - `localTargetV`
 - `localTargetQ`
 
-### 16. Notification changes
+## 16. Notification changes
 
 Applications listening to IIDM network update notifications may need to update the attribute names they handle.
 
@@ -1016,6 +1016,7 @@ The old notifications listed below are no longer emitted. They are replaced by e
 - `VoltageRegulation.*` notifications when the value belongs to a voltage-regulation object, especially for remote regulation.
 - `localTargetV` or `localTargetQ` notifications when the value is a local target on the equipment itself.
 
+### By equipment
 #### Battery
 
 | Removed notification | Replacement    |
@@ -1041,8 +1042,8 @@ The old notifications listed below are no longer emitted. They are replaced by e
 #### RatioTapChanger
 
 For ratio tap changer notifications, `%d` represents the tap changer index.
- - It is "" (empty string) in the case of a two-winding transformer's ratio tap changer
- - It is equal to the number of the leg ("1", "2" or "3") where the ratio tap changer is located in the case of the three-winding transformer's ratio tap changer
+- It is "" (empty string) in the case of a two-winding transformer's ratio tap changer
+- It is equal to the number of the leg ("1", "2" or "3") where the ratio tap changer is located in the case of the three-winding transformer's ratio tap changer
 
 | Removed notification                   | Replacement                        |
 |----------------------------------------|------------------------------------|
