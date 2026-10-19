@@ -577,6 +577,12 @@ As a consequence, `Context.loadingLimitsMapping()` has been renamed `limitsMappi
 
 ### Don't store CgmesModelExtension by default at import
 
+#### For users
+`iidm.import.cgmes.store-cgmes-model-as-network-extension` default value has been changed from `true` to `false`. This is done to have lower memory usage.
+
+If you want to keep the previous behavior, change your `config.yml` to set this parameter to `true`.
+
+#### For developpers
 In your `CgmesImportPostProcessor`-s implementations, the `process` method signature is changed from
 
 ```java
