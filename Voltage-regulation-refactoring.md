@@ -3,7 +3,7 @@
 Starting from powsybl-core 7.4.0, voltage regulation is no longer modeled with different equipment-specific attributes or with dedicated extensions. Equipment able to regulate voltage now directly or indirectly owns a `com.powsybl.iidm.network.regulation.VoltageRegulation` object through the `VoltageRegulationHolder` API.
 
 This guide explains the new model and gives migration procedures and examples.
-The new model is also described in the [powsybl-core documentation](https://powsybl.readthedocs.io/projects/powsybl-core/en/v7.4.0-rc1/grid_model/additional.html#voltage-regulation).
+The new model is also described in the [powsybl-core documentation](https://powsybl.readthedocs.io/projects/powsybl-core/en/v7.4.0/grid_model/additional.html#voltage-regulation).
 
 ## 1. Model overview
 
