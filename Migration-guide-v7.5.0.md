@@ -35,6 +35,17 @@ addPlane(double alpha, double beta, double delta, boolean isGreaterOrEqual, doub
 addPlane(double coeffU, double coeffP, double coeffQ, boolean isGreaterOrEqual, double rhs)
 ```
 
+## UCTE
+### Access to transformers' nominal power
+
+This version changes the way the nominal power is stored in transformers. Unfortunately, `TwoWindingTransformer` doesn't define a `getNominalPower` method that we could modify.
+
+A breaking change is indeed to be considered for all downstream applications that do _both_ of the following:
+- Work on older serialized IIDM networks imported from UCTE sources and having nominal power stored in the `nomimalPower` transformer property.
+- Use the nominal power of two-winding transformers, retrieving it with the property `nomimalPower` (sic).
+
+Users retrieving the nominal power of a two-winding transformer imported from an UCTE source via its `nomimalPower` property shoud now retrieve it via the `twoWindingsTransformer.getRatedS()` method.
+
 
 <br/>
 
