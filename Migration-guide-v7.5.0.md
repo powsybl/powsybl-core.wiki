@@ -42,7 +42,7 @@ addPlane(double coeffU, double coeffP, double coeffQ, boolean isGreaterOrEqual, 
 
 This version changes the way the nominal power is stored in transformers. Unfortunately, `TwoWindingTransformer` doesn't define a `getNominalPower` method that we could modify.
 
-Zero or negative transformer nominal power values are now rejected (by underlying IIDM validation).
+Negative transformer nominal power values are now rejected (by underlying IIDM validation).
 
 A breaking change is indeed to be considered for all downstream applications that do _both_ of the following:
 - Work on older serialized IIDM networks imported from UCTE sources and having nominal power stored in the `nomimalPower` transformer property.
