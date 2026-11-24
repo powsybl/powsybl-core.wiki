@@ -14,6 +14,8 @@ Downstream projects should:
 
     - For ".json" or ".jiidm" files: replace `"version" : "1.18"` with `"version" : "1.19"`.
 
+#### Condensers
+The method `isCondenser()` has been renamed to `hasCondenserCapability()`.
 
 ### In-memory implementation
 
