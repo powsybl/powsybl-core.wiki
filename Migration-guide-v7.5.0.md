@@ -47,6 +47,63 @@ A breaking change is indeed to be considered for all downstream applications tha
 Users retrieving the nominal power of a two-winding transformer imported from an UCTE source via its `nomimalPower` property shoud now retrieve it via the `twoWindingsTransformer.getRatedS()` method.
 
 
+## Sensitivity analysis results API enhancements
+### Sensitivity analysis providers (callers of `SensitivityResultWriter`)
+
+- `writeStateStatus(int contingencyIndex, int operatorStrategyIndex, SensitivityAnalysisResult.Status status)` has been removed. Call the new method once per state and per component on which a load flow was run:
+  ```java
+  writeStateStatus(int contingencyIndex, int operatorStrategyIndex,
+                   int connectedComponentNum, int synchronousComponentNum,
+                   LoadFlowResult.ComponentResult.Status status, String statusText)
+  ```
+  For a provider that handles a single component, the old statuses map as follows:
+
+  | Old `SensitivityAnalysisResult.Status` | New call |
+  |---|---|
+  | `SUCCESS` | `status = CONVERGED`, component numbers of the computed component (e.g. `0, 0`) |
+  | `FAILURE` | `status = FAILED` (or `MAX_ITERATION_REACHED` / `SOLVER_FAILED` when known), `statusText` = failure reason |
+  | `NO_IMPACT` | `status = NO_CALCULATION`, `connectedComponentNum = -1`, `synchronousComponentNum = -1` |
+
+  `statusText` must not be `null`; use `""` when there is nothing to report.
+- Call `resultWriter.computationComplete()` once, at the end of a computation that was not interrupted. If it is not called, the result is flagged as incomplete (`isComputationComplete() == false`, `"computationComplete": false` in JSON).
+- On interruption, stop writing and do not call `computationComplete()`.
+
+### Custom `SensitivityResultWriter` implementations
+
+- Replace the `writeStateStatus(int, int, SensitivityAnalysisResult.Status)` override with the new `writeStateStatus(int, int, int, int, LoadFlowResult.ComponentResult.Status, String)` signature. It can be called several times for the same state, once per component.
+- Implement `computationComplete()` and `isComputationComplete()`, typically with a `boolean` field initialized to `false` and set to `true` in `computationComplete()`.
+- The built-in writers (`SensitivityResultModelWriter`, `SensitivityResultJsonWriter`, `SensitivityResultCsvWriter`) have already been updated.
+
+### Consumers of `SensitivityAnalysisResult`
+
+- `SensitivityAnalysisResult.SensitivityStateStatus` has been moved to `com.powsybl.sensitivity.SensitivityStateStatus`: update the imports.
+- The following have been removed:
+
+  | Removed | Replacement |
+  |---|---|
+  | `SensitivityAnalysisResult.Status` | `LoadFlowResult.ComponentResult.Status`, per component |
+  | `SensitivityAnalysisResult.getStateStatus(SensitivityState)` | `SensitivityAnalysisResult.getStateComponentStatuses(SensitivityState)` |
+  | `SensitivityStateStatus.getStatus()` | `SensitivityStateStatus.getComponentsLoadFlowStatusList()` |
+  | `new SensitivityStateStatus(SensitivityState, Status)` | `new SensitivityStateStatus(SensitivityState, List<SensitivityStateStatus.ComponentStatus>)` |
+  | `new SensitivityAnalysisResult(factors, stateStatuses, contingencyIds, operatorStrategyIds, values)` | `new SensitivityAnalysisResult(factors, stateStatuses, contingencyIds, operatorStrategyIds, values, computationComplete)` |
+  | `SensitivityStateStatus.writeJson(...)` / `parseJson(...)` | `SensitivityStateStatusJsonSerializer.writeJson(...)` / `SensitivityStateStatusJsonDeserializer.parseJson(...)` |
+
+  To get the old single status of a state, aggregate its component statuses. For example: `SUCCESS` if all are `CONVERGED`, `NO_IMPACT` if all are `NO_CALCULATION`, `FAILURE` otherwise.
+- Check `SensitivityAnalysisResult.isComputationComplete()` before relying on a result read from a file: when it is `false`, the computation was interrupted and the result only contains partial values and statuses.
+
+### Serialized results
+
+- JSON results are now written in version 1.3. Tools parsing the JSON directly must read `stateStatus[].componentStatuses[]` (`loadFlowStatus`, `loadFlowStatusText`, `numCC`, `numSC`) instead of `stateStatus[].status`, and can read the new top-level `computationComplete` field.
+- JSON results in versions 1.0 to 1.2 are still readable. Each legacy status becomes a single component status:
+  - `SUCCESS` → `CONVERGED` on component `0/0`
+  - `FAILURE` → `FAILED` on component `0/0`
+  - `NO_IMPACT` → `NO_CALCULATION` on component `-1/-1`
+- Tools parsing the CSV status output must handle the new columns (see above).
+
+
+
+
+
 <br/>
 
 # ![Custom IIDM Impl](https://img.shields.io/badge/Custom%20IIDM%20Impl-8A2BE2.svg) Notice for custom IIDM implementations maintainers
