@@ -15,7 +15,11 @@ Downstream projects should:
     - For ".json" or ".jiidm" files: replace `"version" : "1.18"` with `"version" : "1.19"`.
 
 #### Condensers
-The method `isCondenser()` has been renamed to `hasCondenserCapability()`.
+The following methods were renamed:
+- in `Generator` / `GeneratorImpl`:
+  - `isCondenser()` becomes `hasCondenserCapability()`
+- in `GeneratorAdder` / `GeneratorAdderImpl`:
+  - `setCondenser(boolean isCondenser)` becomes `setCondenserCapability(boolean hasCondenserCapability)`
 
 ### In-memory implementation
 
@@ -113,6 +117,11 @@ Users retrieving the nominal power of a two-winding transformer imported from an
 
 
 ## IIDM
+### Generators' condenser capability
+
+The custom IIDM implementations' maintainers must rename the changed methods (see the [breaking change section](#Condensers)) and implement the following one in their `Generator` implementations:
+- `Generator setCondenserCapability(boolean hasCondenserCapability);`
+
 
 <br/>
 
