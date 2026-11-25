@@ -107,7 +107,29 @@ Users retrieving the nominal power of a two-winding transformer imported from an
   - `NO_IMPACT` → `NO_CALCULATION` on component `-1/-1`
 - Tools parsing the CSV status output must handle the new columns (see above).
 
+## Shortcircuit API
 
+### New equivalent resistance and reactance added to fault results.
+
+#### `FaultResult` interface
+`FaultResult` has two new abstract methods:
+- `double getEquivalentR()`: the positive-sequence equivalent resistance of the network seen from the fault (Ohm)
+- `double getEquivalentX()`: the positive-sequence equivalent reactance of the network seen from the fault (Ohm)
+
+If you implement `FaultResult` directly, you must add these two methods. Return `Double.NaN` if your implementation does not compute these values.
+Classes that extend `MagnitudeFaultResult` or `FortescueFaultResult` need no change.
+
+`FortescueFaultResult` also has `getEquivalentRZero()` and `getEquivalentXZero()` (zero-sequence equivalent resistance and reactance).
+
+The existing `MagnitudeFaultResult` and `FortescueFaultResult` constructors are unchanged, and they set the equivalent values to `Double.NaN`.
+To fill these values, use the new constructors:
+- `MagnitudeFaultResult(..., equivalentR, equivalentX)`
+- `FortescueFaultResult(..., equivalentR, equivalentX, equivalentRZero, equivalentXZero)`
+
+#### JSON result format
+The short-circuit analysis result JSON version goes from `1.6` to `1.7`. Fault results now carry the optional fields `equivalentR` and `equivalentX`, and Fortescue fault results also carry `equivalentRZero` and `equivalentXZero`. Fields whose value is `NaN` are not written.
+- Files in versions up to `1.6` can still be read. The equivalent values are then `Double.NaN`.
+- Files in version `1.7` cannot be read by earlier PowSyBl versions.
 
 
 
