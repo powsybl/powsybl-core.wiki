@@ -192,6 +192,19 @@ The short-circuit analysis result JSON version goes from `1.6` to `1.7`. Fault r
 - Files in versions up to `1.6` can still be read. The equivalent values are then `Double.NaN`.
 - Files in version `1.7` cannot be read by earlier PowSyBl versions.
 
+## Security analysis
+### DC limits
+- Security analysis providers that use `checkAll` / `checkAllDc` may now get violations on DC equipment. The new methods on `LimitViolationDetector` have default implementations.
+- Since DC equipments are not located on voltage levels, the violations on them don't have a VoltageLevel. Hence these methods of `LimitViolationHelper` may now return `null`:
+  - `getVoltageLevelId(LimitViolation, Network)`
+  - `getNominalVoltage(LimitViolation, Network)`
+- `LimitViolation`s with the "CURRENT" type may be created if current violations are detected on `DcLine`s, as a consequence, when the type is "CURRENT":
+  - `LimitViolation.getSubjectId()` may not return the id of a `Branch` (a `DcLine` is not a Branch)
+  - `LimitViolation.getSide()` may return `null` (it was already permitted by the API, but in practice it was never the case) 
+  - `LimitViolation.getSideAsTwoSides()` may throw an exception (when `LimitViolation.getSide()` returns `null`)
+
+
+
 
 
 <br/>
@@ -204,6 +217,10 @@ The short-circuit analysis result JSON version goes from `1.6` to `1.7`. Fault r
 
 The custom IIDM implementations' maintainers must rename the changed methods (see the [breaking change section](#Condensers)) and implement the following one in their `Generator` implementations:
 - `Generator setCondenserCapability(boolean hasCondenserCapability);`
+
+### Limits on DC equipment
+`Network` implementations other than `iidm-impl` must implement the new getters and setters of `DcNode`, `DcNodeAdder`, `DcLine` and `DcLineAdder`:
+
 
 ### IIDM update notifications
 
@@ -237,6 +254,7 @@ In previous releases, only `setParticipate` and `setDroop` notified listeners. E
 - Old and new values are the **stored** values, `Double.NaN` when unset. They are **not** the values `getMinTargetP()` / `getMaxTargetP()` return after limiting them to the generator's or battery's `minP`/`maxP`. Example: the stored `maxTargetP` is 180 and the generator's `maxP` is later lowered to 150. A later `setMaxTargetP(130)` reports `180 -> 130`, not `150 -> 130`.
 - Send no event when the value did not change. Compare doubles with `Double.compare(old, new) != 0`, so NaN -> NaN counts as unchanged.
 - In `setMinTargetP` / `setMaxTargetP`, run all checks before changing anything: the value must be within the injection's `[minP, maxP]` (checked first), then `minTargetP <= maxTargetP`. If either check fails, the method throws `PowsyblException` and sends no event.
+
 
 <br/>
 
