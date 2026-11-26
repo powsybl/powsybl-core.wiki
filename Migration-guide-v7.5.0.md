@@ -41,6 +41,10 @@ addPlane(double alpha, double beta, double delta, boolean isGreaterOrEqual, doub
 addPlane(double coeffU, double coeffP, double coeffQ, boolean isGreaterOrEqual, double rhs)
 ```
 
+### Extensions
+#### Phase to phase loads extension
+A new `PhaseToPhaseLoads` extension has been added. Custom implementations of IIDM now have to implement it too.
+
 ## UCTE
 ### Transformers' nominal power valid values and access
 
