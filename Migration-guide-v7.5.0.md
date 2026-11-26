@@ -45,6 +45,28 @@ addPlane(double coeffU, double coeffP, double coeffQ, boolean isGreaterOrEqual, 
 #### Phase to phase loads extension
 A new `PhaseToPhaseLoads` extension has been added. Custom implementations of IIDM now have to implement it too.
 
+## AMPL
+### AMPL format v4
+By default, the AMPL exported follows the new v4 format.
+It introduces the following elements:
+- In generator and battery tables:
+  - The minimum and maximum reactive power at target active power;
+  - A boolean indicating if the generator or battery is regulating and if its regulation mode is `REACTIVE_POWER_PER_ACTIVE_POWER`;
+  - The slope of the reactive power per active power regulation mode.
+- In VSC converter station tables, the minimum and maximum reactive power at target active power.
+
+If you still wants to export AMPL files in an older format, you can configure it via the `iidm.export.ampl.export-version` option in your configuration (example with the 1.3 version).
+
+```
+AmplExporter exporter;
+// ...
+Properties properties = new Properties();
+properties.put("iidm.export.ampl.export-version", "1.3");
+exporter.export(network, properties, dataSource);
+```
+
+
+
 ## UCTE
 ### Transformers' nominal power valid values and access
 
