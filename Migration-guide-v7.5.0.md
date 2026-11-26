@@ -65,7 +65,36 @@ properties.put("iidm.export.ampl.export-version", "1.3");
 exporter.export(network, properties, dataSource);
 ```
 
+## CGMES
 
+### Refactoring of the regulating control mapping at import
+Renamed constant `CgmesNames.VOLTAGE_TAG` in `CgmesNames.VOLTAGE`.
+
+Removal of public classes:
+- `RegulatingControlMappingForGenerators`
+- `RegulatingControlMappingForShuntCompensators`
+- `RegulatingControlMappingForStaticVarCompensators`
+- `RegulatingControlMappingForTransformers`
+- `RegulatingControlMappingForVscConverterStation`
+and the corresponding accessors of the instances created in `RegulatingControlMapping`:
+- `forGenerators()`
+- `forShuntCompensators()`
+- `forStaticVarCompensators()`
+- `forTransformers()`
+- `forVscConverters()`
+
+Removal of inner public class `RegulatingControl`, it has been replaced by a public record `RegulatingControl` in `RegulatingControlMapping`.
+
+Removal of inner public classes `CgmesRegulatingControl`, `CgmesRegulatingControlRatio`, `CgmesRegulatingControlPhase` in `RegulatingControlMappingForTransformers`. Use public record `RegulatingControl` in `RegulatingControlMapping` instead.
+
+Removal of public method: `getRegulatingControlId(PropertyBag p)` in `RegulatingControlMappingForTransformers`. Use instead:
+```java
+p.getId(TAP_CHANGER_CONTROL)
+```
+Removal of public method: `getRegulating(String controlId)` in `RegulatingControlMappingForTransformers`. Use instead:
+```java
+controlId != null
+```
 
 ## UCTE
 ### Transformers' nominal power valid values and access
