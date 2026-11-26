@@ -58,6 +58,12 @@ A breaking change is indeed to be considered for all downstream applications tha
 
 Users retrieving the nominal power of a two-winding transformer imported from an UCTE source via its `nomimalPower` property shoud now retrieve it via the `twoWindingsTransformer.getRatedS()` method.
 
+
+### Naming Strategy
+
+- `NamingStrategy.initializeNetwork(Network)` is replaced by `initializeNetwork(Network, ReportNode)`. Update custom naming strategies accordingly; callers without a report node can pass `ReportNode.NO_OP`.
+- With the `Counter` naming strategy, every substation must now have a country supported by UCTE-DEF, otherwise the export fails with a `UcteException`. Before, this was only checked for substations whose buses needed a generated node code.
+
 ## Sensitivity analysis results API enhancements
 ### Sensitivity analysis providers (callers of `SensitivityResultWriter`)
 
