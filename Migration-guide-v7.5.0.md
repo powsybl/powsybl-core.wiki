@@ -148,6 +148,38 @@ The short-circuit analysis result JSON version goes from `1.6` to `1.7`. Fault r
 The custom IIDM implementations' maintainers must rename the changed methods (see the [breaking change section](#Condensers)) and implement the following one in their `Generator` implementations:
 - `Generator setCondenserCapability(boolean hasCondenserCapability);`
 
+### IIDM update notifications
+
+#### 1. `Network.setCaseDate` / `Network.setForecastDistance`
+
+These setters must now call `NetworkListener.onUpdate` (an `UpdateNetworkEvent`):
+
+| Setter | Attribute | Variant id | Old / new value |
+|---|---|---|---|
+| `setCaseDate(ZonedDateTime)` | `"caseDate"` | `null` (not variant-dependent) | previous / new `ZonedDateTime` |
+| `setForecastDistance(int)` | `"forecastDistance"` | `null` (not variant-dependent) | previous / new `Integer` |
+
+- The event's identifiable is the network the setter was called on. For a subnetwork, that is the subnetwork, not the root network.
+- Send no event when the value did not change. Equality is `Objects.equals`, so for `ZonedDateTime` a change of time zone alone (same instant, different offset) does send an event. Listeners decide whether that matters to them.
+- Validate before changing anything. A rejected value must leave the state unchanged and send no event.
+- Do not send these events while the network or a subnetwork is being built, for example when the case date is set at creation time. `iidm-impl` uses a separate `initCaseDate` for this; it is not part of the API.
+
+#### 2. `ActivePowerControl` extension
+
+In previous releases, only `setParticipate` and `setDroop` notified listeners. Every setter must now call `NetworkListener.onExtensionUpdate`:
+
+| Setter | Attribute | Status |
+|---|---|---|
+| `setParticipate(boolean)` | `"participate"` | already notified |
+| `setDroop(double)` | `"droop"` | already notified (comparison fixed, see below) |
+| `setParticipationFactor(double)` | `"participationFactor"` | **new** |
+| `setMinTargetP(double)` | `"minTargetP"` | **new** |
+| `setMaxTargetP(double)` | `"maxTargetP"` | **new** |
+
+- Extension name: `"activePowerControl"`. Variant id: the current working variant id.
+- Old and new values are the **stored** values, `Double.NaN` when unset. They are **not** the values `getMinTargetP()` / `getMaxTargetP()` return after limiting them to the generator's or battery's `minP`/`maxP`. Example: the stored `maxTargetP` is 180 and the generator's `maxP` is later lowered to 150. A later `setMaxTargetP(130)` reports `180 -> 130`, not `150 -> 130`.
+- Send no event when the value did not change. Compare doubles with `Double.compare(old, new) != 0`, so NaN -> NaN counts as unchanged.
+- In `setMinTargetP` / `setMaxTargetP`, run all checks before changing anything: the value must be within the injection's `[minP, maxP]` (checked first), then `minTargetP <= maxTargetP`. If either check fails, the method throws `PowsyblException` and sends no event.
 
 <br/>
 
