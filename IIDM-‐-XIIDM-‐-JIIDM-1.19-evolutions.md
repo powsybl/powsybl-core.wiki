@@ -33,6 +33,33 @@ Therefore, the following cases should be modeled as follow:
   - `VoltageRegulation != null`
   - `VoltageRegulation.isRegulating = true`
 
+## Refactoring of the voltage regulation handling in the BoundaryLine.Generation
+
+Following the voltage regulation refactoring started in the IIDM 1.18, the generation part of the boundary lines was refactored to use the same format as the other regulating equipments. As a consequence:
+- `generationTargetV` was renamed `generationLocalTargetV`
+- `generationVoltageRegulationOn` was removed
+- a `VoltageRegulation` object is now used to gather the regulation data.
+
+
+### Example in XIIDM
+#### Previously (IIDM < 1.19)
+```xml
+<iidm:boundaryLine id="BL" p0="50.0" q0="30.0" r="10.0" x="1.0" g="1.0E-4" b="1.0E-5" generationMinP="0.0"
+                   generationMaxP="900.0" generationVoltageRegulationOn="true" generationTargetP="440.0"
+                   generationTargetV="101.0" bus="BUS" connectableBus="BUS" selectedOperationalLimitsGroupIds="DEFAULT">
+</iidm:boundaryLine>
+```
+
+#### Now (IIDM 1.19)
+```xml
+<iidm:boundaryLine id="BL" p0="50.0" q0="30.0" r="10.0" x="1.0" g="1.0E-4" b="1.0E-5" generationMinP="0.0"
+                   generationMaxP="900.0" generationTargetP="440.0"
+                   generationLocalTargetV="101.0" bus="BUS" connectableBus="BUS" selectedOperationalLimitsGroupIds="DEFAULT">
+    <iidm:voltageRegulation mode="VOLTAGE" regulating="true"/>
+</iidm:boundaryLine>
+```
+
+
 
 # Features
 ## Reactive limits defined by a volume
