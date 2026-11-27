@@ -220,7 +220,19 @@ The custom IIDM implementations' maintainers must rename the changed methods (se
 
 ### Limits on DC equipment
 `Network` implementations other than `iidm-impl` must implement the new getters and setters of `DcNode`, `DcNodeAdder`, `DcLine` and `DcLineAdder`:
-
+- `DcLine`:
+  - `double getPermanentCurrentLimit()`
+  - `DcLine setPermanentCurrentLimit(double permanentCurrentLimit)`
+- `DcNode`:
+  - `double getLowVoltageLimit()`
+  - `double getHighVoltageLimit()`
+  - `DcNode setLowVoltageLimit(double lowVoltageLimit)`
+  - `DcNode setHighVoltageLimit(double highVoltageLimit)`
+- `DcLineAdder`:
+  - `DcLineAdder setPermanentCurrentLimit(double permanentCurrentLimit)`
+- `DcNodeAdder`:
+  - `DcNodeAdder setLowVoltageLimit(double lowVoltageLimit)`
+  - `DcNodeAdder setHighVoltageLimit(double highVoltageLimit)`
 
 ### IIDM update notifications
 
