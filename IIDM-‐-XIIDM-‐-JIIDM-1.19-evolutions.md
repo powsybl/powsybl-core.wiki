@@ -42,6 +42,7 @@ Following the voltage regulation refactoring started in the IIDM 1.18, the gener
 
 
 ### Example in XIIDM
+Boundary line in voltage regulation
 #### Previously (IIDM < 1.19)
 ```xml
 <iidm:boundaryLine id="BL" p0="50.0" q0="30.0" r="10.0" x="1.0" g="1.0E-4" b="1.0E-5" generationMinP="0.0"
@@ -103,6 +104,7 @@ When that mode is selected:
 - the attribute `regulating` is still useful to determine whether the production unit regulation is active or not.
 
 ### Example in XIIDM
+Battery regulating in reactive power per active power, with a target P of 100MW and a slope of 0.3:
 ```xml
 <iidm:battery id="battery" targetP="100.0" localTargetQ="0.0" minP="12.0" maxP="120.0" bus="NBAT" connectableBus="NBAT">
     <iidm:voltageRegulation mode="REACTIVE_POWER_PER_ACTIVE_POWER" regulating="true" slope="0.3"/>
