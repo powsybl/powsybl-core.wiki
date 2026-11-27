@@ -111,3 +111,20 @@ Battery regulating in reactive power per active power, with a target P of 100MW 
 </iidm:battery>
 ```
 
+## DC limits
+The IIDM version 1.19 introduces limits on DC equipment:
+- `DcNode`: optional `lowVoltageLimit` / `highVoltageLimit` (kV). They bound the voltage magnitude |V|, so the same values apply to both poles.
+- `DcLine`: optional `permanentCurrentLimit` (A) on |I|. It is a plain attribute: no limit groups and no temporary limits.
+- `AcDcConverter`: `minP` / `maxP` are now serialized.
+
+### Examples in XIIDM
+**DC node with low and high voltage limits**
+```xml
+<iidm:dcNode id="dcNodeWithSolvedV" name="A DC Node with solved V" nominalV="500.0" lowVoltageLimit="480.0" highVoltageLimit="520.0" v="498.0"/>
+```
+
+**DC line with a permanent current limit**
+```xml
+<iidm:dcLine id="dcLineWithSolvedV" dcNode1="dcNode1" dcNode2="dcNode2" r="4.0" permanentCurrentLimit="2106.0" connected1="true" connected2="true" dcP1="100.0" dcI1="200.0" dcP2="-98.0" dcI2="-195.0"/>
+```
+
